@@ -1,0 +1,56 @@
+<template>
+    <article class="slds-card">
+        <div class="slds-card__body slds-card__body_inner ca-fixed-height">
+            <div class="ca-question-container">
+                <h2 class="slds-text-heading_small">¿Cuál es tu fecha de <strong>nacimiento</strong>?</h2>
+                <lightning-input
+                    data-name="birthdate"
+                    type="date"
+                    value={interview.FechaNacimiento__c}
+                    variant="label-hidden"
+                    onchange={handleChange}
+                    max={maxBirthdate}
+                    message-when-range-overflow="Debes tener al menos 16 años para continuar"
+                    placeholder="Por ejemplo: 10/10/1980"
+                ></lightning-input>
+                <template if:true={showAge}>
+                    <div class="slds-notify slds-notify_alert slds-m-vertical_medium" role="alert">
+                        <span class="slds-assistive-text">info</span>
+                        <span
+                            class="slds-icon_container slds-icon-utility-user slds-m-right_x-small"
+                            title="Description of icon when needed"
+                        >
+                            <svg class="slds-icon slds-icon_x-small" aria-hidden="true">
+                                <use xlink:href="/_slds/icons/utility-sprite/svg/symbols.svg#user"></use>
+                            </svg>
+                        </span>
+                        <h2>Actualmente tienes {age} años</h2>
+                    </div>
+                </template>
+            </div>
+            <div class="ca-question-container">
+                <h2 class="slds-text-heading_small">¿En qué <strong>provincia</strong> resides?</h2>
+                <lightning-combobox
+                    data-name="province"
+                    value={interview.Provincia__c}
+                    variant="label-hidden"
+                    options={provinces}
+                    onchange={handleChange}
+                    placeholder="Seleccione una provincia"
+                ></lightning-combobox>
+            </div>
+        </div>
+        <footer class="slds-card__footer">
+            <div class="slds-clearfix">
+                <div class="slds-float_right">
+                    <template if:true={preventNext}>
+                        <button class="slds-button slds-button_brand" onclick={handleClick} name="next" disabled>Siguiente</button>
+                    </template>
+                    <template if:false={preventNext}>
+                        <button class="slds-button slds-button_brand" onclick={handleClick} name="next">Siguiente</button>
+                    </template>
+                </div>
+            </div>
+        </footer>
+    </article>
+</template>

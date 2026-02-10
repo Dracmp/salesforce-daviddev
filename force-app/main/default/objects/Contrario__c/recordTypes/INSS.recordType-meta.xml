@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>INSS</fullName>
+    <active>true</active>
+    <label>INSS</label>
+    <picklistValues>
+        <picklist>ContraryType__c</picklist>
+        <values>
+            <fullName>Empresa</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>INSS</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Mutua</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>TGSS</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+</RecordType>

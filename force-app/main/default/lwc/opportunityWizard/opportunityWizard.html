@@ -1,0 +1,272 @@
+<template>
+    <div style="height: 50vh" lwc:ref="spinnerContainer" class="slds-is-relative slds-hide">
+        <lightning-spinner alternative-text="Loading"></lightning-spinner>
+    </div>
+    <div lwc:ref="mainContainer">
+        <lightning-modal-body>
+            <div>
+                <lightning-textarea label="Notas" data-name="notes" value={notes}></lightning-textarea>
+            </div>
+            <div>
+                <lightning-record-edit-form object-api-name="Account" record-id={recordId} onload={handleLoad}>
+                    <lightning-layout multiple-rows>
+                        <lightning-layout-item size="4">
+                            <lightning-input-field variant="label-stacked" field-name="FirstName" onchange={handleChange}> </lightning-input-field>
+                        </lightning-layout-item>
+                        <lightning-layout-item size="4">
+                            <lightning-input-field variant="label-stacked" field-name="LastName" onchange={handleChange}> </lightning-input-field>
+                        </lightning-layout-item>
+                        <lightning-layout-item flexibility="grow">
+                            <lightning-input-field variant="label-stacked" field-name="PersonEmail" onchange={handleChange}> </lightning-input-field>
+                        </lightning-layout-item>
+                        <lightning-layout-item flexibility="shrink">
+                            <div class="slds-form-element slds-form-element_stacked">
+                                <label class="slds-form-element__label">Origen</label>
+                                <div class="slds-form-element__control">
+                                    <label class="slds-checkbox_toggle slds-grid">
+                                        <input type="checkbox" onchange={handleChange} data-name="source" checked={isInPerson} />
+                                        <span class="slds-checkbox_faux_container">
+                                            <span class="slds-checkbox_faux"></span>
+                                            <span class="slds-checkbox_on">Presencial</span>
+                                            <span class="slds-checkbox_off">Telefónico</span>
+                                        </span>
+                                    </label>
+                                </div>
+                            </div>
+                        </lightning-layout-item>
+                        <lightning-layout-item size="3">
+                            <lightning-input-field variant="label-stacked" field-name="Phone" onchange={handleChange}> </lightning-input-field>
+                        </lightning-layout-item>
+                        <lightning-layout-item size="2">
+                            <lightning-input variant="label-stacked" label="DNI/NIE" data-name="dni" onchange={handleChange} value={dni}>
+                            </lightning-input>
+                            <lightning-input-field variant="label-stacked" field-name="DNI__pc" class="slds-hide"> </lightning-input-field>
+                        </lightning-layout-item>
+                        <lightning-layout-item size="3">
+                            <lightning-input-field
+                                variant="label-stacked"
+                                field-name="Province__pc"
+                                data-name="province"
+                                onchange={handleChange}
+                            >
+                            </lightning-input-field>
+                        </lightning-layout-item>
+                        <lightning-layout-item flexibility="grow">
+                            <lightning-input-field
+                                variant="label-stacked"
+                                field-name="PersonBirthdate"
+                                data-name="birthdate"
+                                onchange={handleChange}
+                            >
+                            </lightning-input-field>
+                        </lightning-layout-item>
+                        <lightning-layout-item flexibility="shrink">
+                            <lightning-input type="number" label="Edad" value={age} disabled></lightning-input>
+                        </lightning-layout-item>
+                    </lightning-layout>
+                </lightning-record-edit-form>
+                <lightning-layout multiple-rows lwc:ref="service">
+                    <lightning-layout-item flexibility="grow" class="slds-p-horizontal_xx-small">
+                        <lightning-combobox
+                            label="Servicio"
+                            data-name="service"
+                            placeholder="Selecciona una opción"
+                            value={service}
+                            options={serviceOptions}
+                            onchange={handleChange}
+                        ></lightning-combobox>
+                    </lightning-layout-item>
+                </lightning-layout>
+            </div>
+            <template lwc:if={isIp}>
+                <template lwc:if={hasLimitedAccess}>
+                    <c-opportunity-wizard-incapacidad-permanente-basic
+                        account-id={recordId}
+                        onokay={handleOkay}
+                        onbuttonupdate={handleButtonUpdate}
+                        onstartloading={handleStartLoading}
+                        onstoploading={handleStopLoading}
+                        onrecordcreated={handleRecordCreated}
+                        onpreventnext={handlePreventNext}
+                        province={province}
+                        source={source}
+                        current-user={currentUser}
+                        class="slds-hide"
+                    ></c-opportunity-wizard-incapacidad-permanente-basic>
+                </template>
+                <template lwc:else>
+                    <c-opportunity-wizard-incapacidad-permanente
+                        account-id={recordId}
+                        onokay={handleOkay}
+                        onbuttonupdate={handleButtonUpdate}
+                        onstartloading={handleStartLoading}
+                        onstoploading={handleStopLoading}
+                        onrecordcreated={handleRecordCreated}
+                        onpreventnext={handlePreventNext}
+                        province={province}
+                        source={source}
+                        class="slds-hide"
+                    ></c-opportunity-wizard-incapacidad-permanente>
+                </template>
+            </template>
+            <template lwc:if={isPremium}>
+                <c-opportunity-wizard-premium
+                    account-id={recordId}
+                    onokay={handleOkay}
+                    onbuttonupdate={handleButtonUpdate}
+                    onstartloading={handleStartLoading}
+                    onstoploading={handleStopLoading}
+                    onrecordcreated={handleRecordCreated}
+                    onpreventnext={handlePreventNext}
+                    source={source}
+                    class="slds-hide"
+                ></c-opportunity-wizard-premium>
+            </template>
+            <template lwc:if={isRevisionOficio}>
+                <c-opportunity-wizard-revision-oficio
+                    account-id={recordId}
+                    onokay={handleOkay}
+                    onbuttonupdate={handleButtonUpdate}
+                    onstartloading={handleStartLoading}
+                    onstoploading={handleStopLoading}
+                    onrecordcreated={handleRecordCreated}
+                    onpreventnext={handlePreventNext}
+                    source={source}
+                    class="slds-hide"
+                ></c-opportunity-wizard-revision-oficio>
+            </template>
+            <template lwc:if={isCompatibilidad}>
+                <c-opportunity-wizard-compatibilidad
+                    account-id={recordId}
+                    onokay={handleOkay}
+                    onbuttonupdate={handleButtonUpdate}
+                    onstartloading={handleStartLoading}
+                    onstoploading={handleStopLoading}
+                    onrecordcreated={handleRecordCreated}
+                    onpreventnext={handlePreventNext}
+                    source={source}
+                    class="slds-hide"
+                ></c-opportunity-wizard-compatibilidad>
+            </template>
+            <template lwc:if={isComplementoPaternidad}>
+                <c-opportunity-wizard-complemento-paternidad
+                    account-id={recordId}
+                    onokay={handleOkay}
+                    onbuttonupdate={handleButtonUpdate}
+                    onstartloading={handleStartLoading}
+                    onstoploading={handleStopLoading}
+                    onrecordcreated={handleRecordCreated}
+                    onpreventnext={handlePreventNext}
+                    source={source}
+                    class="slds-hide"
+                ></c-opportunity-wizard-complemento-paternidad>
+            </template>
+            <template lwc:if={isJubilacion}>
+                <c-opportunity-wizard-jubilacion
+                    account-id={recordId}
+                    onokay={handleOkay}
+                    onbuttonupdate={handleButtonUpdate}
+                    onstartloading={handleStartLoading}
+                    onstoploading={handleStopLoading}
+                    onrecordcreated={handleRecordCreated}
+                    onpreventnext={handlePreventNext}
+                    source={source}
+                    class="slds-hide"
+                ></c-opportunity-wizard-jubilacion>
+            </template>
+            <template lwc:if={isConsultoriaPrivada}>
+                <c-opportunity-wizard-consultoria-privada
+                    account-id={recordId}
+                    onokay={handleOkay}
+                    onbuttonupdate={handleButtonUpdate}
+                    onstartloading={handleStartLoading}
+                    onstoploading={handleStopLoading}
+                    onrecordcreated={handleRecordCreated}
+                    onpreventnext={handlePreventNext}
+                    source={source}
+                    class="slds-hide"
+                ></c-opportunity-wizard-consultoria-privada>
+            </template>
+            <template lwc:if={isDespido}>
+                <c-opportunity-wizard-despido
+                    account-id={recordId}
+                    onokay={handleOkay}
+                    onbuttonupdate={handleButtonUpdate}
+                    onstartloading={handleStartLoading}
+                    onstoploading={handleStopLoading}
+                    onrecordcreated={handleRecordCreated}
+                    onpreventnext={handlePreventNext}
+                    province={province}
+                    source={source}
+                    class="slds-hide"
+                ></c-opportunity-wizard-despido>
+            </template>
+            <template lwc:if={isDiscapacidad}>
+                <c-opportunity-wizard-discapacidad
+                    account-id={recordId}
+                    onokay={handleOkay}
+                    onbuttonupdate={handleButtonUpdate}
+                    onstartloading={handleStartLoading}
+                    onstoploading={handleStopLoading}
+                    onrecordcreated={handleRecordCreated}
+                    onpreventnext={handlePreventNext}
+                    source={source}
+                    class="slds-hide"
+                ></c-opportunity-wizard-discapacidad>
+            </template>
+            <template lwc:if={isAltaMedica}>
+                <c-opportunity-wizard-alta-medica
+                    account-id={recordId}
+                    onokay={handleOkay}
+                    onbuttonupdate={handleButtonUpdate}
+                    onstartloading={handleStartLoading}
+                    onstoploading={handleStopLoading}
+                    onrecordcreated={handleRecordCreated}
+                    onpreventnext={handlePreventNext}
+                    province={province}
+                    source={source}
+                    class="slds-hide"
+                ></c-opportunity-wizard-alta-medica>
+            </template>
+            <template lwc:if={isSeguroVida}>
+                <c-opportunity-wizard-seguro-vida
+                    account-id={recordId}
+                    onokay={handleOkay}
+                    onbuttonupdate={handleButtonUpdate}
+                    onstartloading={handleStartLoading}
+                    onstoploading={handleStopLoading}
+                    onrecordcreated={handleRecordCreated}
+                    onpreventnext={handlePreventNext}
+                    source={source}
+                    class="slds-hide"
+                ></c-opportunity-wizard-seguro-vida>
+            </template>
+        </lightning-modal-body>
+        <lightning-modal-footer>
+            <lightning-button
+                label="Siguiente"
+                data-name="footer"
+                data-action="next"
+                class="slds-m-around_xx-small"
+                onclick={handleClick}
+                disabled={preventNext}
+            ></lightning-button>
+            <lightning-button
+                label="Crear oportunidad"
+                data-name="footer"
+                data-action="save"
+                class="slds-hide slds-m-around_xx-small"
+                onclick={handleClick}
+                disabled={preventNext}
+            ></lightning-button>
+            <lightning-button
+                label="Pagar ahora"
+                data-name="footer"
+                data-action="pay"
+                class="slds-hide slds-m-around_xx-small"
+                onclick={handleClick}
+                disabled={preventNext}
+            ></lightning-button>
+        </lightning-modal-footer>
+    </div>
+</template>

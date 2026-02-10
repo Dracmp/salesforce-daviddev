@@ -1,0 +1,47 @@
+.contactable-card {
+    border-radius: 8px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.contactable-card article {
+    border: none;
+    box-shadow: none;
+}
+
+.status {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 1rem;
+    font-weight: bold;
+    text-align: center;
+    border-radius: .5rem;
+    padding: 1rem;
+    justify-content: center;
+    width: 100%;
+    align-items: flex-start;
+}
+
+.contactable {
+    background-color: #28a745; /* Green */
+    color: #fff;
+}
+
+.not-contactable {
+    background-color: #c9563d; /* Red */
+    color: #fff;
+}
+
+.message {
+    flex-grow: 1;
+    width: fit-content;
+    max-width: fit-content;
+    font-size: 1.35rem;
+}
+
+span.contact-icon {
+    font-size: 1.35rem;
+}

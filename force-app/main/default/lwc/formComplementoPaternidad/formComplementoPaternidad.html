@@ -1,0 +1,244 @@
+<template>
+    <div style="height: 90vh" lwc:ref="spinnerContainer" class="slds-hide">
+        <lightning-spinner alternative-text="Loading"></lightning-spinner>
+    </div>
+
+    <div lwc:ref="bodyContainer">
+        <lightning-layout multiple-rows if:true={isFirstPage}>
+            <lightning-layout-item size="12" class="slds-var-p-vertical_xx-small slds-var-p-horizontal_x-small">
+                <lightning-combobox
+                    name="progress"
+                    label="¿Qué tipo de prestación te reconocieron?"
+                    placeholder="Selecciona"
+                    data-opportunity-field-name="PrestacionPaternidad__c"
+                    options={prestacionOptions}
+                    onchange={handleChange}
+                    value={opportunity.PrestacionPaternidad__c}
+                ></lightning-combobox>
+            </lightning-layout-item>
+            <lightning-layout-item size="12" class="slds-var-p-vertical_xx-small slds-var-p-horizontal_x-small">
+                <lightning-input
+                    type="date"
+                    name="date"
+                    label="¿En qué fecha? (debe ser entre 01/01/2016 y 03/02/2021)"
+                    data-opportunity-field-name="FechaResolucionSentenciaPaternidad__c"
+                    onchange={handleChange}
+                    value={opportunity.FechaResolucionSentenciaPaternidad__c}
+                    min="01/01/2016"
+                    message-when-range-underflow="Debes introducir una fecha superior a 01/01/2016."
+                    max="03/02/2021"
+                    message-when-range-overflow="Debes introducir una fecha inferior a 03/02/2021."
+                ></lightning-input>
+            </lightning-layout-item>
+            <lightning-layout-item size="12" class="slds-var-p-vertical_xx-small slds-var-p-horizontal_x-small">
+                <lightning-combobox
+                    name="progress"
+                    label="¿Cuántos hijos tienes?"
+                    placeholder="Selecciona"
+                    data-opportunity-field-name="NumeroHijosComplementoPaternidad__c"
+                    options={hijos}
+                    onchange={handleChange}
+                    value={opportunity.NumeroHijosComplementoPaternidad__c}
+                ></lightning-combobox>
+            </lightning-layout-item>
+            <template if:true={showCuantia}>
+                <lightning-layout-item size="12" class="slds-var-p-vertical_xx-small slds-var-p-horizontal_x-small">
+                    <lightning-input
+                        type="number"
+                        name="cuantia"
+                        label="¿Qué cuantía percibes mensualmente de la pensión?"
+                        data-opportunity-field-name="ImportePensionReconocido__c"
+                        formatter="currency"
+                        onchange={handleChange}
+                        value={opportunity.ImportePensionReconocido__c}
+                        min="0"
+                        message-when-range-underflow="Debes introducir valores positivos."
+                        max="9999.99"
+                        message-when-range-overflow="Sólo puedes introducir cuatro caracteres enteros."
+                        step="0.01"
+                        message-when-step-mismatch="Sólo puedes introducir dos decimales."
+                    ></lightning-input>
+                </lightning-layout-item>
+            </template>
+        </lightning-layout>
+
+        <lightning-layout multiple-rows if:true={isSecondPage}>
+            <lightning-layout-item size="6" class="slds-var-p-vertical_xx-small slds-var-p-horizontal_x-small">
+                <lightning-input
+                    type="text"
+                    label="Nombre"
+                    data-account-field-name="FirstName"
+                    onchange={handleChange}
+                    value={personAccount.FirstName}
+                ></lightning-input>
+            </lightning-layout-item>
+            <lightning-layout-item size="6" class="slds-var-p-vertical_xx-small slds-var-p-horizontal_x-small">
+                <lightning-input
+                    type="text"
+                    label="Apellidos"
+                    data-account-field-name="LastName"
+                    onchange={handleChange}
+                    value={personAccount.LastName}
+                ></lightning-input>
+            </lightning-layout-item>
+            <lightning-layout-item size="12" class="slds-var-p-vertical_xx-small slds-var-p-horizontal_x-small">
+                <lightning-input
+                    type="email"
+                    label="Email"
+                    data-account-field-name="PersonEmail"
+                    onchange={handleChange}
+                    value={personAccount.PersonEmail}
+                ></lightning-input>
+            </lightning-layout-item>
+            <lightning-layout-item size="12" class="slds-var-p-vertical_xx-small slds-var-p-horizontal_x-small">
+                <lightning-input
+                    type="tel"
+                    label="Teléfono"
+                    data-account-field-name="Phone"
+                    onchange={handleChange}
+                    value={personAccount.Phone}
+                ></lightning-input>
+            </lightning-layout-item>
+        </lightning-layout>
+
+        <lightning-layout multiple-rows if:true={isThirdPage}>
+            <template lwc:if={asesor.InBusinessHours__c}>
+                <lightning-layout-item size="12" class="copy-form">
+                    <div class="slds-text-align_left">
+                        ¡Gracias, <strong>{personAccount.FirstName}</strong>! Tu caso puede ser <strong>viable</strong>. Para estudiarlo, se te ha asignado un <strong>asesor personal</strong>:
+                        <i> {asesor.FirstName}</i>. Su número de teléfono es <i>{asesor.Phone}</i>, y su correo electrónico es <i>{asesor.Email}</i>.
+                    </div>
+                    <div class="slds-text-align_left">
+                        A continuación, <strong>te va a llegar un e-mail informativo</strong>. Por favor, consúltalo verificando que no esté en la carpeta de
+                        spam o correo no deseado. Ahora te ofrecemos <strong>dos opciones a elegir</strong>: que nos llames o que seamos nosotros quienes nos
+                        pongamos en contacto contigo por teléfono.
+                    </div>
+                </lightning-layout-item>
+
+                <lightning-layout-item size="6" class="slds-align_absolute-center slds-var-p-vertical_small">
+                    <a class="ca-call-button" href={hrefCall} onclick={handleClick} name="now">Llamar ahora</a>
+                </lightning-layout-item>
+                <lightning-layout-item size="6" class="slds-align_absolute-center slds-var-p-vertical_small">
+                    <a class="ca-call-button" onclick={handleClick} name="later">Prefiero que me llamen</a>
+                </lightning-layout-item>
+
+                <lightning-layout-item size="6" class="slds-var-p-vertical_small slds-hide" alignment-bump="left" lwc:ref="callOptions">
+                    <lightning-radio-group
+                        name="radioGroup"
+                        variant="label-hidden"
+                        options={callOptions}
+                        type="radio"
+                        class="slds-align_absolute-center"
+                        onchange={handleChange}
+                        data-opportunity-field-name="CallPreference__c"
+                    ></lightning-radio-group>
+                </lightning-layout-item>
+            </template>
+
+            <template lwc:else>
+                <lightning-layout-item size="12" class="copy-form">
+                    <div class="slds-text-align_left">
+                        ¡Gracias, <strong>{personAccount.FirstName}</strong>! Tu caso puede ser viable. Para estudiarlo, se te ha asignado un
+                        <strong> asesor personal</strong>: <i>{asesor.FirstName}</i>, que se pondrá en contacto contigo en
+                        <strong> horario laboral</strong>. Nuestro horario es de lunes a jueves de 9:00 a 14:00 y de 16:00 a 19:00, y viernes de
+                        9:00 a 14:00.
+                    </div>
+                    <div class="slds-text-align_left">
+                        El número de teléfono de tu asesor es {asesor.Phone}, para que puedas identificar la llamada
+                        <strong> -o por si necesitaras contactar con urgencia-</strong>. Y su correo electrónico es {asesor.Email}. Ahora
+                        <strong> te va a llegar un e-mail informativo</strong>. Por favor, consúltalo verificando que no esté en la carpeta de
+                        spam o correo no deseado.
+                    </div>
+                </lightning-layout-item>
+            </template>
+        </lightning-layout>
+
+        <lightning-layout multiple-rows if:true={isFourthPage}>
+            <lightning-layout-item size="12" class="copy-form">
+                <div class="slds-text-align_left">
+                    ¡Gracias, <strong>{personAccount.FirstName}</strong>! Tu asesor personal
+                    <strong> se pondrá en contacto contigo en la franja que has elegido</strong>.
+                </div>
+                <div class="slds-text-align_left">
+                    Recuerda que su número de teléfono es {asesor.Phone}, para que puedas identificar la llamada
+                    <strong> -o por si necesitaras contactar con urgencia-</strong>. Y su correo electrónico es {asesor.Email}.
+                    <strong> Recuerda verificar tu buzón de correo</strong>. electrónico.
+                </div>
+            </lightning-layout-item>
+        </lightning-layout>
+
+  <!--       <lightning-layout multiple-rows if:true={isFifthPage}>
+            <lightning-layout-item size="12">
+                <div class="slds-text-align_center">Usted se está poniendo en contacto con el asesor {asesor.FirstName} {asesor.LastName}.</div>
+            </lightning-layout-item>
+        </lightning-layout> -->
+
+        <div class="slds-clearfix slds-var-p-vertical_small slds-var-p-horizontal_x-small" if:false={isLoadingPage}>
+            
+            <template if:true={showValorationActive}>
+                <div class="valoration-alert slds-m-vertical_medium">
+                    <h2 class="title-valoration">Ya existe una valoración con estos datos</h2>
+                    <div class="content-valoration">
+                    Se encontró una valoración vinculada a los datos que has introducido. Para continuar el proceso haz clic en el siguiente botón. Si necesitas cambiar o modificar los datos de tu valoración ponte en contacto con nosotros.
+                    </div>
+                    <lightning-layout-item size="6" class="slds-align_absolute-center slds-var-p-vertical_small">
+                        <a class="ca-call-button" href={valorationUrl} name="now">Ir a mi valoración</a>
+                    </lightning-layout-item>
+                </div>                    
+            </template>
+            
+            <template if:true={isFirstPage}>
+                <div class="slds-float_right">
+                    <template lwc:if={preventNext}>
+                        <lightning-button
+                            variant="brand"
+                            label="Seguir"
+                            title="Seguir"
+                            name="next"
+                            onclick={handleClick}
+                            disabled
+                        ></lightning-button>
+                    </template>
+                    <template lwc:else>
+                        <lightning-button variant="brand" label="Seguir" title="Seguir" name="next" onclick={handleClick}></lightning-button>
+                    </template>
+                </div>
+            </template>
+
+            <template if:true={isSecondPage}>
+                <div class="slds-float_left">
+                    <lightning-button label="Atrás" title="Atrás" name="back" onclick={handleClick}></lightning-button>
+                </div>
+                <div class="slds-float_right">
+                    <template lwc:if={preventNext}>
+                        <lightning-button
+                            variant="brand"
+                            label="Seguir"
+                            title="Seguir"
+                            name="next"
+                            onclick={handleClick}
+                            disabled
+                        ></lightning-button>
+                    </template>
+                    <template lwc:else>
+                        <lightning-button variant="brand" label="Seguir" title="Seguir" name="next" onclick={handleClick}></lightning-button>
+                    </template>
+                </div>
+            </template>
+
+            <template if:true={isThirdPage}>
+                <div class="slds-float_right">
+                    <lightning-button
+                        variant="brand"
+                        label="Seguir"
+                        title="Seguir"
+                        name="next"
+                        onclick={handleClick}
+                        class="slds-hide"
+                        disabled={preventNext}
+                    ></lightning-button>
+                </div>
+            </template>
+        </div>
+    </div>
+</template>

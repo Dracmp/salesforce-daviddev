@@ -1,0 +1,34 @@
+<template>
+    <div style="display: flex;">
+        <div class="slds-p-around_small" style="width: 30%;">
+            <!-- Campo DocumentTypification__c -->
+            <lightning-record-edit-form object-api-name="DocumentTypification__c">
+                <lightning-input-field class="ob-input" name="type" label="Tipificación de documentos" required="true"
+                    value={doc.type} field-name="Type__c" onchange={handleOnChange} disabled={disabledTypification}>
+                </lightning-input-field>
+            </lightning-record-edit-form>
+
+            <!-- Valoraciones -->
+            <lightning-combobox class="ob-input" data-name="valoracionId" name="valoracionId" label="Valoracion" value={doc.valoracionId}
+                required="true" placeholder="Selecciona una opción" options={valoracionesOptions}
+                disabled={disabledValoracion} onchange={handleOnChange}>
+            </lightning-combobox>
+
+            <lightning-record-edit-form object-api-name="DocumentTypification__c">
+                <lightning-input-field data-name="RejectedReason" class="ob-input" name="rejectedReason" field-name="RejectedReason__c" onchange={handleOnChange} required></lightning-input-field>
+                <lightning-input-field data-name="RejectedReasonDescription" name="rejectedReasonDescription" field-name="RejectedReasonDescription__c" onchange={handleOnChange}></lightning-input-field>
+            </lightning-record-edit-form>
+
+        </div>
+        <div class="slds-p-around_small" style="width: 70%;">
+            <!-- Renderizado de PDF -->
+            <template if:true={isPdf}>
+                <iframe src={doc.url} width="100%" height="600px"></iframe>
+            </template>
+            <!-- Renderizado de imagen -->
+            <template if:true={isImage}>
+                <img src={doc.url} width="100%" alt="Render de Imagen" />
+            </template>
+        </div>
+    </div>
+</template>

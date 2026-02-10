@@ -1,0 +1,29 @@
+.ca-title {
+    text-align: center;
+    font-size: 1rem;
+    margin: 1rem auto;
+}
+
+.ca-price {
+    text-align: center;
+    margin: 1rem auto;
+    font-size: 2rem;
+    font-weight: bold;
+}
+
+.ca-subtitle {
+    margin: 1rem auto;
+    font-weight: bold;
+    font-size: 0.95rem;
+}
+
+ul.ca-list {
+    list-style: inherit;
+    font-size: 0.8rem;
+    margin: 1rem;
+}
+
+ul.ca-list li {
+    padding: 0.25rem;
+    margin: 1rem 1rem 2rem;
+}

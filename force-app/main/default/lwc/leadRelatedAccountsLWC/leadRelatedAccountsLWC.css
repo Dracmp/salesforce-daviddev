@@ -1,0 +1,173 @@
+:host {
+    display: block;
+}
+
+/* ───────── Toolbar ───────── */
+.toolbar {
+    display: flex;
+    justify-content: flex-end;
+    padding: 0.25rem 0.75rem 0 0.75rem;
+    position: absolute;
+    top: 0.35rem;
+    right: 0;
+}
+
+.refresh-btn {
+    --slds-c-button-color-border: transparent;
+}
+
+/* ───────── Loading ───────── */
+.loading-wrap {
+    display: flex;
+    justify-content: center;
+    padding: 1rem 0;
+}
+
+/* ───────── Account list ───────── */
+.account-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 0.75rem;
+}
+
+.account-card {
+    border: 1px solid var(--lwc-colorBorder, #d8dde6);
+    border-radius: 0.5rem;
+    background: var(--lwc-colorBackgroundAlt, #fff);
+    padding: 0.75rem 1rem;
+    box-shadow: var(--lwc-shadowDropSmall, 0 1px 2px rgba(0, 0, 0, 0.1));
+}
+
+.account-header {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-bottom: 0.25rem;
+}
+
+.account-name {
+    color: var(--lwc-brandTextLink, var(--lwc-brandAccessible)); /* org link color */
+    font-weight: 600;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    font-size: 0.9rem;
+    margin-bottom: 0.25rem;
+}
+
+.account-name:hover {
+    text-decoration: underline;
+}
+
+.match-icon {
+    color: var(--lwc-colorTextWeak, #666);
+}
+
+.account-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--lwc-colorTextWeak, #444);
+    font-size: 0.8rem;
+    margin-bottom: 0.5rem;
+}
+
+.meta-ico {
+    margin-right: 0.25rem;
+}
+
+/* ───────── Opportunities ───────── */
+.opps-title {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--lwc-colorTextLabel, #5f5f5f);
+    margin: 1rem 0 0.5rem;
+}
+
+.opps-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.opp-item {
+    border: 1px solid var(--lwc-colorBorder, #e5e5e5);
+    border-radius: 0.25rem;
+    padding: 0.5rem 0.75rem;
+    background: var(--lwc-colorBackgroundAlt, #f8f8f8);
+}
+
+.opp-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.opp-name {
+    color: var(--lwc-brandTextLink, var(--lwc-brandAccessible));
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.opp-name:hover {
+    text-decoration: underline;
+}
+
+.opp-stage {
+    background: var(--lwc-brandTextLink, var(--lwc-brandAccessible));
+    color: #ffffff;
+    font-size: 0.75rem;
+    border-radius: 1rem;
+    padding: 0.15rem 0.6rem;
+}
+
+.opp-date {
+    font-size: 0.8rem;
+    color: var(--lwc-colorTextWeak, #666);
+    margin-top: 0.25rem;
+}
+
+/* ───────── Empty & Error States ───────── */
+.empty-state,
+.error {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1rem 1rem 1rem;
+    color: var(--lwc-colorTextWeak, #666);
+}
+
+.empty-ops {
+    font-size: 0.85rem;
+    font-style: italic;
+    color: var(--lwc-colorTextWeak, #666);
+    margin-top: 0.25rem;
+}
+
+/* ───────── Match Highlights ───────── */
+.meta-text {
+    font-size: 0.8rem;
+    color: var(--lwc-colorTextWeak, #444);
+}
+
+.highlight {
+    color: var(--lwc-brandTextLink, #ba0517) !important; /* brand-aware red or theme accent */
+    font-weight: 600;
+}
+
+.view-all {
+    margin: 1rem 0 .5rem;
+    display: flex;
+    justify-content: center;
+}
+
+/* ───────── Responsive ───────── */
+@media (max-width: 600px) {
+    .opp-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}

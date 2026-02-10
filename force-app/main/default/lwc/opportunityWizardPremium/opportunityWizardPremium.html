@@ -1,0 +1,90 @@
+<template>
+    <lightning-record-edit-form object-api-name="Opportunity" onerror={handleError} onsuccess={handleSuccess} record-id={opportunityId} onload={handleLoad}>
+        <div data-page="1">
+            <lightning-layout multiple-rows>
+                <template for:each={plans} for:item="plan">
+                    <lightning-layout-item size="4" key={plan.productName}>
+                        <div class="ca-plan-container">
+                            <lightning-layout multiple-rows>
+                                <lightning-layout-item size="12">
+                                    <div class="ca-plan">{plan.productName}</div>
+                                </lightning-layout-item>
+                                <template for:each={plan.prices} for:item="price">
+                                    <lightning-layout-item size="6" key={price.pricebookEntryId}>
+                                        <lightning-layout multiple-rows>
+                                            <lightning-layout-item size="12">
+                                                <div class="ca-period">{price.priceName}</div>
+                                            </lightning-layout-item>
+                                            <lightning-layout-item size="12">
+                                                <div class="ca-button-plan">
+                                                    <lightning-button
+                                                        label="Seleccionar"
+                                                        data-name="plan"
+                                                        data-pricebook-entry-id={price.pricebookEntryId}
+                                                        data-stripe-id={price.stripeId}
+                                                        data-billing-cycle={price.billingCycle}
+                                                        data-monthly-amount={price.monthlyAmount}
+                                                        data-yearly-amount={price.yearlyAmount}
+                                                        onclick={handleClick}
+                                                    ></lightning-button>
+                                                </div>
+                                            </lightning-layout-item>
+                                            <lightning-layout-item size="6">
+                                                <div class="ca-price">{price.monthlyAmount}€/mes</div>
+                                            </lightning-layout-item>
+                                            <lightning-layout-item size="6">
+                                                <div class="ca-price">{price.yearlyAmount}€/año</div>
+                                            </lightning-layout-item>
+                                            <template for:each={price.perks} for:item="perk">
+                                                <lightning-layout-item size="12" key={perk.index}>
+                                                    <div class={perk.type}>{perk.text}</div>
+                                                </lightning-layout-item>
+                                            </template>
+                                        </lightning-layout>
+                                    </lightning-layout-item>
+                                </template>
+                            </lightning-layout>
+                        </div>
+                    </lightning-layout-item>
+                </template>
+
+                <lightning-layout-item size="12">
+                    <lightning-input-field variant="label-stacked" field-name="Discount__c" onchange={handleDiscountChange}> </lightning-input-field>
+                </lightning-layout-item>
+            </lightning-layout>
+        </div>
+        <div data-page="2" class="slds-hide">
+            <lightning-layout multiple-rows>
+                <lightning-layout-item size="12">
+                    <lightning-input-field variant="label-stacked" field-name="Motivo_Contrataci_n__c"> </lightning-input-field>
+                </lightning-layout-item>
+                <lightning-layout-item size="6">
+                    <lightning-combobox
+                        label="Está interesado en una IP"
+                        placeholder="Selecciona una opción"
+                        options={interestOptions}
+                    ></lightning-combobox>
+                </lightning-layout-item>
+                <lightning-layout-item size="6">
+                    <lightning-input-field variant="label-stacked" field-name="WorkingSituation__c"> </lightning-input-field>
+                </lightning-layout-item>
+                <lightning-layout-item size="12">
+                    <lightning-input
+                        type="toggle"
+                        label="¿Tiene alguna pregunta ya para trasladar al abogado una vez se haga premium?"
+                        name="input1"
+                        message-toggle-active="Sí"
+                        message-toggle-inactive="No"
+                        class="slds-p-top_small"
+                        data-name="question"
+                        onchange={handleChange}
+                    ></lightning-input>
+                </lightning-layout-item>
+                <lightning-layout-item size="12" data-name="textQuestion" class="slds-hide">
+                    <label class="slds-form-element__label">Escribir pregunta de forma pormenorizada</label>
+                    <lightning-input-field variant="label-hidden" field-name="pregunta_premium_onboarding__c"> </lightning-input-field>
+                </lightning-layout-item>
+            </lightning-layout>
+        </div>
+    </lightning-record-edit-form>
+</template>

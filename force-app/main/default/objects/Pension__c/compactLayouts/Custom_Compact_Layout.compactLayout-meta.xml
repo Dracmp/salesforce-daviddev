@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CompactLayout xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Custom_Compact_Layout</fullName>
+    <fields>Name</fields>
+    <fields>NASS__c</fields>
+    <fields>DNI__c</fields>
+    <fields>Fecha_de_efectos__c</fields>
+    <fields>Fecha_del_informe__c</fields>
+    <fields>Dias_Cotizados_VL__c</fields>
+    <fields>Dias_Cotizados_clculo__c</fields>
+    <fields>Das_Cotizados_ltimos_10__c</fields>
+    <fields>Carencia_General__c</fields>
+    <fields>Carencia_Especfica__c</fields>
+    <label>Custom Compact Layout</label>
+</CompactLayout>

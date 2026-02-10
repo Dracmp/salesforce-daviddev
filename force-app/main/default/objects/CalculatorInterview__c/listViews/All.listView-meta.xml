@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>All</fullName>
+    <columns>NAME</columns>
+    <columns>CREATED_DATE</columns>
+    <columns>BaseReguladora__c</columns>
+    <columns>AccountId__c</columns>
+    <columns>FechaNacimiento__c</columns>
+    <columns>Nombre__c</columns>
+    <columns>Apellidos__c</columns>
+    <columns>Email__c</columns>
+    <columns>OBJECT_ID</columns>
+    <columns>ValoracionAsesor__c</columns>
+    <columns>BuyerPersona__c</columns>
+    <columns>Edad__c</columns>
+    <columns>GradoIpReconocido__c</columns>
+    <columns>GradoIpAnterior__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>AccountId__c</field>
+        <operation>notEqual</operation>
+    </filters>
+    <filters>
+        <field>ValoracionAsesor__c</field>
+        <operation>equals</operation>
+        <value>1</value>
+    </filters>
+    <label>All</label>
+</ListView>

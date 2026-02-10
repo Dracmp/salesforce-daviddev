@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CompactLayout xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>CompactLO</fullName>
+    <fields>Title</fields>
+    <fields>RecordTypeId</fields>
+    <fields>ArticleNumber</fields>
+    <fields>PublishStatus</fields>
+    <fields>LastModifiedDate</fields>
+    <fields>VersionNumber</fields>
+    <fields>ValidationStatus</fields>
+    <label>CompactLO</label>
+</CompactLayout>

@@ -1,0 +1,39 @@
+<template>
+      <lightning-record-edit-form object-api-name="DocumentTypification__c" record-id={documentTypificationId}>
+          <lightning-input-field data-name="DocumentDate__c" class="ob-input" name="DocumentDate__c" required="true"
+              field-name="DocumentDate__c">
+          </lightning-input-field>
+
+          <lightning-combobox class="ob-input" name="Sentence__c" label="Sentencia"
+              required="true" placeholder="Selecciona una opción" options={sentences}
+              value={sentenceValue} data-name="Sentence__c" onchange={handleSentenceChange}>
+          </lightning-combobox>
+      </lightning-record-edit-form>
+
+      <!-- Campos de Sentence como inputs normales -->
+      <lightning-input data-name="SentenceNumber__c" class="ob-input" name="SentenceNumber__c"
+          label="Número de Sentencia" required="true" type="text" value={sentenceNumberValue}>
+      </lightning-input>
+
+      <lightning-input data-name="Court__c" class="ob-input" name="Court__c"
+          label="Tribunal" required="true" type="text" value={courtNameValue}>
+      </lightning-input>
+
+      <lightning-textarea data-name="SentenceDecision__c" class="ob-input" name="SentenceDecision__c"
+          label="Decisión" required="true" value={sentenceDecisionValue}>
+      </lightning-textarea>
+
+      <lightning-textarea data-name="RatioDecidendi__c" class="ob-input" name="RatioDecidendi__c"
+          label="Ratio Decidendi" required="true" value={ratioDecidendiValue}>
+      </lightning-textarea>
+
+      <lightning-textarea data-name="ProvenFact__c" class="ob-input" name="ProvenFact__c"
+          label="Hechos Probados" required="true" value={provenFactValue}>
+      </lightning-textarea>
+
+      <template if:true={showSpinner}>
+          <div class="spinner">
+              <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+          </div>
+      </template>
+  </template>

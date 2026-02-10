@@ -1,0 +1,36 @@
+<template>
+    <div>
+        <div class="slds-file slds-file_card slds-has-title" onclick={previewHandler}>
+            <figure>
+                <a class="slds-file__crop">
+                    <span class="slds-assistive-text">Preview:</span>
+                    <template if:true={isImage}>
+                        <img src={url} alt={altText} />
+                    </template>
+                    <template if:false={isImage}>
+                        <span class="slds-file__icon slds-icon_container" title="image">
+                            <lightning-icon icon-name={iconName} alternative-text={docTitle} title={docTitle}
+                                size="medium">
+                            </lightning-icon>
+                            <span class="slds-assistive-text">Image Title</span>
+                        </span>
+
+                    </template>
+
+                </a>
+                <figcaption class="slds-file__title slds-file__title_card">
+                    <div class="slds-media slds-media_small slds-media_center">
+                        <lightning-icon icon-name={iconName} alternative-text={docTitle} title={docTitle}
+                            size="xx-small">
+                            <span class="slds-assistive-text">{docTitle}.{extension}</span>
+                        </lightning-icon>
+                        <div class="slds-media__body">
+                            <span class="slds-file__text slds-truncate"
+                                title={docTitle}>&nbsp;{docTitle}</span>
+                        </div>
+                    </div>
+                </figcaption>
+            </figure>
+        </div>
+    </div>
+</template>

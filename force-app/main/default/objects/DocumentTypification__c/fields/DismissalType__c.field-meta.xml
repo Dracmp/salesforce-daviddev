@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>DismissalType__c</fullName>
+    <label>Tipo de despido</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Objetivo</fullName>
+                <default>false</default>
+                <label>Objetivo</label>
+            </value>
+            <value>
+                <fullName>Disciplinario</fullName>
+                <default>false</default>
+                <label>Disciplinario</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

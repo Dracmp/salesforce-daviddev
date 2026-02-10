@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>PaymentMethod__c</fullName>
+    <label>Método de pago</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>01</fullName>
+                <default>false</default>
+                <label>Transferencia bancaria</label>
+            </value>
+            <value>
+                <fullName>02</fullName>
+                <default>false</default>
+                <label>Recibo domiciliado</label>
+            </value>
+            <value>
+                <fullName>Tarjeta de Crédito</fullName>
+                <default>false</default>
+                <label>Tarjeta de Crédito</label>
+            </value>
+            <value>
+                <fullName>Metálico</fullName>
+                <default>false</default>
+                <label>Metálico</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

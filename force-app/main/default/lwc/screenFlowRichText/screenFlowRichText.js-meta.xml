@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>59.0</apiVersion>
+    <isExposed>true</isExposed>
+    <masterLabel>Rich Text Area</masterLabel>
+    <description>Rich Text Area</description>
+    <targets>
+        <target>lightning__FlowScreen</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightning__FlowScreen">
+            <property name="fieldLabel" label="Field Label" type="String" required="true" default="Rich Text" description="Etiqueta en el editor de texto enriquecido."/>
+            <property name="fieldValue" label="Field Value" type="String" description="El contenido HTML en el editor de texto enriquecido."/>
+            <property name="required" label="Required" type="Boolean" required="true" default="false" description="Especifica si el campo es obligatorio."/>
+            <property name="fieldLength" label="Field Length" type="Integer" required="true" default="32768" description="Máximo de 131.702 caracteres en líneas separadas."/>
+            <property name="visibleLines" label="# Visible Lines" type="Integer" required="true" default="10" description="Nº de líneas visibles cuando estás editando el campo."/>
+            <property name="recordId" label="Share with Entity Id" type="String" description="Entity ID con la que compartir una imagen."/>
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

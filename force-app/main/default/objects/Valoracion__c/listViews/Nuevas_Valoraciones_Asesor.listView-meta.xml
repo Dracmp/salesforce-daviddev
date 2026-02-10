@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Nuevas_Valoraciones_Asesor</fullName>
+    <columns>NAME</columns>
+    <columns>Stage__c</columns>
+    <columns>CREATED_DATE</columns>
+    <columns>ContactDate__c</columns>
+    <columns>BuyerPersona__c</columns>
+    <columns>First_Document_Added__c</columns>
+    <filterScope>Mine</filterScope>
+    <filters>
+        <field>Stage__c</field>
+        <operation>equals</operation>
+        <value>DNI introducido,Pendiente</value>
+    </filters>
+    <label>Nuevas Valoraciones</label>
+</ListView>

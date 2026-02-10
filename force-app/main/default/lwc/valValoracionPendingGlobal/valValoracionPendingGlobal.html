@@ -1,0 +1,141 @@
+<template>
+    <article style="width: 100%;">
+        <div style="width: 60%; margin-left: auto; margin-right: auto;">
+
+            <!-- FILTROS DOCUMENTOS -->
+            <div style="background-color: white; border-radius: 3px; border: 1px solid #e7e7e7;">
+                <div style="display: grid; grid-template-columns: repeat(5, 1fr); padding: 10px; column-gap: 10px;">
+                    <template for:each={FILTERS} for:item="filter">
+                        <template if:false={filter.combobox}>
+                            <lightning-input key={filter.apiName} name={filter.apiName} type={filter.type} label={filter.label} value={filter.value} onchange={handleFilterChange}></lightning-input>
+                        </template>
+                        <template if:true={filter.combobox}>
+                            <lightning-combobox key={filter.apiName} name={filter.apiName} label={filter.label} value={filter.value} options={filter.options} onchange={handleFilterChange} ></lightning-combobox>
+                        </template>
+                    </template>
+                </div>
+                <div style="width: 100%; display: flex;">
+                    <lightning-button style="margin: 0px auto; padding: 10px 0px;" label="Buscar" variant="brand" onclick={handleSaveFilters}></lightning-button>
+                </div>
+            </div>
+
+
+
+            <!-- VALORACIONES -->
+            <template if:true={showSpinner}>
+                <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+            </template>
+            <template if:false={showSpinner}>
+                <div if:true={clients} style="margin-top: 30px;">
+                    <template for:each={processedClients} for:item="client">
+                        <div key={client.clientId} class="file-box">
+                            <div style="background-color: #b5b7bb; width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); padding-top: 10px; padding-bottom: 10px; border-radius: 3px;">
+                                <template for:each={client.fields} for:item="field" style="display: flex; padding-left: 10px;">
+                                    <span key={field.label} style="padding-left: 10px;"><strong>{field.label}</strong> {field.value}</span>
+                                </template>
+                            </div>
+                            <template for:each={client.documentList} for:item="doc">
+                                <div key={doc.docTypeId} style="background-color: white; display: flex; width: 100%; height: fit-content; margin-bottom: 20px; border-radius: 3px; border: 1px solid #e7e7e7;">
+                                    <div style="width: 50%; justify-content: center;">
+                                        <div style="width: 100%; height: 90%; max-width: 300px; margin: 8px auto;">
+                                            <div class="slds-truncate">
+                                                <c-val-document-preview extension={doc.extension} url={doc.url} alt-text={doc.name}
+                                                    doc-title={doc.title} image="image" document-id={doc.contentDocumentId}>
+                                                </c-val-document-preview>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div style="width: 50%; padding-left: 10px; margin-top: auto; margin-bottom: auto;">
+                                        <p>
+                                            <span><span style="font-weight: bold;">Fecha: &nbsp;</span>
+                                                {doc.createdDate}</span>
+                                        </p>
+                                        <p>
+                                            <span><span style="font-weight: bold;">Tipo de documento:&nbsp;</span>
+                                                {doc.type}</span>
+                                        </p>
+                                        <p if:true={doc.urlValoracion}>
+                                            <span><span style="font-weight: bold;">Valoracion:&nbsp;</span>
+                                            <a target="_self" href={doc.urlValoracion}>{doc.valoracionName}</a></span>
+                                        </p>
+                                        <template if:true={doc.isDni}>
+                                            <c-val-document-dni-info client={client} doc={doc}></c-val-document-dni-info>
+                                        </template>
+                                        <template if:true={doc.isInformeMedico}>
+                                            <c-val-document-informe-medico-info client={client} doc={doc}></c-val-document-informe-medico-info>
+                                        </template>
+                                        <div style="text-align: center; margin-top: 15px;">
+                                            <lightning-button style="margin-right: 15px;" variant="destructive-text" class="" data-name="discard" data-id={doc.id}
+                                                data-client={client.clientId} label="Descartar" onclick={actions}>
+                                            </lightning-button>
+            
+                                            <lightning-button variant="brand" class="" data-name="tipification" data-id={doc.id}
+                                                data-client={client.clientId} label="Adjuntar" onclick={actions}>
+                                            </lightning-button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </template>
+                        </div> 
+                    </template>
+                </div>
+            </template>
+        </div>
+    </article>
+
+    <div style="display: flex; justify-content: center; margin-top: 20px;">
+        <lightning-button label="Primera" onclick={goToFirstPage} disabled={isFirstPage}></lightning-button>
+        <lightning-button label="Anterior" onclick={prevPage} disabled={isFirstPage}></lightning-button>
+        <span style="align-self: center; padding: 0 10px;">Página {currentPage} de {totalPages}</span>
+        <lightning-button label="Siguiente" onclick={nextPage} disabled={isLastPage}></lightning-button>
+        <lightning-button label="Última" onclick={goToLastPage} disabled={isLastPage}></lightning-button>
+    </div>
+
+    <!--MODAL TIPIFICACION-->
+    <template if:true={showTipificationModal}>
+        <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading-01"
+            class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container modal-width">
+                <button onclick={handleCancel}  class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse">
+                    <lightning-icon icon-name="utility:close" alternative-text="Cerrar" title="Cerrar"></lightning-icon>
+                
+                </button>
+                <div class="slds-modal__header"> Validador de documentos
+                </div>
+                <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                    <c-val-modal-typification doc={selectedDoc} client={selectedClient} onclosemodal={handleCloseModal}></c-val-modal-typification>
+                </div>
+                <div class="slds-modal__footer">
+                    <button class="slds-button slds-button_neutral" aria-label="Cancel and close"
+                        onclick={handleCancel}>Cancelar</button>
+                    <button class="slds-button slds-button_brand" onclick={handleSave}>Guardar</button>
+                </div>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+    </template>
+
+    <!--MODAL TIPIFICACION-->
+    <template if:true={showDiscardModal}>
+        <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading-01"
+            class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container modal-width">
+                <button onclick={handleCancel}  class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse">
+                    <lightning-icon icon-name="utility:close" alternative-text="Cerrar" title="Cerrar"></lightning-icon>
+                
+                </button>
+                <div class="slds-modal__header"> Validador de documentos
+                </div>
+                <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-2">
+                    <c-val-modal-discard doc={selectedDoc} client={selectedClient} onclosemodal={handleCloseModal}></c-val-modal-discard>
+                </div>
+                <div class="slds-modal__footer">
+                    <button class="slds-button slds-button_neutral" aria-label="Cancel and close"
+                        onclick={handleCancel}>Cancelar</button>
+                    <button class="slds-button slds-button_brand" onclick={handleSave}>Guardar</button>
+                </div>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+    </template>
+</template>

@@ -1,0 +1,284 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>55.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <choices>
+        <name>IP</name>
+        <choiceText>IP</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>IP</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Jubilacion</name>
+        <choiceText>Jubilacion</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Jubilacion</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>X2022</name>
+        <choiceText>2022</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>2022</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>X2023_2026</name>
+        <choiceText>2023-2026</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>2023-2026</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>X2027_o</name>
+        <choiceText>2027 o +</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>2027 o +</stringValue>
+        </value>
+    </choices>
+    <environments>Default</environments>
+    <formulas>
+        <name>DiasParaFormulaMesesAdicionales</name>
+        <dataType>Number</dataType>
+        <expression>{!Dias_Cotizados_introducidos}-5475</expression>
+        <scale>0</scale>
+    </formulas>
+    <formulas>
+        <name>Meses_anos_cotizados</name>
+        <dataType>String</dataType>
+        <expression>TEXT(FLOOR({!Dias_Cotizados_introducidos})/365) &amp;&apos; Años&apos; &amp; &apos; &apos; &amp; 
+TEXT(FLOOR(MOD({!Dias_Cotizados_introducidos},365)/30.416666)) &amp;&apos; Meses&apos;</expression>
+    </formulas>
+    <formulas>
+        <name>numero_meses_adicionales</name>
+        <dataType>Number</dataType>
+        <expression>FLOOR({!DiasParaFormulaMesesAdicionales}/30.41666)</expression>
+        <scale>0</scale>
+    </formulas>
+    <formulas>
+        <name>resultado_final</name>
+        <dataType>Number</dataType>
+        <expression>IF({!hecho_causante} = {!X2022}, {!tramo_a} + {!tramo_b} + {!tramo_c},
+IF({!hecho_causante} = {!X2023_2026}, {!tramo_a} + {!tramo_b_2023_2026} + {!tramo_c_2023_2026},
+IF({!hecho_causante} = {!X2027_o}, {!tramo_a} + {!tramo_b_2027_o_sup} + {!tramo_c_2027_o_sup},
+0)))</expression>
+        <scale>2</scale>
+    </formulas>
+    <formulas>
+        <name>tramo_b</name>
+        <dataType>Number</dataType>
+        <expression>IF({!numero_meses_adicionales} = 0, 0, 
+IF({!numero_meses_adicionales} &gt;= 106, 22.26,
+IF({!numero_meses_adicionales} &lt; 106 &amp;&amp; {!numero_meses_adicionales} &gt; 1, {!numero_meses_adicionales} * 0.21,
+0)))</expression>
+        <scale>2</scale>
+    </formulas>
+    <formulas>
+        <name>tramo_b_2023_2026</name>
+        <dataType>Number</dataType>
+        <expression>IF({!numero_meses_adicionales} = 0, 0, 
+IF({!numero_meses_adicionales} &gt;= 49, 10.29,
+IF({!numero_meses_adicionales} &lt; 49 &amp;&amp; {!numero_meses_adicionales} &gt; 1, {!numero_meses_adicionales} * 0.21,
+0)))</expression>
+        <scale>2</scale>
+    </formulas>
+    <formulas>
+        <name>tramo_b_2027_o_sup</name>
+        <dataType>Number</dataType>
+        <expression>IF({!numero_meses_adicionales} = 0, 0, 
+IF({!numero_meses_adicionales} &gt;= 248, 47.12,
+IF({!numero_meses_adicionales} &lt; 248 &amp;&amp; {!numero_meses_adicionales} &gt; 1, {!numero_meses_adicionales} * 0.19,
+0)))</expression>
+        <scale>2</scale>
+    </formulas>
+    <formulas>
+        <name>tramo_c</name>
+        <dataType>Number</dataType>
+        <expression>IF({!numero_meses_adicionales} &lt;= 106, 0, 
+IF({!numero_meses_adicionales} &gt; 106 &amp;&amp; {!numero_meses_adicionales} &lt;= 252, ({!numero_meses_adicionales} - 106) * 0.19,
+IF({!numero_meses_adicionales} &gt; 252, 27.74,
+0)))</expression>
+        <scale>2</scale>
+    </formulas>
+    <formulas>
+        <name>tramo_c_2023_2026</name>
+        <dataType>Number</dataType>
+        <expression>IF({!numero_meses_adicionales} &lt;= 49, 0, 
+IF({!numero_meses_adicionales} &gt; 49 &amp;&amp; {!numero_meses_adicionales} &lt;= 258, ({!numero_meses_adicionales} - 49) * 0.19,
+IF({!numero_meses_adicionales} &gt; 209, 39.10,
+0)))</expression>
+        <scale>2</scale>
+    </formulas>
+    <formulas>
+        <name>tramo_c_2027_o_sup</name>
+        <dataType>Number</dataType>
+        <expression>IF({!numero_meses_adicionales} &lt;= 248, 0, 
+IF({!numero_meses_adicionales} &gt; 248 &amp;&amp; {!numero_meses_adicionales} &lt;= 264, ({!numero_meses_adicionales} - 49) * 0.18,
+IF({!numero_meses_adicionales} &gt; 264, 2.88,
+0)))</expression>
+        <scale>2</scale>
+    </formulas>
+    <interviewLabel>Porcentaje aplicable {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Porcentaje aplicable</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>Flow</processType>
+    <screens>
+        <name>Input</name>
+        <label>Input</label>
+        <locationX>176</locationX>
+        <locationY>158</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <connector>
+            <targetReference>Resultado</targetReference>
+        </connector>
+        <fields>
+            <name>Tipoprestacion</name>
+            <choiceReferences>IP</choiceReferences>
+            <choiceReferences>Jubilacion</choiceReferences>
+            <dataType>String</dataType>
+            <fieldText>Tipo Prestación</fieldText>
+            <fieldType>DropdownBox</fieldType>
+            <isRequired>false</isRequired>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <fields>
+            <name>hecho_causante</name>
+            <choiceReferences>X2022</choiceReferences>
+            <choiceReferences>X2023_2026</choiceReferences>
+            <choiceReferences>X2027_o</choiceReferences>
+            <dataType>String</dataType>
+            <fieldText>Hecho causante</fieldText>
+            <fieldType>DropdownBox</fieldType>
+            <isRequired>false</isRequired>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <fields>
+            <name>Dias_cotizados</name>
+            <dataType>Number</dataType>
+            <fieldText>Dias cotizados</fieldText>
+            <fieldType>InputField</fieldType>
+            <isRequired>true</isRequired>
+            <scale>0</scale>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <fields>
+            <name>Fecha_de_nacimiento</name>
+            <dataType>Date</dataType>
+            <fieldText>Fecha de nacimiento</fieldText>
+            <fieldType>InputField</fieldType>
+            <isRequired>false</isRequired>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <nextOrFinishButtonLabel>Resultado</nextOrFinishButtonLabel>
+        <showFooter>true</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <screens>
+        <name>Resultado</name>
+        <label>Resultado</label>
+        <locationX>176</locationX>
+        <locationY>278</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>false</allowFinish>
+        <allowPause>false</allowPause>
+        <backButtonLabel>Atrás</backButtonLabel>
+        <fields>
+            <name>resultado_text</name>
+            <fieldText>&lt;p&gt;El resultado es &lt;strong&gt;{!resultado_final}&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;strong&gt; {!tramo_a}  + &lt;/strong&gt;&lt;strong style=&quot;background-color: rgb(255, 255, 255); color: rgb(68, 68, 68);&quot;&gt; {!tramo_b}  +  {!tramo_c} &lt;/strong&gt;&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;Meses adicionales: &lt;strong&gt;{!numero_meses_adicionales}&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Input</targetReference>
+        </connector>
+    </start>
+    <status>Draft</status>
+    <variables>
+        <name>Dias_Cotizados_introducidos</name>
+        <dataType>Number</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <scale>0</scale>
+        <value>
+            <elementReference>Dias_cotizados</elementReference>
+        </value>
+    </variables>
+    <variables>
+        <name>tramo_a</name>
+        <dataType>Number</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <scale>0</scale>
+        <value>
+            <numberValue>50.0</numberValue>
+        </value>
+    </variables>
+</Flow>

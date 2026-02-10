@@ -1,0 +1,91 @@
+<template>
+    <div data-page="1">
+        <lightning-layout multiple-rows>
+            <template for:each={plans} for:item="plan">
+                <lightning-layout-item size="6" key={plan.productName}>
+                    <div class="ca-plan-container">
+                        <lightning-layout multiple-rows>
+                            <lightning-layout-item size="12">
+                                <div class="ca-plan">{plan.productName}</div>
+                            </lightning-layout-item>
+                            <lightning-layout-item size="12">
+                                <div class="ca-price">{plan.price}€/mes</div>
+                            </lightning-layout-item>
+                            <lightning-layout-item size="12">
+                                <div class="ca-includes">Incluye:</div>
+                            </lightning-layout-item>
+                            <template for:each={plan.perks} for:item="perk">
+                                <lightning-layout-item size="12" key={perk.index}>
+                                    <div class="ca-perk">{perk.text}</div>
+                                </lightning-layout-item>
+                            </template>
+                            <lightning-layout-item size="12">
+                                <div class="ca-button-plan">
+                                    <lightning-button
+                                        label="Seleccionar"
+                                        data-name="plan"
+                                        data-pricebook-entry-id={plan.pricebookEntryId}
+                                        data-price={plan.price}
+                                        onclick={handleClick}
+                                    ></lightning-button>
+                                </div>
+                            </lightning-layout-item>
+                        </lightning-layout>
+                    </div>
+                </lightning-layout-item>
+            </template>
+        </lightning-layout>
+    </div>
+
+    <div data-page="2" class="slds-hide">
+        <lightning-record-edit-form
+            object-api-name="Opportunity"
+            onerror={handleError}
+            onsuccess={handleSuccess}
+            record-id={opportunityId}
+            onload={handleLoad}
+        >
+            <lightning-layout multiple-rows>
+                <template for:each={questions} for:item="q" for:index="i">
+                    <lightning-layout-item size="6" key={q.code} class="slds-p-horizontal_xx-small">
+                        <template lwc:if={q.isOpportunityField}>
+                            <label class="slds-form-element__label">{q.label}</label>
+                            <lightning-input-field variant="label-hidden" field-name={q.apiName}> </lightning-input-field>
+                        </template>
+                        <template lwc:else>
+                            <lightning-input
+                                type="text"
+                                data-name="question"
+                                label={q.label}
+                                value={q.answer}
+                                onchange={handleChange}
+                                data-row={i}
+                            ></lightning-input>
+                        </template>
+                    </lightning-layout-item>
+                </template>
+                <template if:true={inPersonAvailable}>
+                    <lightning-layout-item size="6">
+                        <div class="slds-clearfix">
+                            <div class="slds-float_right">
+                                <div class="slds-form-element slds-form-element_stacked">
+                                    <label class="slds-form-element__label">Cita</label>
+                                    <div class="slds-form-element__control">
+                                        <label class="slds-checkbox_toggle slds-grid">
+                                            <input type="checkbox" lwc:ref="appointment" />
+                                            <span class="slds-checkbox_faux_container">
+                                                <span class="slds-checkbox_faux"></span>
+                                                <span class="slds-checkbox_on">Presencial</span>
+                                                <span class="slds-checkbox_off">Telemática</span>
+                                            </span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </lightning-layout-item>
+                </template>
+            </lightning-layout>
+        </lightning-record-edit-form>
+    </div>
+</template>

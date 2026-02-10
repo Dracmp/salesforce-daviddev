@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>LaboralSituation__c</fullName>
+    <label>Situación Laboral</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Alta</fullName>
+                <default>false</default>
+                <label>Alta</label>
+            </value>
+            <value>
+                <fullName>Baja médica</fullName>
+                <default>false</default>
+                <label>Baja médica</label>
+            </value>
+            <value>
+                <fullName>Paro</fullName>
+                <default>false</default>
+                <label>Paro</label>
+            </value>
+            <value>
+                <fullName>Excedencia</fullName>
+                <default>false</default>
+                <label>Excedencia</label>
+            </value>
+            <value>
+                <fullName>No Alta</fullName>
+                <default>false</default>
+                <label>No Alta</label>
+            </value>
+            <value>
+                <fullName>Asimilada al Alta</fullName>
+                <default>false</default>
+                <label>Asimilada al Alta</label>
+            </value>
+            <value>
+                <fullName>Pensionista</fullName>
+                <default>false</default>
+                <label>Pensionista</label>
+            </value>
+            <value>
+                <fullName>Alta con denegación IP</fullName>
+                <default>false</default>
+                <label>Alta con denegación IP</label>
+            </value>
+            <value>
+                <fullName>Denegación IP</fullName>
+                <default>false</default>
+                <label>Denegación IP</label>
+            </value>
+            <value>
+                <fullName>Pensionista IP</fullName>
+                <default>false</default>
+                <label>Pensionista IP</label>
+            </value>
+            <value>
+                <fullName>Pensionista revisión grado</fullName>
+                <default>false</default>
+                <label>Pensionista revisión grado</label>
+            </value>
+            <value>
+                <fullName>Desempleo</fullName>
+                <default>false</default>
+                <label>Desempleo</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

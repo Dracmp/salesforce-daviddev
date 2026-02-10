@@ -1,0 +1,8 @@
+.showcount {
+    width: auto;
+    margin: 0 auto;
+    font-size: 88%;
+    text-align: right;
+    line-height: 1.4em;
+    position: relative;
+}

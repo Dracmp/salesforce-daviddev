@@ -1,0 +1,186 @@
+<template>
+    <div class="ca-form-container" data-id="formContainer">
+        <!-- Spinner shown during loading -->
+        <template if:true={isLoading}>
+            <div class="ca-fullscreen-spinner-overlay">
+                <lightning-spinner alternative-text="Cargando..." size="medium"></lightning-spinner>
+            </div>
+        </template>
+
+        <!-- Página 1 -->
+        <template if:true={isFirstPage}>
+            <!-- Prestación -->
+            <lightning-combobox class="ca-pension-type"
+                name="ResolutionTypePaternity__c"
+                label="¿Qué tipo de pensión cobras?"
+                options={prestacionOptions}
+                value={lead.ResolutionTypePaternity__c}
+                onchange={handleChange}>
+            </lightning-combobox>
+
+            <!-- Fecha de reconocimiento -->
+            <lightning-input class="ca-grant-date"
+                type="date"
+                name="ResolutionDatePaternity__c"
+                label="¿Cuando te la reconocieron?"
+                value={lead.ResolutionDatePaternity__c}
+                onchange={handleChange}
+                min="2016-01-01"
+                max={today}>
+            </lightning-input>
+
+            <!-- Número de hijos -->
+            <lightning-combobox class="ca-children-number"
+                name="Children__c"
+                label="¿Cuántos hijos tienes?"
+                options={hijosOptions}
+                value={lead.Children__c}
+                onchange={handleChange}>
+            </lightning-combobox>
+
+            <!-- Validación anticipada -->
+            <template if:true={mensajeViabilidad}>
+                <p class="ca-viability-message slds-text-color_error slds-m-top_small">{mensajeViabilidad}</p>
+            </template>
+
+            <!-- ¿El otro progenitor tiene pensión? -->
+            <template if:true={showPensionQuestion}>
+                <div class="custom-checkbox-wrapper">
+                    <input type="checkbox" class="pensionCheck" name="HasPensionMother__c" checked={lead.HasPensionMother__c} onchange={handleChange}>
+                    <label for="pensionCheck">Marca aquí si el otro progenitor cobra una pensión de jubilación o incapacidad</label>
+                </div>
+            </template>
+
+            <!-- Fecha de resolución del otro progenitor -->
+            <template if:true={showPensionPaternityParentDate}>
+                <lightning-input class="ca-pension-other-parent-date"
+                    type="date"
+                    name="ResolutionDateMother__c"
+                    label="¿Cuándo le reconocieron la pensión al otro progenitor?"
+                    value={lead.ResolutionDateMother__c}
+                    onchange={handleChange}
+                    min="2016-01-01"
+                    max={today}>
+                </lightning-input>
+            </template>
+
+            <!-- Cuantía padre -->
+            <template if:true={showPensionAmountField}>
+                <lightning-input class="ca-pension-father-amount"
+                    data-field="PensionAmount__c"
+                    data-type="currency"
+                    type="number"
+                    name="PensionAmount__c"
+                    label="¿Cuánto cobra de pensión el padre (al mes)?"
+                    value={lead.PensionAmount__c}
+                    onchange={handleChange}
+                    min="0"
+                    formatter="currency">
+                </lightning-input>
+            </template>
+
+            <!-- Cuantía otro progenitor -->
+            <template if:true={showPensionAmounts}>
+                <lightning-input class="ca-pension-other-parent"
+                    type="number"
+                    name="PensionAmountMother__c"
+                    label="¿Cuánto cobra de pensión el otro progenitor?"
+                    value={lead.PensionAmountMother__c}
+                    onchange={handleChange}
+                    min="0"
+                    formatter="currency">
+                </lightning-input>
+            </template>
+
+            <!-- Mensaje final de viabilidad negativa (si existe) -->
+            <template if:true={resultado}>
+                <template if:false={isViable}>
+                    <p class="ca-not-viable-message">
+                        ❌ {resultado.mensaje}
+                    </p>
+                </template>
+            </template>
+        </template>
+
+        <!-- Página 2: RESULTADOS + FORMULARIO -->
+        <template if:true={isSecondPage}>
+            <!-- BLOQUE RESULTADO -->
+            <div class="ca-results-section">
+                <div class="ca-results-container">
+                    <div class="ca-results-header">
+                        <h2 class="ca-results-introtext-message">
+                            ¡Tu pensión puede aumentar!
+                        </h2>
+                        <p class="ca-results-subtext-message">
+                            Según los datos que has introducido, podrías recibir:
+                        </p>
+                    </div>
+                    <div class="ca-results-flex">
+                        <div class={arrearsClass}>
+                            <p class="ca-results-arrears-ammount">
+                                <strong>{atrasos}€</strong>
+                            </p>
+                            <p class="ca-results-arrears-element">
+                                <strong>en pago de atrasos</strong> 
+                            </p>
+                        </div>
+                        <div class={potentialBenefitClass}>
+                            <p class="ca-results-anual-ammount">
+                                <strong>{cuantiaMensual}€</strong>
+                            </p>
+                            <p class="ca-results-anual-element">
+                                <strong>de complemento al año</strong> 
+                            </p>
+                        </div>
+                    </div>
+                    <div class="ca-results-cta">
+                        <p class="ca-results-valoration-message">
+                            ¿Quieres que revisemos tu caso gratis y te ayudemos a solicitarlo?
+                        </p>
+                        <p class="ca-results-footnote-message">
+                            Completa el formulario y te llamamos, sin compromiso.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BLOQUE FORMULARIO -->
+            <div class="ca-form-block-container">
+                <div class="ca-form-block-inner">
+                    <lightning-input class="ca-input-firstname" type="text" name="FirstName" label="Nombre" value={lead.FirstName} onchange={handleChange}></lightning-input>
+                    <lightning-input class="ca-input-lastname" type="text" name="LastName" label="Apellidos" value={lead.LastName} onchange={handleChange}></lightning-input>
+                    <lightning-input class="ca-input-email" type="email" name="Email" label="Correo electrónico" value={lead.Email} onchange={handleChange}></lightning-input>
+                    <lightning-input class="ca-input-phone" type="tel" name="Phone" label="Teléfono" value={lead.Phone} onchange={handleChange}></lightning-input>
+                    <lightning-combobox class="ca-input-province" name="Province__c" label="Provincia" options={provinciaOptions} value={lead.Province__c} onchange={handleChange}></lightning-combobox>
+                </div>
+            </div>
+        </template>
+
+        <!-- Página 3 -->
+        <template if:true={isThirdPage}>
+            <div class="ca-thankyou-screen">
+                <h3 class="ca-thankyou-title">¡Solicitud recibida!</h3>
+                <p class="ca-thankyou-message">
+                    Uno de nuestros asesores te llamará lo antes posible.
+                </p>
+                <p class="ca-thankyou-message-subtext">
+                    Recibirás además un <i class="fa-duotone fa-solid fa-envelope-dot" style="--fa-primary-color: #c9563d; --fa-secondary-color: #c9563d;" aria-hidden="true"></i> correo electrónico con un resumen de la estimación y los siguientes pasos para una valoración exacta de tu caso. 
+                </p>
+                <p class="ca-thankyou-message-footnote">ⓘ Si no recibes el email comprueba en spam.</p>
+            </div>
+        </template>
+
+        <!-- Botones navegación -->
+        <template if:false={isThirdPage}>
+            <div class="ca-form-nav-button slds-m-top_medium slds-text-align_center">
+                <lightning-button 
+                    label={nextButtonLabel} 
+                    variant="brand" 
+                    onclick={handleNext} 
+                    class="ca-sf-form-button slds-m-left_small"
+                    disabled={isNextDisabled}>
+                </lightning-button>
+            </div>
+        </template>
+    </div>
+</template>

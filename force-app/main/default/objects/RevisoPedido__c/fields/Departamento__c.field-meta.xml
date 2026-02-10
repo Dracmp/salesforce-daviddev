@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Departamento__c</fullName>
+    <label>Departamento</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>1 - Barcelona</fullName>
+                <default>false</default>
+                <label>1 - Barcelona</label>
+            </value>
+            <value>
+                <fullName>2 - Madrid</fullName>
+                <default>false</default>
+                <label>2 - Madrid</label>
+            </value>
+            <value>
+                <fullName>3 - Resto de España</fullName>
+                <default>false</default>
+                <label>3 - Resto de España</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

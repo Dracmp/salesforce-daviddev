@@ -1,0 +1,35 @@
+<template>
+      <!-- Situaciones laborales -->
+      <lightning-combobox class="ob-input" name="laboralSituationId" label="Situacion Laboral" required="true"
+          placeholder="Selecciona una opción" options={situacionesOptions} 
+          value={laboralSituationValue} data-name="laboralSituationId">
+      </lightning-combobox>
+
+      <lightning-record-edit-form object-api-name="DocumentTypification__c" record-id={documentTypificationId}>
+          <lightning-input-field data-name="EntryDate__c" class="ob-input" name="EntryDate__c" 
+              required="true" field-name="EntryDate__c">
+          </lightning-input-field>
+
+          <lightning-input-field data-name="DocumentDate__c" class="ob-input" name="DocumentDate__c" required="true"
+              field-name="DocumentDate__c">
+          </lightning-input-field>
+
+          <lightning-input-field data-name="ServiceEndDate__c" class="ob-input" name="ServiceEndDate__c"
+              required="true" field-name="ServiceEndDate__c">
+          </lightning-input-field>
+
+          <lightning-input-field data-name="RegulatoryBase__c" class="ob-input" name="RegulatoryBase__c"
+              required="true" field-name="RegulatoryBase__c">
+          </lightning-input-field>
+
+          <lightning-input-field data-name="InitialAmount__c" class="ob-input" name="InitialAmount__c" required="true"
+              field-name="InitialAmount__c">
+          </lightning-input-field>
+      </lightning-record-edit-form>
+
+      <template if:true={showSpinner}>
+          <div class="spinner">
+              <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+          </div>
+      </template>
+  </template>

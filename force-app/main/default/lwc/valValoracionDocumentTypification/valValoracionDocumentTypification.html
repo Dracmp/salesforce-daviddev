@@ -1,0 +1,18 @@
+<template>
+    <lightning-card variant="Narrow" title="Subida de documentos" icon-name="standard:drafts" >
+        <lightning-file-upload name="fileUploader" accept={acceptedFormats} record-id={recordId}
+            onuploadfinished={handleUploadFinished} multiple>
+        </lightning-file-upload>
+    </lightning-card>
+    <lightning-tabset>
+        <lightning-tab label="Pendiente de validar 🕓">
+            <c-val-valoracion-pending record-id={recordId}></c-val-valoracion-pending>
+        </lightning-tab>
+        <lightning-tab label="Validado ✔">
+            <c-val-valoracion-validated record-id={recordId}></c-val-valoracion-validated>
+        </lightning-tab>
+        <lightning-tab label="Rechazado ❌">
+            <c-val-valoracion-rejected record-id={recordId}></c-val-valoracion-rejected>
+        </lightning-tab>
+    </lightning-tabset>
+</template>

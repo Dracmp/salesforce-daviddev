@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Type__c</fullName>
+    <label>Tipo</label>
+    <required>true</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>DNI</fullName>
+                <default>false</default>
+                <label>DNI</label>
+            </value>
+            <value>
+                <fullName>Vida Laboral</fullName>
+                <default>false</default>
+                <label>Vida Laboral</label>
+            </value>
+            <value>
+                <fullName>Bases de Cotización</fullName>
+                <default>false</default>
+                <label>Bases de Cotización</label>
+            </value>
+            <value>
+                <fullName>Certificado Servicios Prestados</fullName>
+                <default>false</default>
+                <label>Certificado Servicios Prestados</label>
+            </value>
+            <value>
+                <fullName>Parte Baja</fullName>
+                <default>false</default>
+                <label>Parte Baja</label>
+            </value>
+            <value>
+                <fullName>Resolución Paro</fullName>
+                <default>false</default>
+                <label>Resolución Paro</label>
+            </value>
+            <value>
+                <fullName>Contrato de trabajo</fullName>
+                <default>false</default>
+                <label>Contrato de trabajo</label>
+            </value>
+            <value>
+                <fullName>Certificado IAE</fullName>
+                <default>false</default>
+                <label>Certificado IAE</label>
+            </value>
+            <value>
+                <fullName>Nombramiento</fullName>
+                <default>false</default>
+                <label>Nombramiento</label>
+            </value>
+            <value>
+                <fullName>Resolución discapacidad</fullName>
+                <default>false</default>
+                <label>Resolución discapacidad</label>
+            </value>
+            <value>
+                <fullName>Resolución dependencia</fullName>
+                <default>false</default>
+                <label>Resolución dependencia</label>
+            </value>
+            <value>
+                <fullName>Informe médico</fullName>
+                <default>false</default>
+                <label>Informe médico</label>
+            </value>
+            <value>
+                <fullName>Resolución inicial INSS IP</fullName>
+                <default>false</default>
+                <label>Resolución inicial INSS IP</label>
+            </value>
+            <value>
+                <fullName>Informe síntesis / Dictamen ICAMS (CAT)</fullName>
+                <default>false</default>
+                <label>Informe síntesis / Dictamen ICAMS (CAT)</label>
+            </value>
+            <value>
+                <fullName>Recargo de prestaciones</fullName>
+                <default>false</default>
+                <label>Recargo de prestaciones</label>
+            </value>
+            <value>
+                <fullName>Indemnización por responsabilidad civil</fullName>
+                <default>false</default>
+                <label>Indemnización por responsabilidad civil</label>
+            </value>
+            <value>
+                <fullName>Documentos VL</fullName>
+                <default>false</default>
+                <label>Documentos VL</label>
+            </value>
+            <value>
+                <fullName>Documentos BC</fullName>
+                <default>false</default>
+                <label>Documentos BC</label>
+            </value>
+            <value>
+                <fullName>Carta de despido</fullName>
+                <default>false</default>
+                <label>Carta de despido</label>
+            </value>
+            <value>
+                <fullName>Finiquito</fullName>
+                <default>false</default>
+                <label>Finiquito</label>
+            </value>
+            <value>
+                <fullName>Nómina</fullName>
+                <default>false</default>
+                <label>Nómina</label>
+            </value>
+            <value>
+                <fullName>Indemnización</fullName>
+                <default>false</default>
+                <label>Indemnización</label>
+            </value>
+            <value>
+                <fullName>Resolución INSS</fullName>
+                <default>false</default>
+                <label>Resolución INSS</label>
+            </value>
+            <value>
+                <fullName>Condiciones Particulares</fullName>
+                <default>false</default>
+                <label>Condiciones Particulares</label>
+            </value>
+            <value>
+                <fullName>Condiciones Generales</fullName>
+                <default>false</default>
+                <label>Condiciones Generales</label>
+            </value>
+            <value>
+                <fullName>Cuestionario de salud</fullName>
+                <default>false</default>
+                <label>Cuestionario de salud</label>
+            </value>
+            <value>
+                <fullName>Sentencia</fullName>
+                <default>false</default>
+                <label>Sentencia</label>
+            </value>
+            <value>
+                <fullName>Certificado de defunción</fullName>
+                <default>false</default>
+                <label>Certificado de defunción</label>
+            </value>
+            <value>
+                <fullName>Libro de familia</fullName>
+                <default>false</default>
+                <label>Libro de familia</label>
+            </value>
+            <value>
+                <fullName>IMS/dictamen</fullName>
+                <default>false</default>
+                <label>IMS/dictamen</label>
+            </value>
+            <value>
+                <fullName>Informe Demandante Empleo</fullName>
+                <default>false</default>
+                <label>Informe Demandante Empleo</label>
+            </value>
+            <value>
+                <fullName>Seguro de vida</fullName>
+                <default>false</default>
+                <label>Seguro de vida</label>
+            </value>
+            <value>
+                <fullName>Procesal</fullName>
+                <default>false</default>
+                <label>Procesal</label>
+            </value>
+            <value>
+                <fullName>Escrito</fullName>
+                <default>false</default>
+                <label>Escrito</label>
+            </value>
+            <value>
+                <fullName>Otro</fullName>
+                <default>false</default>
+                <label>Otro</label>
+            </value>
+            <value>
+                <fullName>Contrato</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Contrato</label>
+            </value>
+            <value>
+                <fullName>Informe</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Informe</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

@@ -1,0 +1,510 @@
+.showcount {
+    width: auto;
+    margin: 0 auto;
+    font-size: 88%;
+    text-align: right;
+    line-height: 1.4em;
+    position: relative;
+}
+
+.custom-icon-error {
+    --sds-c-icon-color-foreground-default: red;
+}
+.custom-icon-green {
+    --sds-c-icon-color-foreground-default: green;
+}
+.custom-icon-warning {
+    --sds-c-icon-color-foreground-default: orange;
+}
+.custom-icon,
+.custom-icon-error,
+.custom-icon-green,
+.custom-icon-warning {
+    margin-right: 3px;
+}
+
+.custom-visual-picker .custom-visual-picker__figure {
+    height: auto !important;
+    padding: var(--lwc-spacingSmall, 1rem) !important;
+    width: auto !important;
+}
+.custom-visual-picker__figure span {
+    display: inline-block;
+}
+
+.picker_vertical_regimen-left {
+    width: 48%;
+    margin-right: 9px;
+    display: inline-block;
+}
+.picker_vertical_regimen {
+    width: 48%;
+    display: inline-block;
+}
+
+.custom-card-body {
+    width: 100%;
+    margin: 2rem auto;
+}
+
+.show-questions {
+    visibility: hidden;
+    height: 0;
+}
+
+.data-container-extends {
+    width: 98%;
+}
+
+.ca-question-container {
+    padding: 0;
+    margin: 2rem auto 1.5rem;
+    text-align: left;
+}
+
+.fecha-laboral {
+    margin-top: 6px !important;
+}
+
+.margin-icon {
+    margin-top: -0.7em !important;
+}
+
+.regimen-general {
+    width: 98%;
+}
+
+.center-buttons {
+    text-align: center;
+}
+
+fieldset.custom-form-field, fieldset.regimen-fieldset {
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.slds-visual-last-years {
+    width: 46% !important;
+    margin-bottom: 6px !important;
+}
+
+.ca-question-container input,
+.ca-question-container button {
+    border: none !important;
+    background: #f6f6f6 !important;
+}
+
+.custom-text-heading-small {
+    font-size: 1.15rem;
+    margin: 0 0 1rem;
+    font-weight: 500;
+}
+
+label .custom-text-heading-small {
+    font-weight: 400;
+}
+
+h2.custom-card-header-title {
+    font-size: 1.15rem;
+    margin: 1rem auto;
+    font-weight: 500;
+}
+
+/* Elements */
+
+input.custom-hide {
+    display: none;
+}
+
+.body-labordata input[type="radio"], .resolucion-subdiv input[type="radio"], .regimen-subdiv input[type="radio"] {
+    display: none;
+}
+
+.body-labordata-container, .resolucion-container, .regimen-container, .situation-container {
+    display: flex;
+    flex-flow: row wrap;
+    max-width: 100%;
+    margin: 0 auto;
+    gap: 1rem;
+}
+
+.body-labordata-subdiv, .resolucion-subdiv, .regimen-subdiv {
+    display: flex;
+    flex-flow: column;
+    justify-content: center;
+    align-items: center;
+    flex: 1 0;
+    flex-basis: calc(50% - 1rem);
+}
+
+.regimen-subdiv:first-child {
+    flex-basis: 100%;
+}
+
+span.body-labordata-icon-container, span.incapacidad-icon-container {
+    display: none;
+}
+
+.body-labordata-subdiv svg, .resolucion-subdiv svg {
+    width: 60px;
+    height: 60px;
+}
+
+.resolucion-subspan svg {
+    max-width: 50px;
+    max-height: 50px;
+}
+
+span.body-labordata-inner, span.resolucion-subspan, span.regimen-subspan {
+    flex: 1 1 100%;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    max-height: 60px;
+}
+
+span.body-labordata-subspan, span.resolucion-span, span.regimen-span, span.situation-span {
+    display: flex;
+    flex-flow: column;
+    justify-content: center;
+    align-items: center;
+    gap: .15rem;
+    padding: 1.5rem 1rem;
+    border: 1px solid #efefef;
+    border-radius: .35rem;
+    cursor: pointer;
+}
+
+span.body-labordata-subspan:hover {
+    border: 1px solid #fafafa !important;
+    background: #fafafa;
+}
+
+span.body-labordata-inner-span, span.body-resolucion-inner-span {
+    display: flex;
+    justify-content: center;
+    text-align: center;
+    font-size: 1.1rem;
+    line-height: 1.5rem;
+    font-family: 'Source Sans 3', Arial, sans-serif;
+    font-weight: 400;
+    margin: .5rem auto;
+}
+
+.element-container-second-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 1rem;
+}
+
+button.custom-button.custom-button-outline-brand[name="back"] {
+    background: #ffffff;
+    border: 1px solid #a0a0a0;
+    border-radius: 5px;
+    box-sizing: border-box;
+    color: #383838;
+    display: inline-block;
+    font-family: 'Quicksand', Arial, sans-serif;
+    font-size: 1.15rem;
+    font-weight: 500;
+    padding: 1rem 1.5rem;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.custom-card-body.custom-picker-wrapper-incapacidad {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+}
+
+.custom-visual-picker.center-buttons {
+    flex: 1;
+    align-items: center;
+    padding: 0;
+    border: 1px solid #efefef;
+    border-radius: .35rem;
+    cursor: pointer;
+}
+
+.custom-visual-picker.center-buttons label {
+    width: 100%;
+    display: flex;
+    height: 100%;
+    padding: 1rem;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    font-family: 'Source Sans 3', Arial, sans-serif;
+}
+
+.custom-visual-picker.center-buttons label:hover {
+    background-color: #fafafa;
+}
+
+.custom-visual-picker.center-buttons label input {
+    display: none;
+}
+
+.custom-visual-picker.center-buttons label.selected {
+    background-color: #c9563d0f;
+    border: 2px solid #c9563d;
+    border-radius: .35rem;
+}
+
+.custom-fine-plazo {
+    display: flex;
+    display: -webkit-flex;
+    -webkit-align-items: center;
+    align-items: center;
+    color: #5b5b5b;
+    font-size: 1rem;
+    font-weight: 600;
+    margin: 1rem auto 2rem;
+    background: none;
+    border-radius: .35rem;
+    justify-content: center;
+    gap: .25rem;
+    width: 100%;
+    max-width: 100%;
+    padding: 1rem;
+    background: #ffeeebc9;
+    font-family: 'Quicksand', Arial, sans-serif;
+}
+
+svg.flipped {
+    transform: rotate(180deg) scaleX(-1);
+}
+
+.regimen-container-icon {
+    display: flex;
+    margin: 0 auto;
+}
+
+p.custom-text-help {
+    margin: 0 0 .5rem;
+    font-family: 'Source Sans 3', Arial, sans-serif;
+    font-size: .85rem;
+}
+
+h2.custom-text-heading-small.regimen-title {
+    margin: 0;
+}
+
+.regimen-label {
+    border-radius: .35rem;
+    width: 100%;
+}
+
+.regimen-label:hover {
+    background: #fafafa;
+    border-color: #fafafa;
+}
+
+.regimen-selected {
+    background-color: #c9563d0f;
+    border: 2px solid #c9563d;
+    border-radius: .35rem;
+}
+
+.regimen-label.regimen-selected:hover {
+    background-color: #c9563d0f;
+    border: 2px solid #c9563d !important;
+    border-radius: .35rem;
+}
+
+span.regimen-span {
+    flex-flow: row;
+    gap: .35rem;
+}
+
+.regimen-span:hover {
+    border-color: #fafafa;
+}
+
+.regimen-inner-span {
+    display: flex;
+    justify-content: center;
+    text-align: center;
+    font-size: 1rem;
+    line-height: 1.5rem;
+    font-family: 'Source Sans 3', Arial, sans-serif;
+    font-weight: 400;
+    margin: 0;
+}
+
+span.regimen-subspan svg {
+    width: 40px;
+    height: 40px;
+}
+
+span.regimen-subspan {
+    flex: 0;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    max-height: 40px;
+}
+
+.custom-form-element-control.contributed-years {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+}
+
+.custom-visual-picker.custom-visual-last-years {
+    flex: 1;
+    align-items: center;
+    padding: 0;
+    border: 1px solid #efefef;
+    border-radius: .35rem;
+    cursor: pointer;
+}
+
+.custom-visual-picker.custom-visual-last-years input {
+    display: none;
+}
+
+.custom-visual-picker.custom-visual-last-years label {
+    width: 100%;
+    display: flex;
+    height: 100%;
+    padding: 1rem;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    font-family: 'Source Sans 3', Arial, sans-serif;
+}
+
+.ca-question-container[data-name="salary"] {
+    border-top: 1px solid #eaeaea;
+    padding-top: 2rem;
+}
+
+.salary-table {
+    margin: 0;
+}
+
+.salary-label {
+    border-radius: .35rem;
+    width: 100%;
+}
+
+.salary-label:hover {
+    background: #fafafa;
+    border-color: #fafafa;
+}
+
+.salary-selected {
+    background-color: #c9563d0f;
+    border: 2px solid #c9563d;
+    border-radius: .35rem;
+}
+
+.salary-label.salary-selected:hover {
+    background-color: #c9563d0f;
+    border: 2px solid #c9563d !important;
+    border-radius: .35rem;
+}
+
+.salary-small {
+    text-align: center;
+    padding: 1rem;
+    margin: 0 auto 1.5rem;
+    background: #fcf6f4;
+    border-radius: .5rem;
+    font-size: 1rem;
+}
+
+.custom-form-element-control.situation-container {
+    margin: 1rem auto 2rem;
+}
+
+.situation-subdiv {
+    display: flex;
+    flex-flow: column;
+    justify-content: center;
+    align-items: center;
+    flex: 1 0;
+    flex-basis: calc(33% - 1rem);
+}
+
+.situation-label {
+    border-radius: .35rem;
+    width: 100%;
+}
+
+.situation-label:hover {
+    background: #fafafa;
+    border-color: #fafafa;
+}
+
+.situation-selected {
+    background-color: #c9563d0f;
+    border: 2px solid #c9563d;
+    border-radius: .35rem;
+}
+
+.situation-label.situation-selected:hover {
+    background-color: #c9563d0f;
+    border: 2px solid #c9563d !important;
+    border-radius: .35rem;
+}
+
+.situation-label input {
+    display: none;
+}
+
+span.custom-text-heading-small.situation-title {
+    margin: 0;
+}
+
+span.situation-subspan svg {
+    width: 40px;
+    height: 40px;
+}
+
+span.situation-subspan {
+    flex: 0;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    max-height: 40px;
+}
+
+@media screen and (max-width: 536px) {
+    /*.ca-question-container {
+        text-align: center;
+    }*/
+    .body-labordata-container, .resolucion-container {
+        flex-flow: column;
+    }
+    span.body-labordata-subspan, span.resolucion-span {
+        flex-flow: row;
+        justify-content: center;
+        align-items: center;
+    }
+    span.body-labordata-inner-span, span.body-resolucion-inner-span {
+        text-align: left;
+        font-size: 1.05rem;
+    }
+    span.body-labordata-subspan, span.resolucion-span {
+        padding: 1rem;
+        gap: .75rem;
+}
+    .body-labordata-inner, .resolucion-subspan {
+        flex: 1 !important;
+}
+    .situation-subdiv {
+        flex-basis: 100%;
+}
+    .situation-span {
+        flex-flow: row;
+}
+}
+.personal-email [data-name="email"] .slds-form-element__help {
+    display: none !important;
+}

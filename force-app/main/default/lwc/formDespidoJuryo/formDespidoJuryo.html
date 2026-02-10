@@ -1,0 +1,83 @@
+<template> 
+    <div if:true={showSpinner} class="spinner-div">
+        <lightning-spinner alternative-text="Loading"></lightning-spinner>
+    </div>  
+
+    <div lwc:ref="bodyContainer" if:true={showBodyContainer}>
+        <template if:true={isHookError}>
+            <div class="valoration-alert slds-m-vertical_medium">
+                <h2 class="title-valoration">Lo sentimos, ha habido un error en el envío.</h2>
+                <div class="content-valoration">
+                    Vuelve a envíar tus datos para que un asesor se ponga en contacto contigo.
+                </div>                   
+            </div>             
+        </template>
+        <template if:true={showQuestions}>
+            <lightning-layout multiple-rows>
+                <lightning-layout-item size="4" class="slds-var-p-vertical_xx-small slds-var-p-horizontal_x-small">
+                    <lightning-input
+                        type="text"
+                        label="Nombre"
+                        data-name="firstname"
+                        value={form.firstName}
+                        onchange={handleChange}
+                    ></lightning-input>
+                </lightning-layout-item>                    
+                  <lightning-layout-item size="8" class="slds-var-p-vertical_xx-small slds-var-p-horizontal_x-small">
+                    <lightning-input
+                        type="text"
+                        label="Apellidos"
+                        data-name="lastname"
+                        value={form.lastName}
+                        onchange={handleChange}
+                    ></lightning-input>
+                </lightning-layout-item>  
+                <lightning-layout-item size="12" class="slds-var-p-vertical_xx-small slds-var-p-horizontal_x-small">
+                    <lightning-input
+                        type="email"
+                        label="Email"
+                        data-name="email"
+                        value={form.email}
+                        onchange={handleChange}
+                    ></lightning-input>
+                </lightning-layout-item>
+            
+                <lightning-layout-item size="12" class="slds-var-p-vertical_xx-small slds-var-p-horizontal_x-small">
+                    <lightning-input
+                        type="tel"
+                        label="Teléfono"
+                        data-name="phone"
+                        value={form.phone}
+                        onchange={handleChange}
+                    ></lightning-input>
+                </lightning-layout-item>           
+            </lightning-layout>
+
+            <div class="slds-clearfix slds-var-p-vertical_small slds-var-p-horizontal_x-small">           
+                <div class="slds-float_right">
+                    <lightning-button
+                        variant="brand"
+                        label="Enviar"
+                        title="Enviar"
+                        name="next"
+                        onclick={handleClick}
+                    ></lightning-button>
+                </div>
+            </div>
+        </template>       
+        <template if:false={showQuestions}>
+             <div class="final-container">
+                    <div class="results-title">
+                        <h2 class="title-highlight">
+                            ¡Buenas noticias, tus datos se han envíado correctamente!
+                        </h2>
+                    </div>
+                    <div class="results-subtitle">
+                        <h2 class="title-highlight">
+                            En breves momentos un asesor virtual se pondrá en contacto contigo desde el número de teléfono <strong>930348184</strong>
+                        </h2>
+                    </div>
+                </div>
+        </template>
+    </div>   
+</template>

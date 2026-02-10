@@ -1,0 +1,133 @@
+<template>
+    <lightning-card title="Consulta 1-3-1" icon-name="standard:question_feed">
+        <lightning-spinner if:true={isLoading} alternative-text="Cargando..."></lightning-spinner>
+        <div class="slds-var-m-around_medium">
+            <!-- FIRST PART-->
+            <template if:true={firstStep}>
+                <fieldset class="slds-form slds-m-bottom_large">
+                    <legend class="slds-form-element__legend slds-form-element__label">Detalles de la Consulta</legend>
+
+                    <div class="slds-form-element slds-m-around_medium">
+                        <lightning-textarea class="slds-form-element__control" name="consulta"
+                            label="Explicación de la consulta o duda" value={consulta} onchange={handleInputChange}
+                            minlength="50" maxlength="10000" required>
+                        </lightning-textarea>
+                        <p class="slds-text-color_weak">Caracteres escritos: {consultaLength} / 10,000 (mínimo 50)</p>
+                    </div>
+
+                    <div class="slds-form-element slds-m-around_medium">
+                        <lightning-textarea class="slds-form-element__control" name="solucion1"
+                            label="Primera posible solución propuesta" value={solucion1} onchange={handleInputChange}
+                            minlength="50" maxlength="5000" required>
+                        </lightning-textarea>
+                        <p class="slds-text-color_weak">Caracteres escritos: {solucion1Length} / 5,000 (mínimo 50)</p>
+                    </div>
+
+                    <div class="slds-form-element slds-m-around_medium">
+                        <lightning-textarea class="slds-form-element__control" name="solucion2"
+                            label="Segunda posible solución propuesta" value={solucion2} onchange={handleInputChange}
+                            minlength="50" maxlength="5000" required>
+                        </lightning-textarea>
+                        <p class="slds-text-color_weak">Caracteres escritos: {solucion2Length} / 5,000 (mínimo 50)</p>
+                    </div>
+
+                    <div class="slds-form-element slds-m-around_medium">
+                        <lightning-textarea class="slds-form-element__control" name="solucion3"
+                            label="Tercera posible solución propuesta" value={solucion3} onchange={handleInputChange}
+                            minlength="50" maxlength="5000" required>
+                        </lightning-textarea>
+                        <p class="slds-text-color_weak">Caracteres escritos: {solucion3Length} / 5,000 (mínimo 50)</p>
+                    </div>
+
+                    <div class="slds-form-element slds-m-around_medium">
+                        <lightning-combobox name="posibleSolucion" label="Seleccione la solución preferida"
+                            value={posibleSolucion} placeholder="Seleccione una opción" options={solucionOptions}
+                            onchange={handleInputChange} required>
+                        </lightning-combobox>
+                    </div>
+
+                </fieldset>
+
+                <div class="slds-grid slds-grid_align-spread slds-m-top_large">
+                    <div class="slds-col_bump-left">
+                        <lightning-button label="Cancelar" onclick={closeModal}
+                            class="slds-m-right_small"></lightning-button>
+                        <lightning-button label="Enviar" onclick={handleCreateConsultation}
+                            variant="brand"></lightning-button>
+                    </div>
+                </div>
+            </template>
+
+            <!-- SECOND PART-->
+            <template if:true={secondStep}>
+                <div class="slds-var-m-around_medium">
+                    <lightning-input name="userOption" label="Esta fue tu seleccion" value={userOptionSelection}
+                        disabled></lightning-input>
+                    <lightning-textarea name="userSolution" label="Esta fue tu Solucion" value={userSolution}
+                        disabled></lightning-textarea>
+                    <lightning-input name="responsibleOption" label="Eleccion del Responsable"
+                        value={responsibleOptionSelection} disabled></lightning-input>
+                    <lightning-textarea name="responsibleSolution" label="Solucion del Responsable"
+                        value={responsibleSolution} disabled></lightning-textarea>
+
+                    <lightning-layout multiple-rows>
+                        <lightning-layout-item size="12" padding="around-small">
+                            <lightning-input type="checkbox"
+                                label="¿No estas de acuerdo con la Solucion o tienes otra pregunta?"
+                                checked={newConsulta} onchange={handleNewConsultaChange}>
+                            </lightning-input>
+                        </lightning-layout-item>
+                    </lightning-layout>
+
+                    <template if:true={newConsulta}>
+                        <lightning-textarea name="newConsultation"
+                            label="Ten en cuenta que esta ultima consulta se creará como comentario en el Caso."
+                            value={newConsultation} onchange={handleInputChange} required></lightning-textarea>
+                    </template>
+                </div>
+            </template>
+
+            <!-- REVIEW PART-->
+            <template if:true={isCalificationStep}>
+                <div class="slds-m-top_large">
+                    <p class="slds-text-align_center slds-m-bottom_small">
+                        Por favor, califica la respuesta o solución proporcionada por tu responsable.
+                    </p>
+                    <div class="star-rating slds-m-top_large slds-grid slds-grid_align-center">
+                        <template for:each={stars} for:item="star">
+                            <svg key={star.id} class={star.class} data-index={star.id} onclick={handleStarClick}
+                                onmouseover={handleStarHover} onmouseout={handleStarMouseOut}
+                                xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="32" height="32"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <polygon
+                                    points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2">
+                                </polygon>
+                            </svg>
+                        </template>
+                    </div>
+                    <template if:true={isRatingRequired}>
+                        <p class="slds-text-color_error slds-text-align_center">¡Es necesario seleccionar una
+                            calificación!</p>
+                    </template>
+                </div>
+            </template>
+
+            <template if:true={showButtonsFinalStep}>
+                <div class="slds-grid slds-grid_align-spread slds-m-top_large">
+                    <div class="slds-col_bump-left">
+                        <lightning-button label="Cancelar" onclick={closeModal}
+                            class="slds-m-right_small"></lightning-button>
+                        <lightning-button if:true={isCalificationStep} label="Atras" onclick={backStep}
+                            class="slds-m-right_small"></lightning-button>
+                        <lightning-button if:false={isCalificationStep} and label="Aceptar Solucion y Calificar "
+                            onclick={handleCalification} variant="brand"></lightning-button>
+                        <lightning-button if:true={isCalificationStep} label="Calificar y Cerrar Consulta "
+                            onclick={handleCloseCalification} variant="brand"></lightning-button>
+                    </div>
+                </div>
+            </template>
+
+        </div>
+    </lightning-card>
+</template>

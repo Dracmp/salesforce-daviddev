@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>rgano_emisor_alta__c</fullName>
+    <label>Órgano emisor alta</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Médico de cabecera</fullName>
+                <default>false</default>
+                <label>Médico de cabecera</label>
+            </value>
+            <value>
+                <fullName>INSS</fullName>
+                <default>false</default>
+                <label>INSS</label>
+            </value>
+            <value>
+                <fullName>Inspección Médica</fullName>
+                <default>false</default>
+                <label>Inspección Médica</label>
+            </value>
+            <value>
+                <fullName>ICAMS</fullName>
+                <default>false</default>
+                <label>ICAMS</label>
+            </value>
+            <value>
+                <fullName>Mutua</fullName>
+                <default>false</default>
+                <label>Mutua</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

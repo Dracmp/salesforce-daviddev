@@ -1,0 +1,110 @@
+<template >
+    <div if:true={showSpinner} class="exampleHolder">
+        <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+    </div>
+    <div style="margin-bottom: 50px;" if:false={showQuestions}>
+        <!-- TU VALORACION ESPERANDO INFORMACIÓN SCREEN -->
+        <c-val-valoration-card if:true={yourValorationWaitingInformation} warning
+            body={LABELS.YourValorationWaitingInformationBody}>
+        </c-val-valoration-card>
+
+        <!-- TU VALORACION FALTA INFORMACIÓN SCREEN -->
+        <c-val-valoration-card if:true={yourValorationPendingInformation} warning showbutton
+            onpendingclick={travelToPendingCard} body={LABELS.YourValorationPendingInformationBody}>
+        </c-val-valoration-card>
+
+        <!-- TU VALORACION FALTA DOCUMENTACIÓN SCREEN -->
+        <c-val-valoration-card if:true={yourValorationPending} warning showbutton
+            onpendingclick={travelToPendingCard} body={LABELS.YourValorationPendingBody}>
+        </c-val-valoration-card>
+
+        <!-- TU VALORACION REVISANDO DOCUMENTACIÓN SCREEN -->
+        <c-val-valoration-card if:true={yourValorationInValidation} warning showbutton
+            onpendingclick={travelToPendingCard} body={LABELS.YourValorationInValidationBody}>
+        </c-val-valoration-card>
+
+        <!-- TU VALORACION ERROR DOCUMENTACIÓN SCREEN -->
+        <c-val-valoration-card if:true={yourValorationError} error showbutton
+            onerrorclick={travelToErrorCard} body={LABELS.YourValorationErrorBody}>
+        </c-val-valoration-card>
+
+        <!-- TU VALORACION DDOCUMENTACION COMPLETADA SCREEN -->
+        <c-val-valoration-card if:true={yourValorationValidated} finished body={LABELS.YourValorationCompletedBody}>
+        </c-val-valoration-card>
+
+        <!-- INFORMACION MÉDICA SCREEN -->
+        <article if:false={answeredQuestions} class="slds-card" style="box-shadow: none; margin-bottom: 10px;">
+            <div class="slds-card__body slds-card__body_inner ca-fixed-height" style="padding: 20px 10px;">
+                <div class="ca-question-container mobileTextCenter">
+                    <h2 style="font-family: 'Quicksand', Arial, sans-serif; font-weight: bold;">{LABELS.MedicalInformationTitle}</h2>
+                    <h4 style="font-family: 'Source Sans 3', Arial, sans-serif; color: #383838; font-size: 16px; margin-top: 20px; margin-top: 15px; margin-bottom: 15px;">{LABELS.MedicalInformationBody}<strong>{LABELS.MedicalInformationBody2}</strong>{LABELS.MedicalInformationBody3}</h4>
+                </div>
+            </div>
+        </article>
+
+        <!-- DISEASES CARDS -->
+        <template for:each={diseaseList} for:item="disease">
+            <div key={disease.Id}>
+                <c-val-document-disease class={disease.Id} onreturnquestions={handleQuestions} onreturndocument={handleReturnDocuments} diseaseid={disease.Id} diseasename={disease.Disease__r.Name}></c-val-document-disease>
+            </div>
+        </template>
+
+        <!-- BENEFICIOS ADICIONALES SCREEN -->
+        <article class="slds-card" style="background-color: #fafafa; box-shadow: none; margin-bottom: 10px;">
+            <div class="slds-card__body slds-card__body_inner ca-fixed-height" style="padding: 20px 10px;">
+                <div class="ca-question-container mobileTextCenter">
+                    <h2 style="font-family: 'Quicksand', Arial, sans-serif; font-weight: bold;">{LABELS.AdditionalBenefitsTitle}</h2>
+                    <h4 style="font-family: 'Source Sans 3', Arial, sans-serif; color: #383838; font-size: 16px; margin-top: 20px; margin-top: 15px; margin-bottom: 15px;">Tienes <strong>documentación pendiente </strong>de enviar para que podamos hacer el <strong>cálculo de los beneficios </strong>a los que puedes optar.</h4>
+                </div>
+                <div class="slds-float_right mobilebuttonCenter" style="float: none !important; margin-top: 10px;">
+                <button style="font-size: 18px; font-weight: 600; background: linear-gradient(to right, #e28f7a, #ca573e); color: white; padding: 15px 30px; border: 0px; font-family: 'Quicksand', Arial, sans-serif; border-radius: .5rem;"
+                    onclick={handleAdditionBenefitsClick}>Comprobar <lightning-icon icon-name="utility:forward" alternative-text="Confirmar" title="Confirmar" variant="inverse" size="xx-small"></lightning-icon></button>
+                </div>
+            </div>
+        </article>
+    </div>
+    <div style="margin-bottom: 50px;" if:true={showQuestions}>
+        <!-- QUESTIONS PROCESS -->
+        <template if:false={showQuestionsEnding}>
+            <!-- FECHA DIAGNÓSTICO QUESTION SCREEN -->
+            <c-val-disease-question if:false={fieldUpdated} disease={questionDisease} diseasefield={CONSTANTS.DIAGNOSTIC_DATE_FIELD} type="date"
+                title={LABELS.DiagnosticDateTitle} body={LABELS.DiagnosticDateBody} bodystrong={LABELS.DiagnosticDateStrong}
+                bodyafterstrong={LABELS.DiagnosticDateBodyAfterStrong} onreturnanswer={handleReturnAnswer}></c-val-disease-question>
+
+            <!-- LIMITACIONES QUESTION SCREEN -->
+            <c-val-disease-question if:true={updatedDiagnosticDate} disease={questionDisease} diseasefield={CONSTANTS.LIMITATION_FIELD} type="textarea"
+                title={LABELS.LimitationTitle} body={LABELS.LimitationBody} bodystrong={LABELS.LimitationStrong}
+                bodyafterstrong={LABELS.LimitationBodyAfterStrong} onreturnanswer={handleReturnAnswer}></c-val-disease-question>
+
+            <!-- ÚLTIMA VISITA ESPECIALISTA QUESTION SCREEN -->
+            <c-val-disease-question if:true={updatedLimitation} disease={questionDisease} diseasefield={CONSTANTS.LAST_VISIT_FIELD} type="date"
+                title={LABELS.LastVisitTitle} body={LABELS.LastVisitBody} bodystrong={LABELS.LastVisitStrong}
+                bodyafterstrong={LABELS.LastVisitBodyAfterStrong} onreturnanswer={handleReturnAnswer}></c-val-disease-question>
+
+            <!-- PRÓXIMA VISITA ESPECIALISTA QUESTION SCREEN -->
+            <c-val-disease-question if:true={updatedLastVisit} disease={questionDisease} diseasefield={CONSTANTS.NEXT_VISIT_FIELD} type="date"
+                title={LABELS.NextVisitTitle} body={LABELS.NextVisitBody} bodystrong={LABELS.NextVisitStrong}
+                bodyafterstrong={LABELS.NextVisitBodyAfterStrong} onreturnanswer={handleReturnAnswer} showcheckbox=true checkboxfield="No_Next_Visit__c" checkboxtext={LABELS.NoNextVisitText}></c-val-disease-question>
+
+            <!-- TRATAMIENTO QUESTION SCREEN -->
+            <c-val-disease-question if:true={updatedNextVisit} disease={questionDisease} diseasefield={CONSTANTS.TREATMENT_FIELD} type="textarea"
+                title={LABELS.TreatmentTitle} body={LABELS.TreatmentBody} onreturnanswer={handleReturnAnswer} placeholder={TreatmentPlaceholder} 
+                finalquestion></c-val-disease-question>
+        </template>
+
+        <!-- QUESTIONS ENDING SCREEN -->
+        <article if:true={showQuestionsEnding} class="slds-card" style="background-color: #fafafa; box-shadow: none; margin-bottom: 10px;">
+            <div class="ca-question-container" style="padding: 20px 10px;">
+                <div class="mobileTextCenter">
+                    <h2 style="font-family: 'Quicksand', Arial, sans-serif; font-weight: bold; line-height: 1.25">{LABELS.QuestionsEndingTitle}</h2>
+                    <h4 style="font-family: 'Source Sans 3', Arial, sans-serif; color: #383838; font-size: 16px; margin-top: 20px; margin-top: 15px; margin-bottom: 15px;">{LABELS.QuestionsEndingBody}</h4>
+                </div>
+                <div class="mobileTextCenter" style="margin-top: 20px;">
+                    <button style="font-size: 18px; font-weight: 600; background: linear-gradient(to right, #e28f7a, #ca573e); color: white; padding: 15px 30px; margin-top: 1.5rem; border: 0px; font-family: 'Quicksand', Arial, sans-serif; border-radius: .5rem;" 
+                        onclick={handleQuestionsEndingClick}>De acuerdo <lightning-icon icon-name="utility:forward" variant="inverse" size="xx-small"></lightning-icon>
+                    </button>
+                </div>
+            </div>
+        </article>
+    </div>
+</template>

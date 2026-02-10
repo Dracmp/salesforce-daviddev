@@ -1,0 +1,55 @@
+<template>
+      <!-- Detalles de enfermedad -->
+      <lightning-combobox 
+          class="ob-input" 
+          name="valoracionId" 
+          label="Enfermedad" 
+          value={diseaseDetailValue} 
+          required="true"
+          placeholder="Selecciona una opción" 
+          options={enfermedadesOptions}
+          data-name="valoracionId">
+      </lightning-combobox>
+
+      <!-- Formulario con datos precargados desde Salesforce -->
+      <lightning-record-edit-form 
+          object-api-name="DocumentTypification__c" 
+          record-id={documentTypificationId}>
+
+          <lightning-input-field 
+              data-name="DocumentDate__c" 
+              class="ob-input" 
+              field-name="DocumentDate__c" required="true">
+          </lightning-input-field>
+
+          <lightning-input-field 
+              data-name="ReportType__c" 
+              class="ob-input" 
+              field-name="ReportType__c" required="true">
+          </lightning-input-field>
+
+          <lightning-input-field 
+              data-name="Specialty__c" 
+              class="ob-input" 
+              field-name="Specialty__c" required="true">
+          </lightning-input-field>
+
+          <lightning-input-field 
+              data-name="Description__c" 
+              class="ob-input" 
+              field-name="Description__c" required="true">
+          </lightning-input-field>
+
+          <lightning-input-field 
+              data-name="Plan__c" 
+              class="ob-input" 
+              field-name="Plan__c" required="true">
+          </lightning-input-field >
+      </lightning-record-edit-form>
+
+      <template if:true={showSpinner}>
+          <div class="spinner">
+              <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+          </div>
+      </template>
+  </template>

@@ -1,0 +1,303 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Subtype__c</fullName>
+    <label>Subtipo</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <controllingField>Type__c</controllingField>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Acta Conciliación</fullName>
+                <default>false</default>
+                <label>Acta Conciliación</label>
+            </value>
+            <value>
+                <fullName>Acta Suspensión</fullName>
+                <default>false</default>
+                <label>Acta Suspensión</label>
+            </value>
+            <value>
+                <fullName>Anuncio suplicación presentado</fullName>
+                <default>false</default>
+                <label>Anuncio suplicación presentado</label>
+            </value>
+            <value>
+                <fullName>Citación forense</fullName>
+                <default>false</default>
+                <label>Citación forense</label>
+            </value>
+            <value>
+                <fullName>Citación ICAMS RP</fullName>
+                <default>false</default>
+                <label>Citación ICAMS RP</label>
+            </value>
+            <value>
+                <fullName>Citación SMAC</fullName>
+                <default>false</default>
+                <label>Citación SMAC</label>
+            </value>
+            <value>
+                <fullName>Citación TM</fullName>
+                <default>false</default>
+                <label>Citación TM</label>
+            </value>
+            <value>
+                <fullName>Contrato Escaneado</fullName>
+                <default>false</default>
+                <label>Contrato Escaneado</label>
+            </value>
+            <value>
+                <fullName>Decreto admisión</fullName>
+                <default>false</default>
+                <label>Decreto admisión</label>
+            </value>
+            <value>
+                <fullName>Decreto desistimiento</fullName>
+                <default>false</default>
+                <label>Decreto desistimiento</label>
+            </value>
+            <value>
+                <fullName>Dictamen ICAMS/IMS</fullName>
+                <default>false</default>
+                <label>Dictamen ICAMS/IMS</label>
+            </value>
+            <value>
+                <fullName>DIOR ampliación</fullName>
+                <default>false</default>
+                <label>DIOR ampliación</label>
+            </value>
+            <value>
+                <fullName>DIOR anuncio presentado</fullName>
+                <default>false</default>
+                <label>DIOR anuncio presentado</label>
+            </value>
+            <value>
+                <fullName>DIOR anuncio contrario</fullName>
+                <default>false</default>
+                <label>DIOR anuncio contrario</label>
+            </value>
+            <value>
+                <fullName>DIOR archivo</fullName>
+                <default>false</default>
+                <label>DIOR archivo</label>
+            </value>
+            <value>
+                <fullName>DIOR cambio hora</fullName>
+                <default>false</default>
+                <label>DIOR cambio hora</label>
+            </value>
+            <value>
+                <fullName>DIOR eleva TSJ</fullName>
+                <default>false</default>
+                <label>DIOR eleva TSJ</label>
+            </value>
+            <value>
+                <fullName>DIOR presentación</fullName>
+                <default>false</default>
+                <label>DIOR presentación</label>
+            </value>
+            <value>
+                <fullName>DIOR presentado RSU</fullName>
+                <default>false</default>
+                <label>DIOR presentado RSU</label>
+            </value>
+            <value>
+                <fullName>DIOR presentado RSU contrario</fullName>
+                <default>false</default>
+                <label>DIOR presentado RSU contrario</label>
+            </value>
+            <value>
+                <fullName>DIOR ponente TSJ</fullName>
+                <default>false</default>
+                <label>DIOR ponente TSJ</label>
+            </value>
+            <value>
+                <fullName>DIOR señalamiento</fullName>
+                <default>false</default>
+                <label>DIOR señalamiento</label>
+            </value>
+            <value>
+                <fullName>DIOR subsanación</fullName>
+                <default>false</default>
+                <label>DIOR subsanación</label>
+            </value>
+            <value>
+                <fullName>DIOR suspensión</fullName>
+                <default>false</default>
+                <label>DIOR suspensión</label>
+            </value>
+            <value>
+                <fullName>Expediente Administrativo</fullName>
+                <default>false</default>
+                <label>Expediente Administrativo</label>
+            </value>
+            <value>
+                <fullName>Informe Forense</fullName>
+                <default>false</default>
+                <label>Informe Forense</label>
+            </value>
+            <value>
+                <fullName>Justificante</fullName>
+                <default>false</default>
+                <label>Justificante</label>
+            </value>
+            <value>
+                <fullName>Medical OSMA</fullName>
+                <default>false</default>
+                <label>Medical OSMA</label>
+            </value>
+            <value>
+                <fullName>PROV acuerda forense</fullName>
+                <default>false</default>
+                <label>PROV acuerda forense</label>
+            </value>
+            <value>
+                <fullName>PROV traslado forense</fullName>
+                <default>false</default>
+                <label>PROV traslado forense</label>
+            </value>
+            <value>
+                <fullName>Requerimiento profesiograma</fullName>
+                <default>false</default>
+                <label>Requerimiento profesiograma</label>
+            </value>
+            <value>
+                <fullName>Solicitud opción cobro</fullName>
+                <default>false</default>
+                <label>Solicitud opción cobro</label>
+            </value>
+        </valueSetDefinition>
+        <valueSettings>
+            <controllingFieldValue>Procesal</controllingFieldValue>
+            <valueName>Acta Conciliación</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Procesal</controllingFieldValue>
+            <valueName>Acta Suspensión</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Procesal</controllingFieldValue>
+            <valueName>Anuncio suplicación presentado</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Procesal</controllingFieldValue>
+            <valueName>Citación forense</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Procesal</controllingFieldValue>
+            <valueName>Citación ICAMS RP</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Procesal</controllingFieldValue>
+            <valueName>Citación SMAC</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Procesal</controllingFieldValue>
+            <valueName>Citación TM</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Procesal</controllingFieldValue>
+            <valueName>Contrato Escaneado</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Procesal</controllingFieldValue>
+            <valueName>Decreto admisión</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Procesal</controllingFieldValue>
+            <valueName>Decreto desistimiento</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Procesal</controllingFieldValue>
+            <valueName>Dictamen ICAMS/IMS</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Procesal</controllingFieldValue>
+            <valueName>DIOR ampliación</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Procesal</controllingFieldValue>
+            <valueName>DIOR anuncio presentado</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Procesal</controllingFieldValue>
+            <valueName>DIOR anuncio contrario</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Procesal</controllingFieldValue>
+            <valueName>DIOR archivo</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Procesal</controllingFieldValue>
+            <valueName>DIOR cambio hora</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Procesal</controllingFieldValue>
+            <valueName>DIOR eleva TSJ</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Procesal</controllingFieldValue>
+            <valueName>DIOR presentación</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Procesal</controllingFieldValue>
+            <valueName>DIOR presentado RSU</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Procesal</controllingFieldValue>
+            <valueName>DIOR presentado RSU contrario</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Procesal</controllingFieldValue>
+            <valueName>DIOR ponente TSJ</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Procesal</controllingFieldValue>
+            <valueName>DIOR señalamiento</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Procesal</controllingFieldValue>
+            <valueName>DIOR subsanación</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Procesal</controllingFieldValue>
+            <valueName>DIOR suspensión</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Procesal</controllingFieldValue>
+            <valueName>Expediente Administrativo</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Procesal</controllingFieldValue>
+            <valueName>Informe Forense</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Procesal</controllingFieldValue>
+            <valueName>Justificante</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Procesal</controllingFieldValue>
+            <valueName>Medical OSMA</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Procesal</controllingFieldValue>
+            <valueName>PROV acuerda forense</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Procesal</controllingFieldValue>
+            <valueName>PROV traslado forense</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Procesal</controllingFieldValue>
+            <valueName>Requerimiento profesiograma</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Procesal</controllingFieldValue>
+            <valueName>Solicitud opción cobro</valueName>
+        </valueSettings>
+    </valueSet>
+</CustomField>

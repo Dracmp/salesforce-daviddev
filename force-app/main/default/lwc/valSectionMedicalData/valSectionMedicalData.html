@@ -1,0 +1,46 @@
+<template>
+    <div class="disease-questions-title">
+        <h2>
+            <template if:true={hasUnanswered}>
+                ⚠️ Por favor, contesta a las siguientes preguntas:
+            </template>
+            <template if:false={hasUnanswered}>
+                ⓘ Estas son las patologías que has indicado:
+            </template>
+        </h2>
+    </div>
+
+    <div class="disease-questions">
+        <template if:true={hasUnanswered}>
+            <lightning-flow
+                key={flowKey}
+                flow-api-name="Valoration_Disease_Questions"
+                flow-input-variables={flowInputVariables}
+                onstatuschange={handleFlowStatusChange}>
+            </lightning-flow>
+        </template>
+
+        <template if:false={hasUnanswered}>
+            <template for:each={diseases} for:item="disease">
+                <div key={disease.Id}>
+                    <div class="summary-card">
+                        <h3><img src="https://www.campmanyabogados.com/hubfs/Campmany%20Abogados/Assets/Icons/svg/notes-medical-solid.svg" width="24px"> {disease.Name}</h3>
+                        <p><strong><span style="color: #bcbcbc">⁃</span> Diagnóstico inicial:</strong> {disease.DiagnosisDate__c}</p>
+                        <p><strong><span style="color: #bcbcbc">⁃</span> Limitaciones:</strong> {disease.Limitation__c}</p>
+                        <p><strong><span style="color: #bcbcbc">⁃</span> Última visita a especialista:</strong> {disease.Last_Visit__c}</p>
+                        <p><strong><span style="color: #bcbcbc">⁃</span> Próxima visita a especialista:</strong> {disease.displayNextVisit}</p>
+                        <p><strong><span style="color: #bcbcbc">⁃</span> Tratamientos recibidos:</strong> {disease.Treatments__c}</p>
+                    </div>
+
+                    <template if:true={disease.showSeparator}>
+                        <div class="separator"></div>
+                    </template>
+                </div>
+            </template>
+
+            <p class="footnote">
+                ⚠ Si quieres modificar alguno de estos datos o indicar una fecha, comunícaselo a tu asesor.
+            </p>
+        </template>
+    </div>
+</template>

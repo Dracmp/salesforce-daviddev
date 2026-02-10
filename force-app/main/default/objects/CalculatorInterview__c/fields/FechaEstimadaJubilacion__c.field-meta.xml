@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>FechaEstimadaJubilacion__c</fullName>
+    <formula>IF( 
+FechaNacimiento__c == null, 
+null,
+ DATE(YEAR(FechaNacimiento__c) +  EdadJubilacionOrdinaria__c,  MONTH(FechaNacimiento__c),  DAY(FechaNacimiento__c)) 
+ )</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Fecha estimada de jubilación</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Date</type>
+</CustomField>

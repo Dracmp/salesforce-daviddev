@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>CancellationReason__c</fullName>
+    <label>Motivo cancelación</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Otros servicio: Premium o CP</fullName>
+                <default>false</default>
+                <label>Otros servicio: Premium o CP</label>
+            </value>
+            <value>
+                <fullName>Teléfono no existe</fullName>
+                <default>false</default>
+                <label>Teléfono no existe</label>
+            </value>
+            <value>
+                <fullName>No me interesa nada</fullName>
+                <default>false</default>
+                <label>No me interesa nada</label>
+            </value>
+            <value>
+                <fullName>Te presentas y cuelgan</fullName>
+                <default>false</default>
+                <label>Te presentas y cuelgan</label>
+            </value>
+            <value>
+                <fullName>No interacciona</fullName>
+                <default>false</default>
+                <label>No interacciona</label>
+            </value>
+            <value>
+                <fullName>Cuenta falsa</fullName>
+                <default>false</default>
+                <label>Cuenta falsa</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

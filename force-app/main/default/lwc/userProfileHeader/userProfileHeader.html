@@ -1,0 +1,37 @@
+<template>    
+    <div class="header-wrapper">
+        <div if:true={hasActiveProduct}><!--position: absolute; right: 0px; margin: calc(2rem + 90px - 2px) calc(80px + 110px + 0.5rem) 0px; z-index: 9999;-->
+            <div class="header">
+                <!-- <h1 class="contentCaption">De {subscriptionStartDate} a {subscriptionEndDate}</h1> -->
+                <!-- <h1 class="contentCaption">{remainingDays} días restantes</h1>        -->
+                <h2 class="contentTitle">{product.MasterLabel}</h2>
+            </div>
+            <div style="text-align: center;">
+                <div if:true={isCancellable} class="slds-button slds-button_neutral cancel-button" onclick={openModal} style="border-radius:4px; border-color:rgba(0, 0, 0, 0)">
+                    {labels.cancelRenewal}
+                </div>
+                <p if:false={isCancellable}>
+                    <span class="contentCaption">{statusDescription}, acceso hasta el {subscriptionEndDate}</span>
+                </p>
+            </div>
+
+            <c-modal class="cancel-popup" header={labels.cancelRenewal}>
+                <div style="text-align: center;">
+                    <p><lightning-icon icon-name="utility:info_alt" class="slds-icon slds-icon-text-default" size="large"></lightning-icon></p>
+                    <p style="margin-top: 2rem;">{labels.ifYouContinueTheRenewalWillBeCancelled}</p>
+                    <p>{labels.doYouWishToContinue}</p>
+                </div>
+                <div slot="footer">
+                    <lightning-button style="float: left;" variant="neutral" label={labels.cancel} title={labels.cancel} onclick={hideModal}></lightning-button>
+                    <lightning-button  style="float: right;" variant="brand" label={labels.continueLabel} title={labels.continueLabel} onclick={unsubscribe}></lightning-button>
+                </div>
+            </c-modal>
+            <c-modal class="confirm-window" header={confirmWindowInfo.header}>
+                <div style="text-align: center;">
+                    <p><lightning-icon icon-name={confirmWindowInfo.bodyIcon} class="slds-icon slds-icon-text-default" size="large"></lightning-icon></p>
+                    <p style="margin-top: 2rem;">{confirmWindowInfo.bodyText}</p>
+                </div>
+            </c-modal>
+        </div>
+    </div>    
+</template>

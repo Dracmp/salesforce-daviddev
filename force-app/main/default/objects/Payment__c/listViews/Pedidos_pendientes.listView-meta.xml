@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Pedidos_pendientes</fullName>
+    <columns>Lawyer__c</columns>
+    <columns>NAME</columns>
+    <columns>Account__c</columns>
+    <columns>PaymentAmount__c</columns>
+    <columns>PaymentMethod__c</columns>
+    <columns>Iban__c</columns>
+    <columns>ScheduledDate__c</columns>
+    <columns>Status__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Status__c</field>
+        <operation>equals</operation>
+        <value>01</value>
+    </filters>
+    <label>Pedidos pendientes</label>
+    <sharedTo>
+        <allInternalUsers></allInternalUsers>
+    </sharedTo>
+</ListView>

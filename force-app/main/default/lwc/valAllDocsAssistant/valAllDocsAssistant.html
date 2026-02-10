@@ -1,0 +1,54 @@
+<template>
+    <!-- SPINNER DE CARGA -->
+    <article if:true={showSpinner} class="slds-card" style="background-color: #fafafa; box-shadow: none; margin-bottom: 10px;">
+        <div class="exampleHolder">
+            <lightning-spinner alternative-text="Cargando" size="medium"></lightning-spinner>
+        </div>
+    </article>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <article if:false={showSpinner} class="doc-grid slds-card slds-p-around_medium" style="background-color: #ffffff; box-shadow: none;">
+        <lightning-accordion class="doc-accordions" allow-multiple-sections-open active-section-name={activeSections}>
+
+            <!-- REQUISITOS JURÍDICOS -->
+            <lightning-accordion-section class="doc-accordion" if:true={hasJuridicoDocs} name="juridico" label="Requisitos legales">
+                <template for:each={juridicoDocs} for:item="doc">
+                    <div key={doc.name} class="doc-name slds-m-bottom_small">
+                        <lightning-icon if:true={doc.fileValidated} icon-name="utility:success" size="small" class="doc-icon validatedIcon"></lightning-icon>
+                        <lightning-icon if:true={doc.fileInValidation} icon-name="utility:warning" size="small" class="doc-icon yellowWarningIcon"></lightning-icon>
+                        <lightning-icon if:true={doc.fileRejected} icon-name="utility:close" size="small" class="doc-icon rejectedIcon"></lightning-icon>
+                        <lightning-icon if:true={doc.fileNew} icon-name="utility:close" size="small" class="doc-icon newIcon"></lightning-icon>
+                        <span class="doc-title slds-m-left_small slds-text-title_bold">{doc.title}</span>
+                    </div>
+                </template>
+            </lightning-accordion-section>
+
+            <!-- REQUISITOS MÉDICOS (condicional por buyer persona y docs disponibles) -->
+            <lightning-accordion-section class="doc-accordion" if:true={hasMedicoDocs} name="medico" label="Requisitos médicos">
+                <template for:each={medicoDocs} for:item="doc">
+                    <div key={doc.name} class="doc-name slds-m-bottom_small">
+                        <lightning-icon if:true={doc.fileValidated} icon-name="utility:success" size="small" class="doc-icon validatedIcon"></lightning-icon>
+                        <lightning-icon if:true={doc.fileInValidation} icon-name="utility:warning" size="small" class="doc-icon yellowWarningIcon"></lightning-icon>
+                        <lightning-icon if:true={doc.fileRejected} icon-name="utility:close" size="small" class="doc-icon rejectedIcon"></lightning-icon>
+                        <lightning-icon if:true={doc.fileNew} icon-name="utility:close" size="small" class="doc-icon newIcon"></lightning-icon>
+                        <span class="doc-title slds-m-left_small slds-text-title_bold">{doc.title}</span>
+                    </div>
+                </template>
+            </lightning-accordion-section>
+            
+            <!-- OTROS DOCUMENTOS -->
+            <lightning-accordion-section class="doc-accordion" if:true={hasOtrosDocs} name="otros" label="Otros documentos">
+                <template for:each={otrosDocs} for:item="doc">
+                    <div key={doc.name} class="doc-name slds-m-bottom_small">
+                        <lightning-icon if:true={doc.fileValidated} icon-name="utility:success" size="small" class="doc-icon validatedIcon"></lightning-icon>
+                        <lightning-icon if:true={doc.fileInValidation} icon-name="utility:warning" size="small" class="doc-icon yellowWarningIcon"></lightning-icon>
+                        <lightning-icon if:true={doc.fileRejected} icon-name="utility:close" size="small" class="doc-icon rejectedIcon"></lightning-icon>
+                        <lightning-icon if:true={doc.fileNew} icon-name="utility:close" size="small" class="doc-icon newIcon"></lightning-icon>
+                        <span class="doc-title slds-m-left_small slds-text-title_bold">{doc.title}</span>
+                    </div>
+                </template>
+            </lightning-accordion-section>
+
+        </lightning-accordion>
+    </article>
+</template>

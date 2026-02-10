@@ -1,0 +1,22 @@
+.ca-call-button {
+    font-size: medium;
+    color: white;
+    padding: 10px;
+    border-radius: 10px;
+    width: 80%;
+    text-align: center;
+}
+
+.title-valoration {
+    font-family: 'Quicksand', Arial, sans-serif; 
+    font-size: 2rem; 
+    font-weight: 600;
+}
+  
+.content-valoration{
+    font-size: 1rem; 
+    font-weight: 400; 
+    margin-top: 1rem; 
+    margin-bottom: 2rem; 
+    line-height: 1.35rem;
+}

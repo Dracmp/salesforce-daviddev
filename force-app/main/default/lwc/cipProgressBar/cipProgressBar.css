@@ -1,0 +1,15 @@
+.progress-bar {
+    height: 24px;
+    width: 98%;
+    border-radius: 10px;
+    background-color: lightblue;
+    margin: 1%;
+}
+
+.progress-bar > div {
+    height: 100%;
+    border-radius: 10px;
+    background-image: linear-gradient(to right, lightskyblue, blue);
+    background-size: 100% 100%;
+    transition: width 1500ms;
+}

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>DiscountFormula__c</fullName>
+    <externalId>false</externalId>
+    <formula>CASE(Descuento__c,
+&quot;Sin descuento&quot;, 0, 
+&quot;Premium&quot;, 10, 
+&quot;Asociación&quot;, 10, 
+&quot;50% segundo expediente&quot;, 50, 
+0)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>DiscountFormula</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

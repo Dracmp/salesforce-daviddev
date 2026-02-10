@@ -1,0 +1,67 @@
+<template>
+    <lightning-record-edit-form
+        object-api-name="Opportunity"
+        onerror={handleError}
+        onsuccess={handleSuccess}
+        record-id={opportunityId}
+        onload={handleLoad}
+    >
+        <lightning-layout multiple-rows class="fees-container">
+            <template for:each={configObj.fees} for:item="fee">
+                <lightning-layout-item key={fee.name} size="6" class="fee-name"> {fee.name} </lightning-layout-item>
+                <lightning-layout-item key={fee.name} size="6" class="fee-value"> {fee.value} </lightning-layout-item>
+            </template>
+        </lightning-layout>
+        <lightning-layout multiple-rows>
+            <lightning-layout-item class="slds-p-horizontal_xx-small" flexibility="grow">
+                <lightning-input
+                    type="text"
+                    label="¿Tienes ya reconocida una incapacidad permanente?"
+                    value={hasIp}
+                    onchange={handleChange}
+                    data-name="hasIp"
+                ></lightning-input>
+            </lightning-layout-item>
+            <template if:true={inPersonAvailable}>
+                <lightning-layout-item flexibility="shrink">
+                    <div class="slds-clearfix">
+                        <div class="slds-float_right">
+                            <div class="slds-form-element slds-form-element_stacked">
+                                <label class="slds-form-element__label">Cita</label>
+                                <div class="slds-form-element__control">
+                                    <label class="slds-checkbox_toggle slds-grid">
+                                        <input type="checkbox" lwc:ref="appointment" />
+                                        <span class="slds-checkbox_faux_container">
+                                            <span class="slds-checkbox_faux"></span>
+                                            <span class="slds-checkbox_on">Presencial</span>
+                                            <span class="slds-checkbox_off">Telemática</span>
+                                        </span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </lightning-layout-item>
+            </template>
+            <lightning-layout-item class="slds-p-horizontal_xx-small" size="12">
+                <lightning-input
+                    type="text"
+                    label="¿Has solicitado alguna vez el grado de discapacidad y te ha venido denegado o ya tienes reconocido un grado de discapacidad previo?"
+                    value={hasPreviousIp}
+                    onchange={handleChange}
+                    data-name="hasPreviousIp"
+                ></lightning-input>
+            </lightning-layout-item>
+            <lightning-layout-item flexibility="grow" class="slds-p-horizontal_xx-small">
+                <label class="slds-form-element__label">¿Cuál es el motivo por el cuál quieres el grado de discapacidad?</label>
+                <lightning-input-field
+                    variant="label-hidden"
+                    field-name="Motivo_Contrataci_n__c"
+                    data-name="motivoContratacion"
+                    onchange={handleChange}
+                >
+                </lightning-input-field>
+            </lightning-layout-item>
+        </lightning-layout>
+    </lightning-record-edit-form>
+</template>

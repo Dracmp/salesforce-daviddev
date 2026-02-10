@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>RatioDecidendiForWinningSentencia</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND( 
+ISPICKVAL (SSDisabilityPhases__c, &quot;Caso ganado&quot;), 
+ISCHANGED (SSDisabilityPhases__c),
+OR( 
+ISBLANK (DecidendiRatioJS__c) 
+), 
+OR( 
+$RecordType.DeveloperName = &quot;SSDisability&quot;, 
+$RecordType.DeveloperName = &quot;DisabilityRevision&quot; 
+), 
+OR( 
+ISPICKVAL(PRIORVALUE(SSDisabilityPhases__c),&quot;Sentencia&quot;) 
+) 
+)</errorConditionFormula>
+    <errorMessage>Ratio decidendi obligatorio para ganar el caso</errorMessage>
+</ValidationRule>

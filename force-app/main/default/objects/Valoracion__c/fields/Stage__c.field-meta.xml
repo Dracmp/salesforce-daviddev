@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Stage__c</fullName>
+    <description>Fase dentro de la valoración.</description>
+    <label>Stage</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Datos</fullName>
+                <default>false</default>
+                <label>Datos</label>
+            </value>
+            <value>
+                <fullName>Documentos</fullName>
+                <default>false</default>
+                <label>Documentos</label>
+            </value>
+            <value>
+                <fullName>Completada</fullName>
+                <default>false</default>
+                <label>Completada</label>
+            </value>
+            <value>
+                <fullName>Inviable</fullName>
+                <default>false</default>
+                <label>Inviable</label>
+            </value>
+            <value>
+                <fullName>Viable</fullName>
+                <default>false</default>
+                <label>Viable</label>
+            </value>
+            <value>
+                <fullName>Pantalla Login</fullName>
+                <default>false</default>
+                <label>Pantalla Login</label>
+            </value>
+            <value>
+                <fullName>Calculadora</fullName>
+                <default>false</default>
+                <label>Calculadora</label>
+            </value>
+            <value>
+                <fullName>Bloque 0</fullName>
+                <default>false</default>
+                <label>Bloque 0</label>
+            </value>
+            <value>
+                <fullName>Documentación</fullName>
+                <default>false</default>
+                <label>Documentación</label>
+            </value>
+            <value>
+                <fullName>PRE0</fullName>
+                <default>false</default>
+                <label>PRE0</label>
+            </value>
+            <value>
+                <fullName>Bloque 1</fullName>
+                <default>false</default>
+                <label>Bloque 1</label>
+            </value>
+            <value>
+                <fullName>PRE1</fullName>
+                <default>false</default>
+                <label>PRE1</label>
+            </value>
+            <value>
+                <fullName>Bloque 2</fullName>
+                <default>false</default>
+                <label>Bloque 2</label>
+            </value>
+            <value>
+                <fullName>PRE2</fullName>
+                <default>false</default>
+                <label>PRE2</label>
+            </value>
+            <value>
+                <fullName>Bloque 3</fullName>
+                <default>false</default>
+                <label>Bloque 3</label>
+            </value>
+            <value>
+                <fullName>Contactada</fullName>
+                <default>false</default>
+                <label>Contactada</label>
+            </value>
+            <value>
+                <fullName>PRE3</fullName>
+                <default>false</default>
+                <label>PRE3</label>
+            </value>
+            <value>
+                <fullName>Bloque 4</fullName>
+                <default>false</default>
+                <label>Bloque 4 - Resultado</label>
+            </value>
+            <value>
+                <fullName>Usuario registrado</fullName>
+                <default>false</default>
+                <label>Usuario registrado</label>
+            </value>
+            <value>
+                <fullName>DNI introducido</fullName>
+                <default>false</default>
+                <label>DNI introducido</label>
+            </value>
+            <value>
+                <fullName>Nueva</fullName>
+                <default>false</default>
+                <label>Nueva</label>
+            </value>
+            <value>
+                <fullName>Sin iniciar</fullName>
+                <default>false</default>
+                <label>Sin iniciar</label>
+            </value>
+            <value>
+                <fullName>Pendiente</fullName>
+                <default>true</default>
+                <label>Pendiente</label>
+            </value>
+            <value>
+                <fullName>Aceptada</fullName>
+                <default>false</default>
+                <label>Aceptada</label>
+            </value>
+            <value>
+                <fullName>Seguimiento</fullName>
+                <default>false</default>
+                <label>Seguimiento</label>
+            </value>
+            <value>
+                <fullName>Valoración</fullName>
+                <default>false</default>
+                <label>Valoración</label>
+            </value>
+            <value>
+                <fullName>Propuesta</fullName>
+                <default>false</default>
+                <label>Propuesta</label>
+            </value>
+            <value>
+                <fullName>Resultado</fullName>
+                <default>false</default>
+                <label>Resultado</label>
+            </value>
+            <value>
+                <fullName>Cancelada</fullName>
+                <default>false</default>
+                <label>Cancelada</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

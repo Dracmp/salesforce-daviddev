@@ -1,0 +1,99 @@
+<template>
+    <div style="background-color: #fafafa;">
+        <template if:true={client}>
+            <template for:each={client.documentList} for:item="doc">
+
+                <div key={doc.id} class="file-box">
+                    <!-- <img src={doc.url} /> -->
+                    <!-- <iframe src={doc.url} width="100%" height="100px"></iframe> -->
+                    <!-- <embed src={doc.url} width="100%" height="500px" type="text/plain" />
+                    <iframe src={doc.url} width="100%" height="500px"></iframe> -->
+                    <!-- <iframe src='https://view.officeapps.live.com/op/embed.aspx?src=https://docs.google.com/gview?url=https://campmany--dev5.sandbox.lightning.force.com/sfc/servlet.shepherd/document/download/069RR000003nIi1YAE&embedded=true' width='px' height='px' frameborder='0'> -->
+                    <!-- </iframe> -->
+                    <div style="width: 50%; display: flex; justify-content: center;">
+                        <div style=" width: 100%; max-width: 300px;">
+                            <div class="slds-truncate">
+                                <c-val-document-preview extension={doc.extension} url={doc.url} alt-text={doc.name}
+                                    doc-title={doc.title} image="image" document-id={doc.contentDocumentId}>
+                                </c-val-document-preview>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="margin-block: auto; width: 50%; padding-left: 10px;">
+                        <p>
+                            <span><span style="font-weight: bold;">Fecha: &nbsp;</span>
+                                {doc.createdDate}</span>
+                        </p>
+                        <p>
+                            <span><span style="font-weight: bold;">Tipo de documento:&nbsp;</span>
+                                {doc.type}</span>
+                        </p>
+                        <template if:true={doc.isDni}>
+                            <c-val-document-dni-info client={client} doc={doc}></c-val-document-dni-info>
+                        </template>
+                        <template if:true={doc.isInformeMedico}>
+                            <c-val-document-informe-medico-info client={client} doc={doc}></c-val-document-informe-medico-info>
+                        </template>
+                        <div style="text-align: center; margin-top: 15px;">
+                            <lightning-button style="margin-right: 15px;" variant="destructive-text" class="" data-name="discard" data-id={doc.id}
+                                data-client={client.clientId} label="Descartar" onclick={actions}>
+                            </lightning-button>
+
+                            <lightning-button variant="brand" class="" data-name="tipification" data-id={doc.id}
+                                data-client={client.clientId} label="Adjuntar" onclick={actions}>
+                            </lightning-button>
+                        </div>
+                    </div>
+                </div>
+            </template>
+        </template>
+    </div>
+
+    <!--MODAL TIPIFICACION-->
+    <template if:true={showTipificationModal}>
+        <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading-01"
+            class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container modal-width">
+                <button onclick={handleCancel}  class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse">
+                    <lightning-icon icon-name="utility:close" alternative-text="Cerrar" title="Cerrar"></lightning-icon>
+                
+                </button>
+                <div class="slds-modal__header"> Validador de documentos
+                </div>
+                <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                    <c-val-modal-typification doc={selectedDoc} client={client} onclosemodal={handleCloseModal}></c-val-modal-typification>
+                </div>
+                <div class="slds-modal__footer">
+                    <button class="slds-button slds-button_neutral" aria-label="Cancel and close"
+                        onclick={handleCancel}>Cancelar</button>
+                    <button class="slds-button slds-button_brand" onclick={handleSave}>Guardar</button>
+                </div>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+    </template>
+
+    <!--MODAL TIPIFICACION-->
+    <template if:true={showDiscardModal}>
+        <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading-01"
+            class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container modal-width">
+                <button onclick={handleCancel}  class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse">
+                    <lightning-icon icon-name="utility:close" alternative-text="Cerrar" title="Cerrar"></lightning-icon>
+                
+                </button>
+                <div class="slds-modal__header"> Validador de documentos
+                </div>
+                <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-2">
+                    <c-val-modal-discard doc={selectedDoc} client={client} onclosemodal={handleCloseModal}></c-val-modal-discard>
+                </div>
+                <div class="slds-modal__footer">
+                    <button class="slds-button slds-button_neutral" aria-label="Cancel and close"
+                        onclick={handleCancel}>Cancelar</button>
+                    <button class="slds-button slds-button_brand" onclick={handleSave}>Guardar</button>
+                </div>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+    </template>
+</template>

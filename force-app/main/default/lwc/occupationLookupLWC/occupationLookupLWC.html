@@ -1,0 +1,29 @@
+<template>
+    <div class="lookup-container">
+        <label>{label}</label>
+        <div class="input-container">
+            <input type="text" class="slds-input" 
+                   placeholder={placeholder} 
+                   oninput={handleSearch} 
+                   value={searchTerm}> 
+
+            <!-- Clear Button (X) -->
+            <template if:true={searchTerm}>
+                <span class="clear-btn" onclick={handleClear}>&times;</span>
+            </template>
+        </div>
+
+        <template if:true={showDropdown}>
+            <div class="slds-dropdown slds-dropdown_fluid">
+                <ul class="slds-listbox slds-listbox_vertical">
+                    <template for:each={occupations} for:item="occ">
+                        <li key={occ.Id} class="slds-listbox__item" onclick={handleSelect}
+                            data-id={occ.Id} data-name={occ.Name} data-cno={occ.CNO__c}>
+                            <span>{occ.Name}</span> <!-- Display only Name -->
+                        </li>
+                    </template>
+                </ul>
+            </div>
+        </template>
+    </div>
+</template>

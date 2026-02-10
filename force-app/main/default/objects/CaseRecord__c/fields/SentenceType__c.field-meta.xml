@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>SentenceType__c</fullName>
+    <label>Resultado de sentencia</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Sentencia estima parcialmente</fullName>
+                <default>false</default>
+                <label>Sentencia estima parcialmente</label>
+            </value>
+            <value>
+                <fullName>Sentencia estimatoria</fullName>
+                <default>false</default>
+                <label>Sentencia estimatoria</label>
+            </value>
+            <value>
+                <fullName>Sentencia desestimatoria</fullName>
+                <default>false</default>
+                <label>Sentencia desestimatoria</label>
+            </value>
+            <value>
+                <fullName>Desestima</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Desestima</label>
+            </value>
+            <value>
+                <fullName>GI</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>GI</label>
+            </value>
+            <value>
+                <fullName>GI/IPA</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>GI/IPA</label>
+            </value>
+            <value>
+                <fullName>IPA</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>IPA</label>
+            </value>
+            <value>
+                <fullName>IPA/IPT</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>IPA/IPT</label>
+            </value>
+            <value>
+                <fullName>IPA/IPTc</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>IPA/IPTc</label>
+            </value>
+            <value>
+                <fullName>IPP</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>IPP</label>
+            </value>
+            <value>
+                <fullName>IPT</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>IPT</label>
+            </value>
+            <value>
+                <fullName>IPT/IPP</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>IPT/IPP</label>
+            </value>
+            <value>
+                <fullName>IPTC/IPP</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>IPTC/IPP</label>
+            </value>
+            <value>
+                <fullName>IPTc</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>IPTc</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

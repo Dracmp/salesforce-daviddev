@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>PeriodoAplicacion__c</fullName>
+    <fieldManageability>DeveloperControlled</fieldManageability>
+    <label>Período de aplicación</label>
+    <referenceTo>PorcentajeBaseReguladora__mdt</referenceTo>
+    <relationshipLabel>Meses adicionales</relationshipLabel>
+    <relationshipName>MesesAdicionales</relationshipName>
+    <required>true</required>
+    <type>MetadataRelationship</type>
+    <unique>false</unique>
+</CustomField>

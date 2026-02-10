@@ -1,0 +1,70 @@
+<template>
+    <div class="slds-box slds-m-around_small comment-timeline">
+        <!-- Controls -->
+        <div class="controls slds-grid slds-wrap slds-p-bottom_small slds-align-spread">
+            <div class="filters slds-grid slds-wrap slds-gutters_small">
+                <!-- Filter Dropdown -->
+                <lightning-combobox
+                    name="filter"
+                    value={selectedFilter}
+                    options={filterOptions}
+                    onchange={handleFilterChange}
+                ></lightning-combobox>
+
+                <!-- Sort Dropdown -->
+                <lightning-combobox
+                    name="sort"
+                    value={selectedSort}
+                    options={sortOptions}
+                    onchange={handleSortChange}
+                ></lightning-combobox>
+
+                <!-- Search Input -->
+                <lightning-input
+                    type="search"
+                    name="search"
+                    placeholder="Buscar..."
+                    value={searchTerm}
+                    onchange={handleSearch}
+                ></lightning-input>
+            </div>
+
+            <!-- Page Size -->
+            <lightning-combobox
+                name="pageSize"
+                value={pageSize}
+                options={pageSizeOptions}
+                onchange={handlePageSizeChange}
+            ></lightning-combobox>
+        </div>
+
+        <!-- Timeline List -->
+        <template if:true={comments.length}>
+            <template for:each={comments} for:item="comment">
+                <template if:true={comment.isCustomer}>
+                    <div key={comment.id} class="comment-item customer slds-box slds-m-bottom_small">
+                        <p class="createdDate slds-text-title_small"><img width="16" height="16" src="https://www.campmanyabogados.com/hubfs/Campmany%20Abogados/icons/user-solid.svg"> {comment.createdBy} &#x2022; {comment.createdDateFormatted}</p>
+                        <p class="commentBody">{comment.body}</p>
+                    </div>
+                </template>
+                <template if:false={comment.isCustomer}>
+                    <div key={comment.id} class="comment-item internal slds-box slds-m-bottom_small">
+                        <p class="createdDate slds-text-title_small"><img width="28" height="28" src="https://www.campmanyabogados.com/hubfs/favicon.ico">{comment.createdBy} &#x2022; {comment.createdDateFormatted}</p>
+                        <p class="commentBody">{comment.body}</p>
+                    </div>
+                </template>
+            </template>
+        </template>
+
+        <template if:false={comments.length}>
+            <div class="slds-text-align_center slds-text-color_weak slds-p-vertical_medium">
+                ⓘ No se han encontrado registros o resultados de búsqueda.
+            </div>
+        </template>
+
+        <!-- View More -->
+        <template if:true={hasMore}>
+            <div class="loadmore"><lightning-button label="Ver más" onclick={loadMore}></lightning-button></div>
+        </template>
+    </div>
+</template>

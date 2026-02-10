@@ -1,0 +1,29 @@
+<template>
+    <article class="slds-card" style="background-color: #fafafa; box-shadow: none; margin-bottom: 10px;">
+        <div class="ca-question-container" style="padding: 20px 10px;">
+            <div class="mobileTextCenter" style="width: fit-content;">
+                <h2 style="font-family: 'Quicksand', Arial, sans-serif; font-weight: bold;">{title}</h2>
+                <h4 style="font-family: 'Source Sans 3', Arial, sans-serif; color: #383838; font-size: 16px; margin-top: 20px; margin: 1rem auto; max-width: 85%;">{body}<strong>{bodystrong}</strong>{bodyafterstrong}</h4>
+
+                <lightning-input if:false={isTextArea} style="border: 0px; margin-top: 10px; z-index: 1;" class="slds-form-element input-no-border mobileInputCenter" variant="label-hidden" type={type}
+                    value={value} onchange={inputChanged}>
+                </lightning-input>
+
+                <lightning-textarea if:true={isTextArea} style="border: 0px; margin-top: 10px; z-index: 1;" class="slds-form-element input-no-border mobileInputCenter" value={value} 
+                    variant="label-hidden" placeholder={placeholder} max-length="255" onchange={inputChanged}>
+                </lightning-textarea>
+
+
+                <div style="width: 100%; text-align: center;" if:true={showcheckbox}>
+                <lightning-input style="border: 0px; margin-top: 10px; z-index: 1;" class="mobileInputCenter" type="checkbox" label={checkboxtext} onchange={handleCheckboxChange}>
+                </lightning-input>
+            </div>
+            </div>
+            <div class="mobileTextCenter" style="margin-top: 20px;">
+                <button style="font-size: 18px; font-weight: 600; background: linear-gradient(to right, #e28f7a, #ca573e); color: white; padding: 15px 30px; border: 0px; font-family: 'Quicksand', Arial, sans-serif; border-radius: .5rem;"
+                    onclick={handleSend}>Siguiente <lightning-icon icon-name="utility:forward" variant="inverse" size="xx-small"></lightning-icon>
+                </button>
+            </div>
+        </div>
+    </article>
+</template>

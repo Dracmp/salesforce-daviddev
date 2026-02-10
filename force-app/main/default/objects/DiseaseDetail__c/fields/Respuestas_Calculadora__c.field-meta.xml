@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Respuestas_Calculadora__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <label>Respuestas Calculadora</label>
+    <referenceTo>CalculatorInterview__c</referenceTo>
+    <relationshipLabel>Detalle Enfermedades</relationshipLabel>
+    <relationshipName>Detalle_Enfermedades</relationshipName>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

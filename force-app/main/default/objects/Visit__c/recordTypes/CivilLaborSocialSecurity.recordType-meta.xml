@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>CivilLaborSocialSecurity</fullName>
+    <active>true</active>
+    <label>Civil, Laboral, Seguridad Social</label>
+    <picklistValues>
+        <picklist>CivilState__c</picklist>
+        <values>
+            <fullName>Casado</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Divorciado</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Soltero</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Viudo</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>DisabilityGrade__c</picklist>
+        <values>
+            <fullName>33%25 o más</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>65%25 o más%2E</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>No</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>EmploymentSituation__c</picklist>
+        <values>
+            <fullName>Activo</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Jubilado</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Parado</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Sex__c</picklist>
+        <values>
+            <fullName>Hombre</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Mujer</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+</RecordType>

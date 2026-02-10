@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Descuento__c</fullName>
+    <label>Descuento</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Sin descuento</fullName>
+                <default>false</default>
+                <label>Sin descuento</label>
+            </value>
+            <value>
+                <fullName>Premium</fullName>
+                <default>false</default>
+                <label>Premium</label>
+            </value>
+            <value>
+                <fullName>Asociación</fullName>
+                <default>false</default>
+                <label>Asociación</label>
+            </value>
+            <value>
+                <fullName>50% segundo expediente</fullName>
+                <default>false</default>
+                <label>50% segundo expediente</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

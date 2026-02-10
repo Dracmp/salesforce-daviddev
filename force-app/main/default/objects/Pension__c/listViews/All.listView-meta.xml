@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>All</fullName>
+    <columns>NAME</columns>
+    <columns>NASS__c</columns>
+    <columns>DNI__c</columns>
+    <columns>Fecha_de_efectos__c</columns>
+    <columns>Fecha_del_informe__c</columns>
+    <columns>Dias_Cotizados_VL__c</columns>
+    <columns>Dias_Cotizados_clculo__c</columns>
+    <columns>Das_Cotizados_ltimos_10__c</columns>
+    <columns>Carencia_General__c</columns>
+    <columns>Carencia_Especfica__c</columns>
+    <columns>Cumple_Carencia_General__c</columns>
+    <columns>CREATEDBY_USER.ALIAS</columns>
+    <columns>CREATED_DATE</columns>
+    <filterScope>Everything</filterScope>
+    <label>All Records</label>
+</ListView>

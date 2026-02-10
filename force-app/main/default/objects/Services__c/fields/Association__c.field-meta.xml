@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Association__c</fullName>
+    <label>Asociación</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>true</sorted>
+            <value>
+                <fullName>01</fullName>
+                <default>false</default>
+                <label>ACLEG - Asociación Catalana contra el Lupus</label>
+            </value>
+            <value>
+                <fullName>02</fullName>
+                <default>false</default>
+                <label>ASFAPE - Asociación de Familias con Perthes</label>
+            </value>
+            <value>
+                <fullName>03</fullName>
+                <default>false</default>
+                <label>ASMES - Asociación del síndrome de Ménière en España</label>
+            </value>
+            <value>
+                <fullName>04</fullName>
+                <default>false</default>
+                <label>Asociació de Pòlio i Postpòlio de Catalunya</label>
+            </value>
+            <value>
+                <fullName>05</fullName>
+                <default>false</default>
+                <label>ASSADIS - Associació d&apos;ajuda als discapacitats</label>
+            </value>
+            <value>
+                <fullName>06</fullName>
+                <default>false</default>
+                <label>Conartritis - Coordinadora Nacional de Artritis</label>
+            </value>
+            <value>
+                <fullName>07</fullName>
+                <default>false</default>
+                <label>FIBROAPOYO - Asociación de ayuda a enfermos de Fibromialgia-SFC/EM-SQM-EHS</label>
+            </value>
+            <value>
+                <fullName>08</fullName>
+                <default>false</default>
+                <label>Hipertensión Pulmonar España</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

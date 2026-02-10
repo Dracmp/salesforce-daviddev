@@ -1,0 +1,101 @@
+<template>
+    <lightning-card title="Cuentas relacionadas y oportunidades" icon-name="utility:search">
+        <div class="toolbar">
+            <lightning-button-icon
+                icon-name="utility:refresh"
+                alternative-text="Actualizar"
+                title="Actualizar"
+                onclick={handleRefresh}
+                class="refresh-btn">
+            </lightning-button-icon>
+        </div>
+
+        <template if:true={isLoading}>
+            <div class="loading-wrap">
+                <lightning-spinner alternative-text="Cargando" size="medium"></lightning-spinner>
+            </div>
+        </template>
+
+        <template if:true={hasData}>
+            <div class="account-list">
+                <template for:each={accounts} for:item="acc">
+                    <div key={acc.id} class="account-card">
+                        <div class="account-header">
+                            <a href={acc.recordUrl}
+                               onclick={handleNavigate}
+                               data-id={acc.id}
+                               class="account-name"
+                               target="_blank">
+                                {acc.name}
+                            </a>
+                            <lightning-icon icon-name={acc.matchIcon}
+                                            size="x-small"
+                                            title={acc.matchTooltip}
+                                            class="match-icon"></lightning-icon>
+                        </div>
+                        <div class="account-meta">
+                            <template if:true={acc.phone}>
+                                <lightning-icon icon-name="utility:call"
+                                                size="x-small"
+                                                class="meta-ico"></lightning-icon>
+                                <span class={acc.phoneTextClass}>{acc.phone}</span>
+                            </template>
+                            <template if:true={acc.email}>
+                                <lightning-icon icon-name="utility:email"
+                                                size="x-small"
+                                                class="meta-ico"></lightning-icon>
+                                <span class={acc.emailTextClass}>{acc.email}</span>
+                            </template>
+                        </div>
+
+                        <template if:true={acc.opportunities.length}>
+                            <div class="opps-title">Oportunidades</div>
+                            <div class="opps-list">
+                                <template for:each={acc.opportunities} for:item="opp">
+                                    <div key={opp.id} class="opp-item">
+                                        <div class="opp-header">
+                                            <a href={opp.recordUrl} onclick={handleNavigate} data-id={opp.id} class="opp-name" target="_blank">{opp.name}</a>
+                                            <span class="opp-stage slds-badge">{opp.stageName}</span>
+                                        </div>
+                                        <div class="opp-date">{opp.createdDate}
+                                            <template if:true={opp.ownerName}>
+                                                &nbsp;•&nbsp; {opp.ownerName}
+                                            </template>
+                                        </div>
+                                    </div>
+                                </template>
+                            </div>
+                                <template if:true={acc.oppListUrl}>
+                                    <div class="view-all">
+                                        <a href={acc.oppListUrl}
+                                        target="_blank"
+                                        class="slds-text-link">
+                                            Ver todas ({acc.totalOpportunities})
+                                        </a>
+                                    </div>
+                                </template> 
+                        </template>
+
+                        <template if:false={acc.opportunities.length}>
+                            <div class="empty-ops">No hay oportunidades para esta cuenta.</div>
+                        </template>
+                    </div>
+                </template>
+            </div>
+        </template>
+
+        <template if:true={showEmpty}>
+            <div class="empty-state">
+                <lightning-icon icon-name="utility:info" size="small" class="empty-ico"></lightning-icon>
+                <p>No se encontraron cuentas relacionadas por teléfono o email.</p>
+            </div>
+        </template>
+
+        <template if:true={error}>
+            <div class="error">
+                <lightning-icon icon-name="utility:error" size="small" class="err-ico"></lightning-icon>
+                <p>{error}</p>
+            </div>
+        </template>
+    </lightning-card>
+</template>

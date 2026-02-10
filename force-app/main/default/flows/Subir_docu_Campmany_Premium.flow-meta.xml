@@ -1,0 +1,933 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>49.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <name>Add_new_Content_Doc_to_Collection</name>
+        <label>Add new Content Doc to Collection</label>
+        <locationX>991</locationX>
+        <locationY>783</locationY>
+        <assignmentItems>
+            <assignToReference>NewDocumentLinkstoCreate</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>ContentDocumentLinkTemporary</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>LooponFiles</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>AssinLink_Properties</name>
+        <label>AssinLink Properties</label>
+        <locationX>1012</locationX>
+        <locationY>546</locationY>
+        <assignmentItems>
+            <assignToReference>ContentDocumentLinkTemporary.ContentDocumentId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>LooponFiles.ContentDocumentId</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>ContentDocumentLinkTemporary.LinkedEntityId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>contactID</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Add_new_Content_Doc_to_Collection</targetReference>
+        </connector>
+    </assignments>
+    <choices>
+        <name>Acoso_Laboral_resource</name>
+        <choiceText>Acoso laboral (mobbing)</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Acoso laboral (mobbing)</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>BajaMedica</name>
+        <choiceText>Baja Médica</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Baja Médica</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>BajaMedica_resource</name>
+        <choiceText>&lt;span style=&quot;background-color: transparent; color: rgb(0, 0, 0); font-family: Arial; font-size: 11pt;&quot;&gt;Baja Médica&lt;/span&gt;</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Baja Médica</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>CampmanyPremium</name>
+        <choiceText>Premium</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Premium</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Cobrandoelparo</name>
+        <choiceText>Cobrando el paro</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Cobrando el paro</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Cobrandounsubsidio</name>
+        <choiceText>Cobrando un subsidio</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Cobrando un subsidio</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Condiciones_laborales_resource</name>
+        <choiceText>&lt;span style=&quot;background-color: rgb(248, 249, 250); font-size: 14px; font-family: Roboto, sans-serif; color: rgb(32, 33, 36);&quot;&gt;Condiciones laborales&lt;/span&gt;</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Condiciones laborales</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Dependencia_resources</name>
+        <choiceText>&lt;span style=&quot;background-color: transparent; color: rgb(0, 0, 0); font-family: Arial; font-size: 11pt;&quot;&gt;Dependencia&lt;/span&gt;</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Dependencia</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Despidos</name>
+        <choiceText>Despidos</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Despidos</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Discapacidad_resource</name>
+        <choiceText>Discapacidad</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Discapacidad</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Enelparosincobrarnada</name>
+        <choiceText>En el paro sin cobrar nada</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>En el paro sin cobrar nada</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>EstadeAltaocobrandoParoounSubsidio</name>
+        <choiceText>Está de Alta o cobrando Paro o un Subsidio</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Está de Alta o cobrando Paro o un Subsidio</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Estoydealtatrabajando</name>
+        <choiceText>Estoy de alta trabajando</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Estoy de alta trabajando</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Estoydebajamedica</name>
+        <choiceText>Estoy de baja médica</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Estoy de baja médica</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Finiquito_resource</name>
+        <choiceText>&lt;span style=&quot;background-color: rgb(248, 249, 250); font-size: 14px; font-family: Roboto, sans-serif; color: rgb(32, 33, 36);&quot;&gt;Finiquito&lt;/span&gt;</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Finiquito</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Grado_discapacidad_resource</name>
+        <choiceText>&lt;span style=&quot;background-color: rgb(248, 249, 250); font-size: 14px; font-family: Roboto, sans-serif; color: rgb(32, 33, 36);&quot;&gt;Grado discapacidad&lt;/span&gt;</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Grado discapacidad</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>GranInvalidez</name>
+        <choiceText>Gran Invalidez</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Gran Invalidez</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Impugnacion_alta_resource</name>
+        <choiceText>&lt;span style=&quot;background-color: rgb(248, 249, 250); font-size: 14px; font-family: Roboto, sans-serif; color: rgb(32, 33, 36);&quot;&gt;Impugnación alta&lt;/span&gt;</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Impugnación alta</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>incapacidad_permanent_resource</name>
+        <choiceText>Incapacidad Permanente</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Incapacidad Permanente</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>incapacidad_temporal_resource</name>
+        <choiceText>&lt;span style=&quot;background-color: rgb(248, 249, 250); font-size: 14px; font-family: Roboto, sans-serif; color: rgb(32, 33, 36);&quot;&gt;Incapacidad temporal (baja médica)&lt;/span&gt;</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Incapacidad temporal (baja médica)</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>IncapacidadAbsoluta</name>
+        <choiceText>Incapacidad Absoluta (para todo tipo de trabajo)</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Incapacidad Absoluta (para todo tipo de trabajo)</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>IncapacidadParcial</name>
+        <choiceText>Incapacidad Parcial</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Incapacidad Parcial</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>IncapacidadPermanente</name>
+        <choiceText>&lt;span style=&quot;background-color: transparent; color: rgb(0, 0, 0); font-family: Arial; font-size: 11pt;&quot;&gt;Incapacidad Permanente&lt;/span&gt;</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Incapacidad Permanente</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>IncapacidadTotal</name>
+        <choiceText>Incapacidad Total (para profesión habitual)</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Incapacidad Total (para profesión habitual)</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>IP_accidente_resource</name>
+        <choiceText>IP accidente</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>IP accidente</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>IP_denegada_resource</name>
+        <choiceText>&lt;span style=&quot;background-color: rgb(248, 249, 250); font-size: 14px; font-family: Roboto, sans-serif; color: rgb(32, 33, 36);&quot;&gt;IP denegada&lt;/span&gt;</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>IP denegada</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Jubilacion_resource</name>
+        <choiceText>&lt;span style=&quot;background-color: rgb(248, 249, 250); font-size: 14px; font-family: Roboto, sans-serif; color: rgb(32, 33, 36);&quot;&gt;Jubilación&lt;/span&gt;</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Jubilación</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Laboral_resources</name>
+        <choiceText>Laboral</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Laboral</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>MehanrevisadolaIP</name>
+        <choiceText>Me han revisado la IP</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Me han revisado la IP</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Melahandenegado</name>
+        <choiceText>Me la han denegado</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Me la han denegado</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Melahanreconocidohacepocoperoestoyendesacuerdoconelgrado</name>
+        <choiceText>Me la han reconocido hace poco pero estoy en desacuerdo con el grado</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Me la han reconocido hace poco pero estoy en desacuerdo con el grado</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>NiestadeAltaniestaapuntadoalParo</name>
+        <choiceText>Ni está de Alta ni está apuntado al Paro</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Ni está de Alta ni está apuntado al Paro</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Noestoytrabajando</name>
+        <choiceText>No estoy trabajando</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>No estoy trabajando</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Notrabajoynoselloparo</name>
+        <choiceText>No trabajo y no sello paro</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>No trabajo y no sello paro</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Notrabajoyselloparo</name>
+        <choiceText>No trabajo y sello paro</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>No trabajo y sello paro</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Orfandad_resource</name>
+        <choiceText>&lt;span style=&quot;background-color: rgb(248, 249, 250); font-size: 14px; font-family: Roboto, sans-serif; color: rgb(32, 33, 36);&quot;&gt;Orfandad&lt;/span&gt;</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Orfandad</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Otras_prestaciones_resource</name>
+        <choiceText>&lt;span style=&quot;background-color: rgb(248, 249, 250); font-size: 14px; font-family: Roboto, sans-serif; color: rgb(32, 33, 36);&quot;&gt;Otras prestaciones&lt;/span&gt;</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Otras prestaciones</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Otros</name>
+        <choiceText>Otros</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Otros</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Parado</name>
+        <choiceText>Parado</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Parado</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Paro_resource</name>
+        <choiceText>&lt;span style=&quot;background-color: rgb(248, 249, 250); font-size: 14px; font-family: Roboto, sans-serif; color: rgb(32, 33, 36);&quot;&gt;Paro&lt;/span&gt;</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Paro</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>QuieroObtenerGradoSuperior</name>
+        <choiceText>Quiero obtener un grado superior</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Quiero obtener un grado superior</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>QuieroquemerevisenlaIP</name>
+        <choiceText>Quiero que me revisen la IP</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Quiero que me revisen la IP</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>QuitadoPension</name>
+        <choiceText>Me han quitado la pensión</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Me han quitado la pensión</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Quitan_Rebajan_IP_resource</name>
+        <choiceText>&lt;span style=&quot;background-color: rgb(248, 249, 250); font-size: 14px; font-family: Roboto, sans-serif; color: rgb(32, 33, 36);&quot;&gt;Quitan/Rebajan IP&lt;/span&gt;</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Quitan/Rebajan IP</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Reconocida_IP_disconforme_resource</name>
+        <choiceText>&lt;span style=&quot;background-color: rgb(248, 249, 250); font-size: 14px; font-family: Roboto, sans-serif; color: rgb(32, 33, 36);&quot;&gt;Reconocida IP disconforme&lt;/span&gt;</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Reconocida IP disconforme</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Revision_grado_superior_resource</name>
+        <choiceText>&lt;span style=&quot;background-color: rgb(248, 249, 250); font-size: 14px; font-family: Roboto, sans-serif; color: rgb(32, 33, 36);&quot;&gt;Revisión grado superior&lt;/span&gt;</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Revisión grado superior</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>SeguridadSocial</name>
+        <choiceText>Seguridad Social</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Seguridad Social</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Seguro_de_vida_resource</name>
+        <choiceText>&lt;span style=&quot;background-color: rgb(248, 249, 250); font-size: 14px; font-family: Roboto, sans-serif; color: rgb(32, 33, 36);&quot;&gt;Seguro de Vida&lt;/span&gt;</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Seguro de Vida</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Sintrabajoniapuntadoalparo</name>
+        <choiceText>Sin trabajo ni apuntado/a al paro</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Sin trabajo ni apuntado/a al paro</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Solicitar_IP_resource</name>
+        <choiceText>&lt;span style=&quot;background-color: rgb(248, 249, 250); font-size: 14px; font-family: Roboto, sans-serif; color: rgb(32, 33, 36);&quot;&gt;Solicitar IP&lt;/span&gt;</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Solicitar IP</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>SolicitarlaIncapacidadPermanente</name>
+        <choiceText>Quiero solicitar la Incapacidad Permanente</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Quiero solicitar la Incapacidad Permanente</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Subsidiomayoresde52anos_resources</name>
+        <choiceText>&lt;span style=&quot;background-color: transparent; color: rgb(0, 0, 0); font-family: Arial; font-size: 11pt;&quot;&gt;Subsidio mayores de 52 años&lt;/span&gt;</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Subsidio mayores de 52 años</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>SufridoAccidente</name>
+        <choiceText>He sufrido un accidente</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>He sufrido un accidente</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Trabajandodealtacotizando</name>
+        <choiceText>Trabajando (de alta cotizando)</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Trabajando (de alta cotizando)</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Vacaciones_resource</name>
+        <choiceText>&lt;span style=&quot;background-color: rgb(248, 249, 250); font-size: 14px; font-family: Roboto, sans-serif; color: rgb(32, 33, 36);&quot;&gt;Vacaciones&lt;/span&gt;</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Vacaciones</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Viudedad_resource</name>
+        <choiceText>&lt;span style=&quot;background-color: rgb(248, 249, 250); font-size: 14px; font-family: Roboto, sans-serif; color: rgb(32, 33, 36);&quot;&gt;Viudedad&lt;/span&gt;</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Viudedad</stringValue>
+        </value>
+    </choices>
+    <decisions>
+        <name>CasePrevio</name>
+        <label>CasePrevio</label>
+        <locationX>353</locationX>
+        <locationY>253</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Si</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>CaseIdFlow</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Documentation</targetReference>
+            </connector>
+            <label>Si</label>
+        </rules>
+        <rules>
+            <name>No</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>CaseIdFlow</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>finish_sin_caso_previo</targetReference>
+            </connector>
+            <label>No</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Files_exist</name>
+        <label>Files exist?</label>
+        <locationX>687</locationX>
+        <locationY>502</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Found</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Case_Files</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>LooponFiles</targetReference>
+            </connector>
+            <label>Found</label>
+        </rules>
+        <rules>
+            <name>Not_Found</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Case_Files</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>finish_caso_previo</targetReference>
+            </connector>
+            <label>Not Found</label>
+        </rules>
+    </decisions>
+    <environments>Default</environments>
+    <formulas>
+        <name>ContactCase</name>
+        <dataType>String</dataType>
+        <expression>{!$User.ContactId}</expression>
+    </formulas>
+    <formulas>
+        <name>ContactUser</name>
+        <dataType>String</dataType>
+        <expression>{!$User.ContactId}</expression>
+    </formulas>
+    <formulas>
+        <name>UserContactId</name>
+        <dataType>String</dataType>
+        <expression>{!$User.ContactId}</expression>
+    </formulas>
+    <formulas>
+        <name>UserName</name>
+        <dataType>String</dataType>
+        <expression>{!$User.Id}</expression>
+    </formulas>
+    <interviewLabel>Subir docu Campmany Premium {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Subir docu Campmany Premium</label>
+    <loops>
+        <name>LooponFiles</name>
+        <label>Loop on Files</label>
+        <locationX>714</locationX>
+        <locationY>756</locationY>
+        <collectionReference>Get_Case_Files</collectionReference>
+        <iterationOrder>Desc</iterationOrder>
+        <nextValueConnector>
+            <targetReference>AssinLink_Properties</targetReference>
+        </nextValueConnector>
+        <noMoreValuesConnector>
+            <targetReference>Create_New_Document_Links</targetReference>
+        </noMoreValuesConnector>
+    </loops>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>FREE_FORM_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>Flow</processType>
+    <recordCreates>
+        <name>Create_New_Document_Links</name>
+        <label>Create New Document Links</label>
+        <locationX>461</locationX>
+        <locationY>730</locationY>
+        <connector>
+            <targetReference>finish_caso_previo</targetReference>
+        </connector>
+        <inputReference>NewDocumentLinkstoCreate</inputReference>
+    </recordCreates>
+    <recordLookups>
+        <name>Get_Case_Files</name>
+        <label>Get Case Files</label>
+        <locationX>850</locationX>
+        <locationY>402</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Files_exist</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>LinkedEntityId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>CaseIdFlow</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>SystemModstamp</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$System.OriginDateTime</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>false</getFirstRecordOnly>
+        <object>ContentDocumentLink</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>GetLastCase</name>
+        <label>GetLastCase</label>
+        <locationX>232</locationX>
+        <locationY>250</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>CasePrevio</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>CreatedById</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>UserName</elementReference>
+            </value>
+        </filters>
+        <object>Case</object>
+        <outputAssignments>
+            <assignToReference>CaseIdFlow</assignToReference>
+            <field>Id</field>
+        </outputAssignments>
+        <sortField>CreatedDate</sortField>
+        <sortOrder>Desc</sortOrder>
+    </recordLookups>
+    <recordLookups>
+        <name>Search_UserName</name>
+        <label>Search_UserName</label>
+        <locationX>52</locationX>
+        <locationY>249</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>GetLastCase</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>UserName</elementReference>
+            </value>
+        </filters>
+        <object>User</object>
+        <outputAssignments>
+            <assignToReference>contactID</assignToReference>
+            <field>ContactId</field>
+        </outputAssignments>
+        <outputAssignments>
+            <assignToReference>NameUser</assignToReference>
+            <field>FirstName</field>
+        </outputAssignments>
+    </recordLookups>
+    <screens>
+        <name>Documentation</name>
+        <label>Documentación</label>
+        <locationX>640</locationX>
+        <locationY>253</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>true</allowPause>
+        <connector>
+            <targetReference>Get_Case_Files</targetReference>
+        </connector>
+        <fields>
+            <name>prueba61</name>
+            <fieldText>&lt;p&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); font-size: 14px; color: rgb(62, 62, 60);&quot;&gt;{!prueba6}&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <fields>
+            <name>Filess</name>
+            <extensionName>forceContent:fileUpload</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>label</name>
+                <value>
+                    <stringValue>Subir archivo/s</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>multiple</name>
+                <value>
+                    <booleanValue>true</booleanValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>recordId</name>
+                <value>
+                    <elementReference>CaseIdFlow</elementReference>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <screens>
+        <name>finish_caso_previo</name>
+        <label>finish</label>
+        <locationX>278</locationX>
+        <locationY>604</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <fields>
+            <name>finish_screen</name>
+            <fieldText>&lt;p&gt;{!prueba7}&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <nextOrFinishButtonLabel>Subir otro archivo</nextOrFinishButtonLabel>
+        <showFooter>true</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <screens>
+        <name>finish_sin_caso_previo</name>
+        <label>finish</label>
+        <locationX>357</locationX>
+        <locationY>463</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>false</allowFinish>
+        <allowPause>false</allowPause>
+        <backButtonLabel>Atrás</backButtonLabel>
+        <fields>
+            <name>finish_screen_0</name>
+            <fieldText>&lt;p&gt;{!prueba8}&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <start>
+        <locationX>98</locationX>
+        <locationY>103</locationY>
+        <connector>
+            <targetReference>Search_UserName</targetReference>
+        </connector>
+    </start>
+    <status>Active</status>
+    <textTemplates>
+        <name>Error</name>
+        <isViewedAsPlainText>false</isViewedAsPlainText>
+        <text>&lt;p&gt;&lt;b&gt;Something went wrong with this flow.&lt;/b&gt;&lt;/p&gt;
+&lt;p&gt;Your admin has received an email about this error.&lt;/p&gt;</text>
+    </textTemplates>
+    <textTemplates>
+        <name>File_Upload_Label</name>
+        <isViewedAsPlainText>false</isViewedAsPlainText>
+        <text>&lt;p&gt;Hola&lt;/p&gt;</text>
+    </textTemplates>
+    <textTemplates>
+        <name>prueba6</name>
+        <isViewedAsPlainText>false</isViewedAsPlainText>
+        <text>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-size: 18px;&quot;&gt;La documentación &lt;/span&gt;&lt;strong style=&quot;font-size: 18px;&quot;&gt;se subirá a la última consulta&lt;/strong&gt;&lt;span style=&quot;font-size: 18px;&quot;&gt; que hayas enviado. &lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-size: 16px;&quot;&gt;&lt;span class=&quot;ql-cursor&quot;&gt;﻿&lt;/span&gt;&lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt;Si lo prefieres, puedes &lt;/span&gt;&lt;a href=&quot;https://premium.campmanyabogados.com/s/consulta&quot; rel=&quot;noopener noreferrer&quot; target=&quot;_blank&quot; style=&quot;font-size: 14px;&quot;&gt;&lt;strong&gt;crear una nueva consulta&lt;/strong&gt;&lt;/a&gt;&lt;strong style=&quot;font-size: 14px;&quot;&gt;.&lt;/strong&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;em style=&quot;font-size: 0.85rem;&quot;&gt;(podrás subir la documentación en el último paso)&lt;/em&gt;&lt;/p&gt;</text>
+    </textTemplates>
+    <textTemplates>
+        <name>prueba7</name>
+        <isViewedAsPlainText>false</isViewedAsPlainText>
+        <text>&lt;h1 style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;color: rgb(0, 92, 39); font-size: 24px;&quot;&gt;La documentación ha sido enviada correctamente&lt;/strong&gt;&lt;/h1&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-size: 16px;&quot;&gt;Para ver tus consultas enviadas &lt;/span&gt;&lt;a href=&quot;https://premium.campmanyabogados.com/s/mis-consultas&quot; rel=&quot;noopener noreferrer&quot; target=&quot;_blank&quot; style=&quot;font-size: 16px;&quot;&gt;&lt;strong&gt;haz clic aquí.&lt;/strong&gt;&lt;/a&gt;&lt;/p&gt;</text>
+    </textTemplates>
+    <textTemplates>
+        <name>prueba8</name>
+        <isViewedAsPlainText>false</isViewedAsPlainText>
+        <text>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;font-size: 18px;&quot;&gt;No existe ninguna consulta&lt;/strong&gt;&lt;span style=&quot;font-size: 18px;&quot;&gt; creada previamente. &lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-size: 16px;&quot;&gt;﻿&lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt;Puedes &lt;/span&gt;&lt;a href=&quot;https://premium.campmanyabogados.com/s/consulta&quot; rel=&quot;noopener noreferrer&quot; target=&quot;_blank&quot; style=&quot;font-size: 14px;&quot;&gt;&lt;strong&gt;crear una nueva consulta&lt;/strong&gt;&lt;/a&gt; y adjuntar documentación.&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;em style=&quot;font-size: 0.85rem;&quot;&gt;(podrás subir la documentación en el último paso)&lt;/em&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;br&gt;&lt;/p&gt;</text>
+    </textTemplates>
+    <variables>
+        <description>Id of Created Case</description>
+        <name>CaseId</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Case</objectType>
+    </variables>
+    <variables>
+        <name>CaseIdFlow</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>contactID</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <description>Temporary</description>
+        <name>ContentDocumentLinkTemporary</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>ContentDocumentLink</objectType>
+    </variables>
+    <variables>
+        <name>file</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Case</objectType>
+    </variables>
+    <variables>
+        <name>Files</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>Matched_Record_Case</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>true</isOutput>
+        <objectType>Case</objectType>
+    </variables>
+    <variables>
+        <name>NameUser</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>NewDocumentLinkstoCreate</name>
+        <dataType>SObject</dataType>
+        <isCollection>true</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>ContentDocumentLink</objectType>
+    </variables>
+    <variables>
+        <name>userID</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+</Flow>

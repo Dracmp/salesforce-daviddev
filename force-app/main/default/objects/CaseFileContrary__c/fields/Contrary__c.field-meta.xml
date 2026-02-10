@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Contrary__c</fullName>
+    <label>Contrario</label>
+    <referenceTo>Contrario__c</referenceTo>
+    <relationshipLabel>Contrarios del expediente</relationshipLabel>
+    <relationshipName>Contrarios_del_expediente</relationshipName>
+    <relationshipOrder>1</relationshipOrder>
+    <reparentableMasterDetail>false</reparentableMasterDetail>
+    <trackTrending>false</trackTrending>
+    <type>MasterDetail</type>
+    <writeRequiresMasterRead>false</writeRequiresMasterRead>
+</CustomField>

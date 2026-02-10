@@ -1,0 +1,287 @@
+<template>
+    <div class="attachment-container">
+        <article class="document-container slds-card slds-is-relative article-card">
+            <div class="document-wrapper slds-card__body slds-card__body_inner ca-fixed-height" style="margin-left: auto; margin-right: auto;">
+
+                 <!-- SPINNER -->
+                <template if:true={showspinner}>
+                    <div class="exampleHolder">
+                        <lightning-spinner alternative-text="Cargando" size="medium"></lightning-spinner>
+                    </div>
+                </template>
+
+                <!-- MENSAJE DE ÉXITO -->
+                <template if:true={uploaded}>
+                    <div class="mobile-text-center">
+                        <lightning-icon icon-name="utility:check" alternative-text="Subido" class="green-success-icon"></lightning-icon>
+                        <h3>🎉 Documento enviado correctamente</h3>
+                        <p>Estamos procesando tu archivo, recibirás confirmación en breve.</p>
+                    </div>
+                </template>
+
+                <!-- MODO MÉDICO (SIEMPRE MULTIPLE) -->
+                <template if:true={isMedicalReport}>
+                    <div class="ca-question-container mobile-text-center">
+                        <div class="uploaded-document-message">
+                            <h2>{document.title}</h2>
+                            <h3 class="slds-text-body_small slds-m-top_x-small">{document.subtitle}</h3>
+                        </div>
+                        <div class="uploaded-multiple-documents-submessage">
+                            <p class="upload-prompmt-message">ⓘ Puedes adjuntar más de un informe.</p>
+                            <p class="upload-multiple-documents-footnote"><strong>⚠ Recuerda:</strong> Sólo son válidos informe/s del <strong>especialista</strong> y con una antigüedad <strong>máxima de 6 meses</strong>.</p>
+                        </div>
+                    </div>
+
+                    <!-- EXISTENTES -->
+                    <template if:true={filteredMedicalDocuments}>
+                        <template for:each={medicalDocsWithKey} for:item="doc">
+                            <div key={doc.uniqueKey} class="existing-documents-box slds-box slds-m-top_small">
+                                <div class="existing-documents-display">
+                                    <!-- Iconos de estado -->
+                                    <template if:true={doc.fileValidated}>
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+                                            <path class="success-element-icon" fill="#00b81f" d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM369 209L241 337c-9.4 9.4-24.6 9.4-33.9 0l-64-64c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l47 47L335 175c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9z"/>
+                                        </svg>
+                                    </template>
+                                    <template if:true={doc.fileInValidation}>
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512">
+                                            <path class="validating-icon" fill="#fff1b5" d="M224 256A128 128 0 1 0 224 0a128 128 0 1 0 0 256zm-45.7 48C79.8 304 0 383.8 0 482.3C0 498.7 13.3 512 29.7 512l388.6 0c16.4 0 29.7-13.3 29.7-29.7c0-.8 0-1.5 0-2.3c-88.4 0-160-71.6-160-160c0-5.1 .2-10.1 .7-15c-6.2-.7-12.6-1-19-1l-91.4 0zM448 240.1a80 80 0 1 1 0 160 80 80 0 1 1 0-160zm0 208c26.7 0 51.4-8.2 71.9-22.1L599 505.1c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-79.1-79.1c14-20.5 22.1-45.3 22.1-71.9c0-70.7-57.3-128-128-128s-128 57.3-128 128s57.3 128 128 128z"/>
+                                        </svg>
+                                    </template>
+                                    <template if:true={doc.fileRejected}>
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+                                            <path class="rejected-icon" fill="#eb0000" d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zm0-384c13.3 0 24 10.7 24 24l0 112c0 13.3-10.7 24-24 24s-24-10.7-24-24l0-112c0-13.3 10.7-24 24-24zM224 352a32 32 0 1 1 64 0 32 32 0 1 1 -64 0z"/>
+                                        </svg>
+                                    </template>
+                                    <!-- Nombre del archivo -->
+                                    <span class="slds-m-left_small">{doc.fileAttachmentName}</span>
+                                </div> <!-- FIN existing-documents-display -->
+
+                                <!-- Bloque de mensaje de rechazo -->
+                                <template if:true={doc.fileRejected}>
+                                    <div class="rejected-document-support slds-m-top_small">
+                                        <template if:true={doc.rejectedReasonDescription}>
+                                            <div class="rejection-reason-container">
+                                                <p class="rejection-reason"><strong>{doc.rejectedReason}</strong></p>
+                                                <p class="rejection-reason-description">{doc.rejectedReasonDescription}</p>
+                                            </div>
+                                        </template>
+                                        <template if:false={doc.rejectedReasonDescription}>
+                                            <p class="rejection-instructions">
+                                                Revisa las instrucciones y sube un nuevo informe.
+                                            </p>
+                                        </template>
+                                    </div>
+                                </template>
+                            </div>
+                        </template>
+                    </template>
+
+                    <!-- NUEVOS PENDIENTES -->
+                    <template if:true={mostrarSubidaPendiente}>
+                        <div class="mobile-text-center slds-m-top_medium">
+                            <div class="pending-upload-container">
+                                <!--<h3>{document.title}</h3>-->
+                                <h3>Archivos listos para subir:</h3>
+                                <!--<lightning-icon icon-name="utility:upload" class="orange-warning-icon"></lightning-icon>-->
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><path class="fa-secondary" opacity=".4" fill="#c9563d" d="M0 64C0 28.7 28.7 0 64 0L224 0l0 128c0 17.7 14.3 32 32 32l128 0 0 288c0 35.3-28.7 64-64 64L64 512c-35.3 0-64-28.7-64-64L0 64zM96 304c0 6.1 2.3 12.3 7 17c9.4 9.4 24.6 9.4 33.9 0l31-31L168 392c0 13.3 10.7 24 24 24s24-10.7 24-24l0-102.1 31 31c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-72-72c-9.4-9.4-24.6-9.4-33.9 0l-72 72c-4.7 4.7-7 10.8-7 17z"/><path class="fa-primary" fill="#c9563d" d="M384 160l-128 0c-17.7 0-32-14.3-32-32L224 0 384 160zM216 392c0 13.3-10.7 24-24 24s-24-10.7-24-24l0-102.1-31 31c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l72-72c9.4-9.4 24.6-9.4 33.9 0l72 72c9.4 9.4 9.4 24.6 0 33.9s-24.6 9.4-33.9 0l-31-31L216 392z"/></svg>
+                                <template for:each={filesData} for:item="file" for:index="index">
+                                    <p class="pending-upload-filename" key={file.fileName}>
+                                        <span>📄 {file.fileName}</span>
+                                        <a class="pending-upload-remove-file" onclick={removeFile} data-index={index} style="margin-left: 10px; cursor:pointer;">Eliminar</a>
+                                    </p>
+                                </template>
+                            </div>
+                                <button class="val-button val-secondary-button" onclick={handleInput}>Añadir otro archivo</button>
+                                <input type="file" data-id="fileInputMultiple" class="document-input" style="display: none;" onchange={handleChange} multiple />
+                                <div class="slds-m-top_small">
+                                    <button class="val-button send-doc" onclick={handleSendingClick}>Enviar documentos</button>
+                                </div>   
+                        </div>
+                    </template>
+
+                    <!-- NUEVO -->
+                    <template if:true={mostrarFormulario}>
+                        <div class="mobile-text-center slds-m-top_medium">
+                            <button class="val-button" onclick={handleInput}>Añadir informe</button>
+                            <input type="file" data-id="fileInputMultiple" class="document-input" style="display: none;" onchange={handleChange} multiple />
+                        </div>
+                    </template>
+                </template>
+
+                <!-- MODO NO MÉDICO -->
+                <template if:false={isMedicalReport}>
+                    <div class="uploaded-document-message">
+                        <div class="mobile-text-center">
+                            <template if:true={fileinvalidation}>
+                                <div class="validating-document-message">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><path class="validating-icon" fill="#fff1b5" d="M224 256A128 128 0 1 0 224 0a128 128 0 1 0 0 256zm-45.7 48C79.8 304 0 383.8 0 482.3C0 498.7 13.3 512 29.7 512l388.6 0c16.4 0 29.7-13.3 29.7-29.7c0-.8 0-1.5 0-2.3c-88.4 0-160-71.6-160-160c0-5.1 .2-10.1 .7-15c-6.2-.7-12.6-1-19-1l-91.4 0zM448 240.1a80 80 0 1 1 0 160 80 80 0 1 1 0-160zm0 208c26.7 0 51.4-8.2 71.9-22.1L599 505.1c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-79.1-79.1c14-20.5 22.1-45.3 22.1-71.9c0-70.7-57.3-128-128-128s-128 57.3-128 128s57.3 128 128 128z"/></svg>
+                                    <h2 class="validating-document">{document.title}...</h2>
+                                </div>
+                            </template>    
+                            <template if:false={fileinvalidation}>
+                                <h2 class="validating-filename">{document.title}</h2>
+                            </template>
+                            
+                        </div>
+                    </div>
+                    <!-- VALIDADO -->
+                    <template if:true={filevalidated}>
+                        <template if:true={isMedicalReport}>
+                            <div class="mobile-text-center">
+                                <div class="uploaded-document-submessage">
+                                    <!--<lightning-icon icon-name="utility:success" class="green-success-icon"></lightning-icon>-->
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path class="success-element-icon" fill="#00b81f" d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM369 209L241 337c-9.4 9.4-24.6 9.4-33.9 0l-64-64c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l47 47L335 175c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9z"/></svg>
+                                    <h3>Documento validado</h3>
+                                </div>
+                                <div class="uploaded-document-filename">
+                                    <p>📄 {fileDocumentName}</p>
+                                </div>
+                            </div>
+                        </template>
+                        <template if:false={isMedicalReport}>
+                            <div class="mobile-text-center">
+                                <div class="uploaded-document-submessage">
+                                    <!--<lightning-icon icon-name="utility:success" class="green-success-icon"></lightning-icon>-->
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path class="success-element-icon" fill="#00b81f" d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM369 209L241 337c-9.4 9.4-24.6 9.4-33.9 0l-64-64c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l47 47L335 175c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9z"/></svg>
+                                    <h3>Documento validado</h3>
+                                </div>
+                            </div>
+                        </template>
+                    </template>
+
+                    <!-- RECHAZADO -->
+                    <template if:true={filerejected}>
+                        <div class="mobile-text-center rejected-uploaded-document">
+                            <div class="uploaded-document-submessage">
+                                <!--<lightning-icon icon-name="utility:ban" class="red-warning-icon"></lightning-icon>-->
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path class="rejected-icon" fill="#eb0000" d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zm0-384c13.3 0 24 10.7 24 24l0 112c0 13.3-10.7 24-24 24s-24-10.7-24-24l0-112c0-13.3 10.7-24 24-24zM224 352a32 32 0 1 1 64 0 32 32 0 1 1 -64 0z"/></svg>
+                                <h3 class="slds-text-color_error">Error al validar tu documento.</h3>
+                            </div>
+                            <div class="rejected-document-support">
+                                <template if:true={document.rejectedReasonDescription}>
+                                    <div class="rejection-reason-container">
+                                        <p class="rejection-reason"><strong>{document.rejectedReason}</strong></p>
+                                        <p class="rejection-reason-description">{document.rejectedReasonDescription}</p>
+                                    <template if:false={document.rejectedReasonDescription}>
+                                        <p class="rejection-instructions">Revisa las instrucciones y sube un nuevo documento.</p>
+                                    </template>
+                                    </div>
+                                </template>
+                            </div>
+                        </div>
+                        <template if:true={multiple}>
+                            <div class="ca-question-container mobile-text-center slds-m-top_medium">
+                                <div class="pending-upload-container">
+                                    <h3>Debes reemplazar los siguientes documentos:</h3>
+                                    <!--<lightning-icon icon-name="utility:upload" class="orange-warning-icon"></lightning-icon>-->
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><path class="fa-secondary" opacity=".4" fill="#c9563d" d="M0 64C0 28.7 28.7 0 64 0c53.3 0 106.7 0 160 0c0 42.7 0 85.3 0 128c0 17.7 14.3 32 32 32l128 0 0 288c0 35.3-28.7 64-64 64L64 512c-35.3 0-64-28.7-64-64L0 64zM160 416c0 17.7 14.3 32 32 32c8.8 0 16.8-3.6 22.6-9.4c2.9-2.9 5.2-6.3 6.9-10.2c.8-1.9 1.4-3.9 1.9-6c.2-1 .4-2.1 .5-3.2c.1-.6 .1-1.1 .1-1.6c0-.5 0-1 0-1.3l0-.4 0-.4c0-.3 0-.7 0-1.2s-.1-1.1-.1-1.6c-.1-1.1-.3-2.1-.5-3.2c-.4-2.1-1.1-4.1-1.9-6c-1.6-3.8-4-7.3-6.9-10.2c-5.8-5.8-13.8-9.4-22.6-9.4c-17.7 0-32 14.3-32 32zm8-200c0 37.3 0 74.7 0 112c0 13.3 10.7 24 24 24c6.6 0 12.6-2.7 17-7c2.2-2.2 3.9-4.8 5.1-7.6c.6-1.4 1.1-2.9 1.4-4.5c.2-.8 .3-1.6 .4-2.4c.1-.8 .1-1.6 .1-2.2c0-37.7 0-75 0-112.3c0-.9 0-1.7-.1-2.5s-.2-1.6-.4-2.4c-.3-1.6-.8-3.1-1.4-4.5c-1.2-2.9-3-5.5-5.1-7.6c-4.3-4.3-10.3-7-17-7c-13.3 0-24 10.7-24 24z"/><path class="fa-primary" fill="#c9563d" d="M384 160L224 0l0 128c0 17.7 14.3 32 32 32l128 0zM192 192c-13.3 0-24 10.7-24 24l0 112c0 13.3 10.7 24 24 24s24-10.7 24-24l0-112c0-13.3-10.7-24-24-24zm32 224a32 32 0 1 0 -64 0 32 32 0 1 0 64 0z"/></svg>
+                                </div>
+                                <button class="val-button val-secondary-button" onclick={handleInput}>Reemplazar documentos</button>
+                                <input type="file" data-id="fileInputMultiple" class="document-input" style="display: none;" onchange={handleChange} multiple />
+                            </div>
+                        </template>
+                        <template if:false={multiple}>
+                            <div class="ca-question-container mobile-text-center">
+                                <div class="pending-upload-container">
+                                    <h3>Debes reemplazar el siguiente documento:</h3>
+                                    <!--<lightning-icon icon-name="utility:upload" class="orange-warning-icon"></lightning-icon>-->
+                                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><path class="fa-secondary" opacity=".4" fill="#c9563d" d="M0 64C0 28.7 28.7 0 64 0c53.3 0 106.7 0 160 0c0 42.7 0 85.3 0 128c0 17.7 14.3 32 32 32l128 0 0 288c0 35.3-28.7 64-64 64L64 512c-35.3 0-64-28.7-64-64L0 64zM160 416c0 17.7 14.3 32 32 32c8.8 0 16.8-3.6 22.6-9.4c2.9-2.9 5.2-6.3 6.9-10.2c.8-1.9 1.4-3.9 1.9-6c.2-1 .4-2.1 .5-3.2c.1-.6 .1-1.1 .1-1.6c0-.5 0-1 0-1.3l0-.4 0-.4c0-.3 0-.7 0-1.2s-.1-1.1-.1-1.6c-.1-1.1-.3-2.1-.5-3.2c-.4-2.1-1.1-4.1-1.9-6c-1.6-3.8-4-7.3-6.9-10.2c-5.8-5.8-13.8-9.4-22.6-9.4c-17.7 0-32 14.3-32 32zm8-200c0 37.3 0 74.7 0 112c0 13.3 10.7 24 24 24c6.6 0 12.6-2.7 17-7c2.2-2.2 3.9-4.8 5.1-7.6c.6-1.4 1.1-2.9 1.4-4.5c.2-.8 .3-1.6 .4-2.4c.1-.8 .1-1.6 .1-2.2c0-37.7 0-75 0-112.3c0-.9 0-1.7-.1-2.5s-.2-1.6-.4-2.4c-.3-1.6-.8-3.1-1.4-4.5c-1.2-2.9-3-5.5-5.1-7.6c-4.3-4.3-10.3-7-17-7c-13.3 0-24 10.7-24 24z"/><path class="fa-primary" fill="#c9563d" d="M384 160L224 0l0 128c0 17.7 14.3 32 32 32l128 0zM192 192c-13.3 0-24 10.7-24 24l0 112c0 13.3 10.7 24 24 24s24-10.7 24-24l0-112c0-13.3-10.7-24-24-24zm32 224a32 32 0 1 0 -64 0 32 32 0 1 0 64 0z"/></svg>
+                                        <p class="pending-upload-filename">
+                                            <span>📄 {fileDocumentName}</span>
+                                            <a class="pending-upload-remove-file" onclick={handleInput} style="margin-left: 10px; cursor:pointer;">Cambiar</a>
+                                            <input type="file" data-id="fileInputSingle" class="document-input" style="display: none;" onchange={handleChange} />
+                                        </p>
+                                </div>
+                                <button class="val-button val-secondary-button" onclick={handleInput}>Reemplazar documento</button>
+                                <input type="file" data-id="fileInputMultiple" class="document-input" style="display: none;" onchange={handleChange} multiple />
+                            </div>
+                        </template>
+                    </template>
+
+                    <!-- NUEVOS PENDIENTES -->
+                    <template if:true={mostrarSubidaPendiente}>
+                        <template if:true={multiple}>
+                            <div class="ca-question-container mobile-text-center slds-m-top_medium">
+                                    <div class="uploaded-document-message">
+                                        <h3 class="slds-text-body_small slds-m-top_x-small">{document.subtitle}</h3>
+                                    </div>
+                                <div class="pending-upload-container">
+                                    <h3>Archivos listos para subir:</h3>
+                                    <!--<lightning-icon icon-name="utility:upload" class="orange-warning-icon"></lightning-icon>-->
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><path class="fa-secondary" opacity=".4" fill="#c9563d" d="M0 64C0 28.7 28.7 0 64 0L224 0l0 128c0 17.7 14.3 32 32 32l128 0 0 288c0 35.3-28.7 64-64 64L64 512c-35.3 0-64-28.7-64-64L0 64zM96 304c0 6.1 2.3 12.3 7 17c9.4 9.4 24.6 9.4 33.9 0l31-31L168 392c0 13.3 10.7 24 24 24s24-10.7 24-24l0-102.1 31 31c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-72-72c-9.4-9.4-24.6-9.4-33.9 0l-72 72c-4.7 4.7-7 10.8-7 17z"/><path class="fa-primary" fill="#c9563d" d="M384 160l-128 0c-17.7 0-32-14.3-32-32L224 0 384 160zM216 392c0 13.3-10.7 24-24 24s-24-10.7-24-24l0-102.1-31 31c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l72-72c9.4-9.4 24.6-9.4 33.9 0l72 72c9.4 9.4 9.4 24.6 0 33.9s-24.6 9.4-33.9 0l-31-31L216 392z"/></svg>
+                                    <template for:each={filesData} for:item="file" for:index="index">
+                                        <p class="pending-upload-filename" key={file.fileName}>
+                                            <span>📄 {file.fileName}</span>
+                                            <a class="pending-upload-remove-file" onclick={removeFile} data-index={index} style="margin-left: 10px; cursor:pointer;">Eliminar</a>
+                                        </p>
+                                    </template>
+                                </div>
+                                <button class="val-button" onclick={handleInput}>Añadir otro archivo</button>
+                                <input type="file" data-id="fileInputMultiple" class="document-input" style="display: none;" onchange={handleChange} multiple />
+                                <div class="slds-m-top_small">
+                                    <button class="val-button send-doc" onclick={handleSendingClick}>Enviar documentos</button>
+                                </div>
+                            </div>
+                        </template>
+                        <template if:false={multiple}>
+                            <div class="ca-question-container mobile-text-center">
+                                <div class="uploaded-document-message">
+                                        <h3 class="slds-text-body_small slds-m-top_x-small">{document.subtitle}</h3>
+                                    </div>
+                                <div class="pending-upload-container">
+                                    <h3>Archivo listo para subir:</h3>
+                                    <!--<lightning-icon icon-name="utility:upload" class="orange-warning-icon"></lightning-icon>-->
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><path class="fa-secondary" opacity=".4" fill="#c9563d" d="M0 64C0 28.7 28.7 0 64 0L224 0l0 128c0 17.7 14.3 32 32 32l128 0 0 288c0 35.3-28.7 64-64 64L64 512c-35.3 0-64-28.7-64-64L0 64zM96 304c0 6.1 2.3 12.3 7 17c9.4 9.4 24.6 9.4 33.9 0l31-31L168 392c0 13.3 10.7 24 24 24s24-10.7 24-24l0-102.1 31 31c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-72-72c-9.4-9.4-24.6-9.4-33.9 0l-72 72c-4.7 4.7-7 10.8-7 17z"/><path class="fa-primary" fill="#c9563d" d="M384 160l-128 0c-17.7 0-32-14.3-32-32L224 0 384 160zM216 392c0 13.3-10.7 24-24 24s-24-10.7-24-24l0-102.1-31 31c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l72-72c9.4-9.4 24.6-9.4 33.9 0l72 72c9.4 9.4 9.4 24.6 0 33.9s-24.6 9.4-33.9 0l-31-31L216 392z"/></svg>  
+                                        <p class="pending-upload-filename">
+                                            <span>📄 {fileDocumentName}</span>
+                                            <a class="pending-upload-remove-file" onclick={handleInput} style="margin-left: 10px; cursor:pointer;">Cambiar</a>
+                                            <input type="file" data-id="fileInputSingle" class="document-input" style="display: none;" onchange={handleChange} />
+                                        </p>
+                                </div>
+                                <div class="slds-m-top_small">
+                                    <button class="val-button send-doc" onclick={handleSendingClick}>Enviar documento</button>
+                                </div>
+                            </div>
+                        </template>
+                    </template>
+
+                    <!-- NUEVO -->
+                    <template if:true={mostrarFormulario}>
+                        <div class="ca-question-container mobile-text-center">
+                            <h3>{document.subtitle}</h3>
+                            <p>{document.body}<strong>{document.bodyStrong}</strong>{document.bodyAfterStrong}</p>
+                            <template if:true={document.link}>
+                                <a href={document.link} target="_blank">
+                                    <h3><lightning-icon icon-name="utility:link" size="xx-small"></lightning-icon> {document.linkText}</h3>
+                                </a>
+                            </template>
+                            <button class="val-button attach-doc" onclick={handleInput}>Adjuntar documento</button>
+                            <input type="file" data-id={inputId} class="document-input" style="display: none;" onchange={handleChange} multiple={multiple} />                    </div>
+                    </template>
+                </template>
+
+                <!-- MODAL -->
+                <template if:true={showModal}>
+                    <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open">
+                        <div class="slds-modal__container">
+                            <header class="slds-modal__header">
+                                <button class="slds-button slds-modal__close" title="Cerrar" onclick={closeModal}>
+                                    <lightning-icon icon-name="utility:close" alternative-text="Cerrar" size="small"></lightning-icon>
+                                </button>
+                                <h2 class="slds-text-heading_medium">Previsualización de documento</h2>
+                            </header>
+                            <div class="slds-modal__content slds-p-around_medium" style="height:70vh;">
+                                <iframe src={filePreviewUrl} width="100%" height="100%" frameborder="0"></iframe>
+                            </div>
+                            <footer class="slds-modal__footer">
+                                <button class="val-button" onclick={closeModal}>Cerrar</button>
+                            </footer>
+                        </div>
+                    </section>
+                    <div class="slds-backdrop slds-backdrop_open"></div>
+                </template>
+            </div>
+        </article>
+    </div>        
+</template>

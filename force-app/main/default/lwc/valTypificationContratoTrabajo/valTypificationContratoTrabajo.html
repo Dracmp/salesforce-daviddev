@@ -1,0 +1,37 @@
+<template>
+    <!-- Si no es Marta se muestra la situación laboral -->
+    <template if:false={isMarta}>
+        <lightning-combobox class="ob-input" name="laboralSituationId" label="Situacion Laboral" required="true"
+            placeholder="Selecciona una opción" options={situacionesOptions} data-name="laboralSituationId">
+        </lightning-combobox>
+    </template>
+
+    <lightning-record-edit-form object-api-name="DocumentTypification__c" record-id={documentTypificationId}>
+        <lightning-input-field data-name="EntryDate__c" class="ob-input" name="EntryDate__c" required="true"
+            field-name="EntryDate__c">
+        </lightning-input-field>
+        <lightning-input-field data-name="Profession__c" class="ob-input" name="Profession__c" required="true"
+            field-name="Profession__c">
+        </lightning-input-field>
+        <lightning-input-field data-name="ProfessionalCategory__c" class="ob-input" name="ProfessionalCategory__c"
+            required="true" field-name="ProfessionalCategory__c">
+        </lightning-input-field>
+        <div style="width: 100%; display: flex;">
+            <lightning-input-field data-name="Company__c" value={newContrario} class="ob-input" name="Company__c"
+                required="true" field-name="Company__c">
+            </lightning-input-field>
+            <lightning-button label="+" onclick={handleNewCompany} style="font-size: 15px; margin-top: 24px;">
+            </lightning-button>
+        </div>
+    </lightning-record-edit-form>
+
+    <template if:true={newCompanyModal}>
+        <c-val-modal-contrario-creation onclosemodal={handleCloseModal}></c-val-modal-contrario-creation>
+    </template>
+
+    <template if:true={showSpinner}>
+        <div class="spinner">
+            <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+        </div>
+    </template>
+</template>

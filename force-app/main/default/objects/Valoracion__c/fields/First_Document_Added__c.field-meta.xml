@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>First_Document_Added__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Campo para controlar cuando se añade un documento por primera vez a una Valoracion.</description>
+    <label>Primer Documento Añadido</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

@@ -1,0 +1,27 @@
+<template>
+    <lightning-card title="Articulos" icon-name="standard:knowledge">
+        <lightning-layout multiple-rows="true">
+            <lightning-layout-item padding="around-small" size="8" flexibility="auto">
+                <lightning-input  onchange={changeHandler}></lightning-input>
+            </lightning-layout-item>
+        </lightning-layout>
+        <lightning-layout multiple-rows="true">
+            <lightning-layout-item padding="around-small" size="8" flexibility="auto">
+                <lightning-button variant="brand" label="Buscar" onclick={handleSearch}></lightning-button>
+            </lightning-layout-item>
+        </lightning-layout>
+        <lightning-layout>
+            <lightning-accordion allow-multiple-sections-open>
+                <template for:each={categorizedArticles} for:item="category">
+                    <lightning-accordion-section key={category.categoryfinal} label={category.categoryfinal}>
+                        <template for:each={category.articles} for:item="article">
+                            <p key={article.Id}>
+                                <a href={article.Url}>{article.Title}</a>
+                            </p>
+                        </template>
+                    </lightning-accordion-section>
+                </template>
+            </lightning-accordion>
+        </lightning-layout>
+    </lightning-card>
+</template>

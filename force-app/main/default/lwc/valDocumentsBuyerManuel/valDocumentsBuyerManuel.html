@@ -1,0 +1,37 @@
+<template >
+    <div if:true={showSpinner} class="exampleHolder">
+        <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+    </div>
+    <div style="width: 95%; margin-left: auto; margin-right: auto;">
+        <template if:true={homeScreenVisible}>
+            <article class="slds-card" style="background-color: #fafafa; box-shadow: none">
+                <div class="slds-card__body slds-card__body_inner ca-fixed-height">
+                    <!-- START SCREEN -->
+                    <div class="ca-question-container mobileTextCenter">
+                        <h2 style="font-family: 'Quicksand', Arial, sans-serif; font-weight: bold; font-size: 30px; line-height: 1.35">{name}{LABELS.Title}</h2>
+                        <h4 style="font-family: 'Source Sans 3', Arial, sans-serif; color: #383838; font-size: 16px; max-width: 85%; margin: 1rem auto;">{LABELS.Subtitle}</h4>
+                    </div>
+                    <div class="slds-float_right mobilebuttonCenter" style="float: none !important;">
+                        <button style="font-size: 18px; font-weight: 600; background: linear-gradient(to right, #e28f7a, #ca573e); color: white; padding: 15px 30px; border: 0px; font-family: 'Quicksand', Arial, sans-serif; border-radius: .5rem;" 
+                            onclick={handleClick}>Comenzar</button>
+                    </div>
+                    <div style="margin-top: 40px;">
+                        <img src={homeImage} style="display: block; margin-left: auto; margin-right: auto; max-width: 75%" class="mobileImage"/>
+                    </div>
+                </div>
+            </article>
+        </template>
+        <template if:true={block0ScreenVisible}>
+            <c-val-documents-buyer-carolina-block0 valid={valid} onnotificationdatesent={handleNotificationDateSent}></c-val-documents-buyer-carolina-block0>
+        </template>
+        <template if:true={block1ScreenVisible}></tempalte>
+            <c-val-documents-buyer-montse-block1 valid={valid}></c-val-documents-buyer-montse-block1>
+        </template>
+        <template if:true={block2ScreenVisible}></tempalte>
+            <c-val-documents-buyer-pablo-block2 valid={valid}></c-val-documents-buyer-pablo-block2>
+        </template>
+        <template if:true={block4ScreenVisible}>
+            <c-val-documents-buyer-antonio-block4 valid={valid}></c-val-documents-buyer-antonio-block4>
+        </template>
+    </div>
+</template>

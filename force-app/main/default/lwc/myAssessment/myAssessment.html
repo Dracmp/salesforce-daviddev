@@ -1,0 +1,20 @@
+<template>
+    <template lwc:if={showComponent}>
+        <article class="slds-card tu-valoracion">
+            <div class="slds-card__header slds-grid slds-assistive-text">
+                <header class="slds-media slds-media_center slds-has-flexi-truncate">
+                    <div class="slds-media__body">
+                        <h2 class="slds-card__header-title">
+                            <a href="#" class="slds-card__header-link slds-truncate" title="Card Header">
+                                <span>Card Header</span>
+                            </a>
+                        </h2>
+                    </div>
+                </header>
+            </div>
+            <div class="slds-card__body slds-card__body_inner">
+                <button class="slds-button slds-button_neutral slds-button_stretch" onclick={handleClick}>Mi valoración</button>
+            </div>
+        </article>
+    </template>
+</template>

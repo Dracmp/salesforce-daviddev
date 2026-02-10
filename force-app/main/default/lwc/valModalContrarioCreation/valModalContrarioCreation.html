@@ -1,0 +1,39 @@
+<template>
+    <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading-01"
+            class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container modal-width modal-height">
+                <button onclick={handleCancel} class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse">
+                    <lightning-icon icon-name="utility:close" alternative-text="Cerrar" title="Cerrar"></lightning-icon>
+                
+                </button>
+
+                <div class="slds-modal__header">Creación Contrario</div>
+
+                <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-2">
+                    
+                    <template if:true={showRecordTypeSelector}>
+                        <lightning-combobox 
+                            name="recordTypeSelector"
+                            label="Selecciona el tipo de registro"
+                            placeholder="Seleccionar..."
+                            options={recordTypeOptions}
+                            value={selectedRecordTypeId}
+                            onchange={handleRecordTypeChange}>
+                        </lightning-combobox>
+                    </template>
+            
+                    <template if:false={showRecordTypeSelector}>
+                        <lightning-record-edit-form object-api-name="Contrario__c">
+                            <template for:each={fields} for:item="field">
+                                <lightning-input-field key={field.apiName} data-name={field.apiName} class="ob-input" name={field.apiName} required={field.required} field-name={field.apiName}></lightning-input-field>
+                            </template>
+                        </lightning-record-edit-form>
+                    </template> 
+                </div>
+                <div class="slds-modal__footer">
+                    <button if:true={showRecordTypeSelector} class="slds-button slds-button_brand" onclick={handleNext}>Siguiente</button>
+                    <button if:false={showRecordTypeSelector} class="slds-button slds-button_brand" onclick={handleSave}>Guardar</button>
+                </div>
+            </div>
+        </section>
+</template>

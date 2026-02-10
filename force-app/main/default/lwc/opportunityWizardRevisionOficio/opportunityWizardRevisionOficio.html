@@ -1,0 +1,43 @@
+<template>
+    <lightning-record-edit-form
+        object-api-name="Opportunity"
+        onerror={handleError}
+        onsuccess={handleSuccess}
+        record-id={opportunityId}
+        onload={handleLoad}
+    >
+        <lightning-layout multiple-rows>
+            <lightning-layout-item size="6">
+                <div class="ca-title">
+                    Asesoramiento por revisión de oficio
+                </div>
+                <div class="ca-price">
+                    249€
+                </div>
+            </lightning-layout-item>
+            <lightning-layout-item size="6">
+                <div>
+                    <div class="ca-subtitle">Incluye:</div>
+                    <ul class="ca-list">
+                        <li>Videollamada con un abogado especializado</li>
+                        <li>Estudio exhaustivo de tu documentación</li>
+                        <li>Presentación de alegaciones previas</li>
+                        <li>Solución de todas tus dudas</li>
+                    </ul>
+                </div>
+            </lightning-layout-item>
+            <lightning-layout-item size="12" class="slds-p-horizontal_xx-small">
+                <label class="slds-form-element__label">¿Cuándo te han notificado la resolución que inicia el expediente de incapacidad permanente?</label>
+                <lightning-input-field variant="label-hidden" field-name="NotificationDate__c" onchange={handleChange}> </lightning-input-field>
+            </lightning-layout-item>
+            <lightning-layout-item size="6" class="slds-p-horizontal_xx-small">
+                <label class="slds-form-element__label">¿Qué grado tienes reconocido?</label>
+                <lightning-input-field variant="label-hidden" field-name="ActualIPGrade__c" onchange={handleChange}> </lightning-input-field>
+            </lightning-layout-item>
+            <lightning-layout-item size="6" class="slds-p-horizontal_xx-small">
+                <label class="slds-form-element__label">¿Qué estás cobrando de pensión?</label>
+                <lightning-input-field variant="label-hidden" field-name="ImportePensionReconocido__c" onchange={handleChange}> </lightning-input-field>
+            </lightning-layout-item>
+        </lightning-layout>
+    </lightning-record-edit-form>
+</template>

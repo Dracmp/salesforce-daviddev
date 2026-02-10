@@ -1,0 +1,37 @@
+<template>
+    <div if:true={showSpinner} class="exampleHolder">
+        <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+    </div>
+    <div if:false={showSpinner} style="width: 100%; margin-left: auto; margin-right: auto;">
+        <template if:true={buyersVisibility.antonio}>
+            <c-val-documents-buyer-antonio valid={valid}></c-val-documents-buyer-antonio>
+        </template>
+        <template if:true={buyersVisibility.carolina}>
+            <c-val-documents-buyer-carolina valid={valid}></c-val-documents-buyer-carolina>
+        </template>
+        <template if:true={buyersVisibility.mauricio}>
+            <c-val-documents-buyer-mauricio valid={valid}></c-val-documents-buyer-mauricio>
+        </template>
+        <template if:true={buyersVisibility.montse}>
+            <c-val-documents-buyer-montse valid={valid}></c-val-documents-buyer-montse>
+        </template>
+        <template if:true={buyersVisibility.pablo}>
+            <c-val-documents-buyer-pablo valid={valid}></c-val-documents-buyer-pablo>
+        </template>
+        <template if:true={buyersVisibility.manuel}>
+            <c-val-documents-buyer-manuel valid={valid}></c-val-documents-buyer-manuel>
+        </template>
+        <template if:true={buyersVisibility.marta}>
+            <c-val-documents-buyer-marta valid={valid}></c-val-documents-buyer-marta>
+        </template>
+        <template if:true={buyersVisibility.miguel}>
+            <c-val-documents-buyer-miguel valid={valid}></c-val-documents-buyer-miguel>
+        </template>
+        <template if:true={buyersVisibility.alfredo}>
+            <c-val-documents-buyer-alfredo valid={valid}></c-val-documents-buyer-alfredo>
+        </template>
+        <template if:true={buyersVisibility.encarna}>
+            <c-val-documents-buyer-encarna valid={valid}></c-val-documents-buyer-encarna>
+        </template>
+    </div>
+</template>

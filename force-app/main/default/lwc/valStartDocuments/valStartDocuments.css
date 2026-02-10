@@ -1,0 +1,26 @@
+@media screen and (max-width: 600px) {
+    
+    .mobilebuttonCenter {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-top: 10px;
+    }
+
+    .mobileTextCenter {
+        text-align: center;
+    }
+
+    .mobileTextCenter > h2 {
+        font-size: 30px;
+    }
+
+    .mobileImage {
+        width: 250px;
+        
+    }
+}
+
+.mobileImage {
+    width: 350px;
+}

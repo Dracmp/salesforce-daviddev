@@ -1,0 +1,330 @@
+<template>
+    <template if:true={isLoading}>
+        <lightning-spinner alternative-text="Cargando resultados..."></lightning-spinner>
+    </template>
+
+    <div class="result-details-container">
+        <template if:false={isLoading}>
+
+            <!-- CASO VIABLE -->
+            <template if:true={isViable}>
+                <div class={viabilityClass} data-id="printableResultBox">
+                    <h3 class="slds-text-heading_medium">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill ="#5cb85c" d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM164.1 325.5C182 346.2 212.6 368 256 368s74-21.8 91.9-42.5c5.8-6.7 15.9-7.4 22.6-1.6s7.4 15.9 1.6 22.6C349.8 372.1 311.1 400 256 400s-93.8-27.9-116.1-53.5c-5.8-6.7-5.1-16.8 1.6-22.6s16.8-5.1 22.6 1.6zM144.4 208a32 32 0 1 1 64 0 32 32 0 1 1 -64 0zm192-32a32 32 0 1 1 0 64 32 32 0 1 1 0-64z"/></svg>
+                        Tu caso es viable
+                    </h3>
+                    <template if:true={isIncapacidadPersona}>
+                        <template if:true={expectedPension}>
+                            <div class="results-pension">
+                                <p>Cuánto cobrarías de pensión</p>
+                                    <div class="pension-amount-wrapper">
+                                       <div class="result-pension-item">
+                                        <span class="benefit-amount">{expectedPension}€</span> al mes (14 pagas)
+                                       </div>
+                                    </div>
+                            </div>
+                        </template>
+                        <template if:true={expectedBenefit}>
+                            <div class="results-benefit">
+                                <p>Beneficio total hasta tu jubilación</p>
+                                <div class="pension-benefit-wrapper">
+                                    <div class="result-benefit-item">
+                                        <span class="benefit-amount">{expectedBenefit}€</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </template>
+                        <template if:true={expectedGrade}>
+                            <div class="results-grade">
+                                <p>Qué grado te podrían conceder</p>
+                                <div class="result-grade-item">{formattedExpectedGrade}</div>
+                            </div>
+                        </template>
+                    </template>
+                    <template if:true={isPersona5}>
+                        <div class="results-dismissal"> 
+                            <template if:true={dismissalCompensation}>
+                                <div class="results-compensation">
+                                    <p>Indemnización estimada</p>
+                                    <div class="compensation-amount-wrapper">
+                                        <div class="result-compensation-item">
+                                            <span class="compensation-amount">{dismissalCompensation}€</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </template>
+                            <template if:true={dismissalResult}>
+                                <div class="result-dismissal">
+                                    <p>Resultado del análisis del despido</p>
+                                    <div class="result-grade-item">{dismissalResult}</div>
+                                </div>
+                            </template>    
+                        </div>
+                    </template>
+                    <template if:true={isPersona6}>
+                        <div class="results-insurance"> 
+                                <template if:true={insuranceAmount}>
+                                    <div class="results-insurance-claim">
+                                        <p>Indemnización estimada</p>
+                                        <div class="insurance-amount-wrapper">
+                                            <div class="result-insurance-item">
+                                                <span class="insurance-amount">{insuranceAmount}€</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </template>
+                            </div>
+                    </template>
+                    <template if:true={isPersona16}>
+                      <template if:true={increasedPension}>
+                            <div class="results-benefit">
+                                <p>Pensión mensual con complemento</p>
+                                <div class="pension-benefit-wrapper">
+                                    <div class="result-benefit-item">
+                                        <span class="benefit-amount">{increasedPension}€</span>/mes (14 pagas)
+                                    </div>
+                                </div>
+                            </div>
+                        </template>
+                        <template if:true={arrears}>
+                            <div class="results-parental">
+                                <p>Atrasos estimados</p>
+                                    <div class="arrears-amount-wrapper">
+                                       <div class="result-arrears-item">
+                                        <span class="arrears-amount">{arrears}€</span>
+                                       </div>
+                                    </div>
+                            </div>
+                        </template>
+                    </template>
+                        <div class="results-divider"></div>
+                        <p><span class="element-title">Valoración:</span>
+                            <span class="result-details-item" lwc:dom="manual" data-id="resultsMessage"></span>
+                        </p>
+                        <p><span class="element-title">Explicación:</span>
+                            <span class="result-details-item" lwc:dom="manual" data-id="resultsExplanation"></span>
+                        </p>
+
+                        <template if:true={hasBenefits}>
+                            <p><span class="element-title">Beneficios potenciales:</span>
+                                <span class="result-details-item" lwc:dom="manual" data-id="resultsBenefits"></span>
+                            </p>
+                        </template>
+
+                        <p><span class="element-title">Siguientes pasos:</span>
+                            <span class="result-details-item" lwc:dom="manual" data-id="resultsNextSteps"></span>
+                        </p>
+                </div>
+            </template>
+
+            <!-- CASO INVIABLE -->
+            <template if:true={isNotViable}>
+                <div class={viabilityClass}>
+                    <h3 class="slds-text-heading_medium">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="#dd7a73" d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM176.4 176a32 32 0 1 1 0 64 32 32 0 1 1 0-64zm128 32a32 32 0 1 1 64 0 32 32 0 1 1 -64 0zM160 336l192 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-192 0c-8.8 0-16-7.2-16-16s7.2-16 16-16z"/></svg>
+                        Tu caso no es viable
+                    </h3>
+                     <div class="results-divider"></div>
+                        <p><span class="element-title">Valoración:</span>
+                            <span class="result-details-item" lwc:dom="manual" data-id="resultsMessage"></span>
+                        </p>
+                        <p><span class="element-title">Explicación:</span>
+                            <span class="result-details-item" lwc:dom="manual" data-id="resultsExplanation"></span>
+                        </p>
+
+                        <template if:true={hasBenefits}>
+                            <p><span class="element-title">Beneficios potenciales:</span>
+                                <span class="result-details-item" lwc:dom="manual" data-id="resultsBenefits"></span>
+                            </p>
+                        </template>
+
+                        <p><span class="element-title">Siguientes pasos:</span>
+                            <span class="result-details-item" lwc:dom="manual" data-id="resultsNextSteps"></span>
+                        </p>
+                </div>
+            </template>
+
+            <!-- CASO SEGUIMIENTO -->
+            <template if:true={isSeguimiento}>
+                <div class={viabilityClass}>
+                    <h3 class="slds-text-heading_medium">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="#ffd43b" d="M427.2 446.3C381.9 487.2 321.8 512 256 512C114.6 512 0 397.4 0 256S114.6 0 256 0S512 114.6 512 256c0 62.8-22.6 120.3-60.1 164.9c-2.5-8.6-3.9-17.7-3.9-26.9L448 224c0-61.9-50.1-112-112-112s-112 50.1-112 112s50.1 112 112 112c31.3 0 59.7-12.9 80-33.6l0 91.5c0 18.4 3.9 36.2 11.2 52.4zM256 224a80 80 0 1 1 160 0 80 80 0 1 1 -160 0zm-79.6-32a32 32 0 1 0 -64 0 32 32 0 1 0 64 0zm144 64a32 32 0 1 0 0-64 32 32 0 1 0 0 64zM144 352c0 8.8 7.2 16 16 16c14.3 0 37.9 2.9 60.6 11.7c22.8 8.8 42.7 22.7 53.1 43.4c4 7.9 13.6 11.1 21.5 7.2s11.1-13.6 7.2-21.5c-15.3-30.5-43.3-48.6-70.1-59C205.3 339.5 177.7 336 160 336c-8.8 0-16 7.2-16 16zM305.2 89.9c8-6.4 18-9.9 28.2-9.9c8.9 0 17.6 2.6 25.1 7.6l8.6 5.7c7.4 4.9 17.3 2.9 22.2-4.4s2.9-17.3-4.4-22.2L376.3 61c-12.7-8.5-27.6-13-42.8-13c-17.5 0-34.5 6-48.2 16.9L262 83.5c-6.9 5.5-8 15.6-2.5 22.5s15.6 8 22.5 2.5l23.2-18.6z"/></svg>
+                        Tu caso requiere seguimiento
+                    </h3>
+                    <template if:true={isIncapacidadPersona}>
+                        <template if:true={expectedPension}>
+                            <div class="results-pension">
+                                <p>Cuánto cobrarías de pensión</p>
+                                    <div class="pension-amount-wrapper">
+                                       <div class="result-pension-item">
+                                        <span class="benefit-amount">{expectedPension}€</span> al mes (14 pagas)
+                                       </div>
+                                    </div>
+                            </div>
+                        </template>
+                        <template if:true={expectedBenefit}>
+                            <div class="results-benefit">
+                                <p>Beneficio total hasta tu jubilación</p>
+                                <div class="pension-benefit-wrapper">
+                                    <div class="result-benefit-item">
+                                        <span class="benefit-amount">{expectedBenefit}€</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </template>
+                        <template if:true={expectedGrade}>
+                            <div class="results-grade">
+                                <p>Qué grado te podrían conceder</p>
+                                <div class="result-grade-item">{formattedExpectedGrade}</div>
+                            </div>
+                        </template>
+                    </template>
+                    <template if:true={isPersona5}>
+                        <div class="results-dismissal">
+                            <template if:true={dismissalCompensation}>
+                            <p><span class="element-title">Indemnización estimada:</span>
+                                <span class="result-details-item">{dismissalCompensation}€</span>
+                            </p>
+                            </template>
+                            <template if:true={dismissalResult}>
+                            <p><span class="element-title">Resultado del análisis:</span>
+                                <span class="result-details-item">{dismissalResult}</span>
+                            </p>
+                            </template>
+                        </div>
+                    </template>
+                    <template if:true={isPersona6}>
+                        <div class="results-insurance">
+                            <template if:true={insuranceAmount}>
+                            <p><span class="element-title">Importe estimado del seguro:</span>
+                                <span class="result-details-item">{insuranceAmount}€</span>
+                            </p>
+                            </template>
+                        </div>
+                    </template>
+                    <template if:true={isPersona12}>
+                        <div class="results-parental">
+                            <template if:true={arrears}>
+                            <p><span class="element-title">Atrasos estimados:</span>
+                                <span class="result-details-item">{arrears}€</span>
+                            </p>
+                            </template>
+                            <template if:true={increasedPension}>
+                            <p><span class="element-title">Pensión mensual tras el complemento:</span>
+                                <span class="result-details-item">{increasedPension}€</span>
+                            </p>
+                            </template>
+                        </div>
+                    </template>
+                        <div class="results-divider"></div>
+                        <p><span class="element-title">Valoración:</span>
+                            <span class="result-details-item" lwc:dom="manual" data-id="resultsMessage"></span>
+                        </p>
+                        <p><span class="element-title">Explicación:</span>
+                            <span class="result-details-item" lwc:dom="manual" data-id="resultsExplanation"></span>
+                        </p>
+
+                        <template if:true={hasBenefits}>
+                            <p><span class="element-title">Beneficios potenciales:</span>
+                                <span class="result-details-item" lwc:dom="manual" data-id="resultsBenefits"></span>
+                            </p>
+                        </template>
+
+                        <p><span class="element-title">Siguientes pasos:</span>
+                            <span class="result-details-item" lwc:dom="manual" data-id="resultsNextSteps"></span>
+                        </p>
+                </div>
+            </template>
+<template if:true={isFuturible}>
+                <div class={viabilityClass}>
+                    <h3 class="slds-text-heading_medium">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="#ffd43b" d="M427.2 446.3C381.9 487.2 321.8 512 256 512C114.6 512 0 397.4 0 256S114.6 0 256 0S512 114.6 512 256c0 62.8-22.6 120.3-60.1 164.9c-2.5-8.6-3.9-17.7-3.9-26.9L448 224c0-61.9-50.1-112-112-112s-112 50.1-112 112s50.1 112 112 112c31.3 0 59.7-12.9 80-33.6l0 91.5c0 18.4 3.9 36.2 11.2 52.4zM256 224a80 80 0 1 1 160 0 80 80 0 1 1 -160 0zm-79.6-32a32 32 0 1 0 -64 0 32 32 0 1 0 64 0zm144 64a32 32 0 1 0 0-64 32 32 0 1 0 0 64zM144 352c0 8.8 7.2 16 16 16c14.3 0 37.9 2.9 60.6 11.7c22.8 8.8 42.7 22.7 53.1 43.4c4 7.9 13.6 11.1 21.5 7.2s11.1-13.6 7.2-21.5c-15.3-30.5-43.3-48.6-70.1-59C205.3 339.5 177.7 336 160 336c-8.8 0-16 7.2-16 16zM305.2 89.9c8-6.4 18-9.9 28.2-9.9c8.9 0 17.6 2.6 25.1 7.6l8.6 5.7c7.4 4.9 17.3 2.9 22.2-4.4s2.9-17.3-4.4-22.2L376.3 61c-12.7-8.5-27.6-13-42.8-13c-17.5 0-34.5 6-48.2 16.9L262 83.5c-6.9 5.5-8 15.6-2.5 22.5s15.6 8 22.5 2.5l23.2-18.6z"/></svg>
+                        Tu caso requiere seguimiento
+                    </h3>
+                    <template if:true={isIncapacidadPersona}>
+                        <template if:true={expectedPension}>
+                            <div class="results-pension">
+                                <p>Cuánto cobrarías de pensión</p>
+                                    <div class="pension-amount-wrapper">
+                                       <div class="result-pension-item">
+                                        <span class="benefit-amount">{expectedPension}€</span> al mes (14 pagas)
+                                       </div>
+                                    </div>
+                            </div>
+                        </template>
+                        <template if:true={expectedBenefit}>
+                            <div class="results-benefit">
+                                <p>Beneficio total hasta tu jubilación</p>
+                                <div class="pension-benefit-wrapper">
+                                    <div class="result-benefit-item">
+                                        <span class="benefit-amount">{expectedBenefit}€</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </template>
+                        <template if:true={expectedGrade}>
+                            <div class="results-grade">
+                                <p>Qué grado te podrían conceder</p>
+                                <div class="result-grade-item">{formattedExpectedGrade}</div>
+                            </div>
+                        </template>
+                    </template>
+                    <template if:true={isPersona5}>
+                        <div class="results-dismissal">
+                            <template if:true={dismissalCompensation}>
+                            <p><span class="element-title">Indemnización estimada:</span>
+                                <span class="result-details-item">{dismissalCompensation}€</span>
+                            </p>
+                            </template>
+                            <template if:true={dismissalResult}>
+                            <p><span class="element-title">Resultado del análisis:</span>
+                                <span class="result-details-item">{dismissalResult}</span>
+                            </p>
+                            </template>
+                        </div>
+                    </template>
+                    <template if:true={isPersona6}>
+                        <div class="results-insurance">
+                            <template if:true={insuranceAmount}>
+                            <p><span class="element-title">Importe estimado del seguro:</span>
+                                <span class="result-details-item">{insuranceAmount}€</span>
+                            </p>
+                            </template>
+                        </div>
+                    </template>
+                    <template if:true={isPersona12}>
+                        <div class="results-parental">
+                            <template if:true={arrears}>
+                            <p><span class="element-title">Atrasos estimados:</span>
+                                <span class="result-details-item">{arrears}€</span>
+                            </p>
+                            </template>
+                            <template if:true={increasedPension}>
+                            <p><span class="element-title">Pensión mensual tras el complemento:</span>
+                                <span class="result-details-item">{increasedPension}€</span>
+                            </p>
+                            </template>
+                        </div>
+                    </template>
+                        <div class="results-divider"></div>
+                        <p><span class="element-title">Valoración:</span>
+                            <span class="result-details-item" lwc:dom="manual" data-id="resultsMessage"></span>
+                        </p>
+                        <p><span class="element-title">Explicación:</span>
+                            <span class="result-details-item" lwc:dom="manual" data-id="resultsExplanation"></span>
+                        </p>
+
+                        <template if:true={hasBenefits}>
+                            <p><span class="element-title">Beneficios potenciales:</span>
+                                <span class="result-details-item" lwc:dom="manual" data-id="resultsBenefits"></span>
+                            </p>
+                        </template>
+
+                        <p><span class="element-title">Siguientes pasos:</span>
+                            <span class="result-details-item" lwc:dom="manual" data-id="resultsNextSteps"></span>
+                        </p>
+                </div>
+            </template>
+        </template>
+    </div>
+</template>

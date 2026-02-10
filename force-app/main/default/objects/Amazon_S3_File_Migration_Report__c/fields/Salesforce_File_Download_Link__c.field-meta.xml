@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Salesforce_File_Download_Link__c</fullName>
+    <externalId>false</externalId>
+    <formula>HYPERLINK(IF(BEGINS(Salesforce_File_Id__c, &quot;00P&quot;) ,&quot;https://c.cs14.content.force.com/servlet/servlet.FileDownload?file=&quot;, &quot;https://cs14.content.force.com/sfc/servlet.shepherd/document/download/&quot;)&amp;Salesforce_File_Id__c, &apos;Download&apos;, &apos;_blank&apos;)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Salesforce File Download Link(400 MB+)</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

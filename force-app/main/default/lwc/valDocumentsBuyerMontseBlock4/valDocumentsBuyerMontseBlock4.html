@@ -1,0 +1,62 @@
+<template>
+    <div if:true={showSpinner} class="exampleHolder">
+        <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+    </div>
+
+    <template if:false={showSpinner}>
+
+        <!-- VALORATION RESULTS -->
+        <article if:false={rejected} class="slds-card" style="background-color: #fafafa; box-shadow: none; margin-bottom: 10px;">
+            <div class="slds-card__body slds-card__body_inner ca-fixed-height">
+                <div class="ca-question-container mobileTextCenter">
+                    <h2 class="card-title">{LABELS.ValorationResultsTitle}</h2>
+                    <h3 class="card-subtitle">{LABELS.YourValorationSubtitle}</h3>
+                    <div class="valoration-result">
+                        <lightning-formatted-rich-text value={val.ResultsMessage__c}></lightning-formatted-rich-text>
+                    </div>
+                    <h4 style="font-family: 'Quicksand', Arial, sans-serif; font-size: 30px;">
+                        <ul class="results-messages" style="display: block; width: fit-content; text-align: left; margin-left: auto; margin-right: auto; font-size: 16px; margin-top: 15px;">
+                            <li>
+                                <div class="section-title">
+                                    <div class="title-container">
+                                        <span class="line"></span>
+                                        <span class="message-title">Explicación de la valoración</span>
+                                        <span class="line"></span>
+                                    </div>
+                                    <lightning-formatted-rich-text class="message-content" value={val.ResultsExplanation__c}></lightning-formatted-rich-text>
+                                </div>
+                            </li> 
+                            <li>
+                                <div class="section-title">
+                                    <div class="title-container">
+                                        <span class="line"></span>
+                                        <span class="message-title">Siguientes pasos</span>
+                                        <span class="line"></span>
+                                    </div>
+                                    <lightning-formatted-rich-text class="message-content" value={val.ResultsNextSteps__c}></lightning-formatted-rich-text>
+                                </div>  
+                            </li> 
+                            <template if:true={val.ResultsBenefits__c}>
+                                <li>
+                                    <div class="section-title">
+                                        <div class="title-container">
+                                            <span class="line"></span>
+                                            <span class="message-title">Beneficios adicionales</span>
+                                            <span class="line"></span>
+                                        </div>
+                                        <lightning-formatted-rich-text class="message-content" value={val.ResultsBenefits__c}></lightning-formatted-rich-text>
+                                    </div>  
+                                </li> 
+                            </template>
+                        </ul>
+                    </h4>
+                </div>
+                <div class="slds-float_right mobilebuttonCenter" style="float: none !important; margin-top: 10px;">
+                    <a href={rejectedLink}><button style="font-size: 18px; font-weight: 600; background: linear-gradient(to right, #e28f7a, #ca573e); color: white; padding: 9px 27px; border: 0px; font-family: 'Quicksand', Arial, sans-serif; border-radius: 5px;" 
+                        onclick={handleClick}>Contactar <lightning-icon icon-name="utility:forward" alternative-text="Confirmar" title="Confirmar" variant="inverse" size="xx-small"></lightning-icon></button></a>
+                </div>
+            </div>
+        </article>
+      
+    </template>
+</template>

@@ -1,0 +1,247 @@
+/* Result details */
+
+.result-details-container {
+    margin-top: 3rem !important;
+}
+
+.result-details-missing{
+    width: fit-content;
+    max-width: 600px;
+    margin: 2rem auto;
+    padding: 2rem;
+    background: #fff4f5;
+    border-radius: 1rem;
+}
+
+.result-details-box {
+    max-width: 600px;
+    margin: 1rem auto 2rem;
+    padding: 2rem;
+    background: #f8f8f8;
+    border-radius: .5rem;
+}
+
+.result-details-box h3 {
+    font-family: 'Source Sans 3', Arial, sans-serif;
+    font-size: 1.5rem;
+    margin: 1rem auto 1.5rem;
+    font-weight: bold;
+    display: flex;
+    flex-flow: row nowrap;
+    gap: .5rem;
+    align-items: center;
+    justify-content: center;
+}
+
+.result-details-box p {
+    font-family: 'Source Sans 3', Arial, sans-serif;
+    font-size: 1rem;
+    line-height: 1.5rem;
+    margin-bottom: 1rem;
+    display: flex;
+    flex-flow: column;
+    align-items: inherit;
+    justify-content: center;
+}
+
+.result-details-box p:last-of-type p {
+    margin-bottom: 0 !important;
+}
+
+span.element-title {
+    align-self: inherit;
+    margin-bottom: .5rem;
+    font-size: 1.1rem;
+    color: #383838;
+    font-weight: 600;
+}
+
+.result-details-box h3 svg {
+    max-width: 1.25rem;
+}
+
+.result-details-box.viable { background: #f4fff7; }
+.result-details-box.inviable { background: #fff4f5; }
+.result-details-box.seguimiento { background: #fff9e5; }
+
+
+.result-details-box ul {
+    padding-left: 1.5rem;
+    padding-top: .5rem;
+}
+
+.result-details-box ul li {
+    list-style: initial;
+    text-indent: initial;
+}
+
+span.result-grade-item, span.result-pension-item, span.result-benefit-item {
+    font-family: 'Source Sans 3', Arial, sans-serif;
+    font-size: 1rem;
+    line-height: 1.5rem;
+    margin-bottom: 1rem;
+    display: flex;
+    flex-flow: column;
+    align-items: inherit;
+    justify-content: center;
+}
+
+.results-pension p {
+    text-align: center;
+    font-family: 'Source Sans 3', Arial, sans-serif;
+    line-height: 1.5rem;
+    display: flex;
+    flex-flow: column;
+    align-items: inherit;
+    justify-content: center;
+    align-self: inherit;
+    margin-bottom: .5rem;
+    font-size: 1.1rem;
+    color: #383838;
+    font-weight: 600;
+}
+
+.results-benefit p, .results-parental p {
+    font-family: 'Source Sans 3', Arial, sans-serif;
+    line-height: 1.5rem;
+    display: flex;
+    flex-flow: column;
+    align-items: inherit;
+    justify-content: center;
+    align-self: inherit;
+    margin-top: 1rem;
+    margin-bottom: .5rem;
+    font-size: 1.1rem;
+    color: #383838;
+    font-weight: 600;
+    text-align: center;
+}
+
+.results-grade p {
+    font-family: 'Source Sans 3', Arial, sans-serif;
+    line-height: 1.5rem;
+    display: flex;
+    flex-flow: column;
+    align-items: inherit;
+    justify-content: center;
+    align-self: inherit;
+    margin-top: 1rem;
+    margin-bottom: .5rem;
+    font-size: 1.1rem;
+    color: #383838;
+    font-weight: 600;
+    text-align: center;
+}
+
+.result-grade-item, .result-pension-item, .result-benefit-item, .result-compensation-item, .result-insurance-item, .result-arrears-item {
+    font-family: 'Source Sans 3', Arial, sans-serif;
+    font-size: 1.15rem;
+    font-weight: 400;
+    color: #383838;
+    line-height: 1.5rem;
+    display: flex;
+    flex-flow: row;
+    align-items: flex-end;
+    justify-content: center;
+    gap: .25rem;
+}
+
+
+.results-dismissal p {
+    text-align: center;
+    font-family: 'Source Sans 3', Arial, sans-serif;
+    line-height: 1.5rem;
+    display: flex;
+    flex-flow: column;
+    align-items: inherit;
+    justify-content: center;
+    align-self: inherit;
+    margin-bottom: .5rem;
+    font-size: 1.1rem;
+    color: #383838;
+    font-weight: 600;
+}
+
+.results-insurance p {
+    text-align: center;
+    font-family: 'Source Sans 3', Arial, sans-serif;
+    line-height: 1.5rem;
+    display: flex;
+    flex-flow: column;
+    align-items: inherit;
+    justify-content: center;
+    align-self: inherit;
+    margin-bottom: .5rem;
+    font-size: 1.1rem;
+    color: #383838;
+    font-weight: 600;
+}
+
+.result-pension-item {
+    margin: 1.75rem auto;
+}
+
+.result-compensation-item, .result-insurance-item {
+    margin: 1.5rem auto 1.75rem;
+ }
+
+.result-benefit-item, .results-arrears-item {
+    margin: 1rem auto 1.75rem;
+}
+
+.result-grade-item {
+    margin: 1rem auto 2.5rem;
+}
+
+.pension-amount-wrapper {
+    margin: 1rem auto;
+}
+
+.pension-benefit-wrapper {
+    margin: 1rem auto;
+}
+
+.arrears-amount-wrapper {
+    margin: 1rem auto 1.75rem;
+}
+
+.compensation-amount-wrapper {
+    margin: 1rem auto;
+}
+
+.insurance-amount-wrapper {
+    margin: 1rem auto;
+}
+
+span.pension-amount {
+    font-size: 2.35rem;
+    font-weight: bold;
+    font-family: 'Source Sans 3', Arial, sans-serif;
+    color: #5cb85c;
+}
+
+span.benefit-amount, span.arrears-amount {
+    font-size: 2rem;
+    font-weight: bold;
+    font-family: 'Source Sans 3', Arial, sans-serif;
+    color: #5cb85c;
+}
+
+span.compensation-amount {
+    font-size: 2.35rem;
+    font-weight: bold;
+    font-family: 'Source Sans 3', Arial, sans-serif;
+    color: #5cb85c;
+}
+
+span.insurance-amount {
+    font-size: 2.35rem;
+    font-weight: bold;
+    font-family: 'Source Sans 3', Arial, sans-serif;
+    color: #5cb85c;
+}
+
+.results-divider {
+    padding: 1rem;
+    border-top: 1px solid #d3d3d3;
+}

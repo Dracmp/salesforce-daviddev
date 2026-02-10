@@ -1,0 +1,12 @@
+<template>
+    <lightning-record-edit-form object-api-name="DocumentTypification__c" record-id={documentTypificationId}>
+        <lightning-input data-name="DocumentDate__c" class="ob-input" name="DocumentDate__c" label="Fecha resolución" required="true"
+            field-name="DocumentDate__c" type="date">
+        </lightning-input>
+    </lightning-record-edit-form>
+    <template if:true={showSpinner}>
+        <div class="spinner">
+            <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+        </div>
+    </template>
+</template>

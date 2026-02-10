@@ -1,0 +1,106 @@
+<template>
+    <div style="height: 90vh" lwc:ref="spinnerContainer" class="slds-hide">
+        <lightning-spinner alternative-text="Loading"></lightning-spinner>
+    </div>
+
+    <div class="datos" lwc:ref="bodyContainer">
+        <lightning-layout multiple-rows>
+            <lightning-layout-item size="6" class="slds-var-p-vertical_xx-small slds-var-p-horizontal_x-small">
+                <lightning-input
+                    type="text"
+                    label="Nombre"
+                    data-field-name="FirstName"
+                    onchange={handleChange}
+                    value={personAccount.FirstName}
+                ></lightning-input>
+            </lightning-layout-item>
+            <lightning-layout-item size="6" class="slds-var-p-vertical_xx-small slds-var-p-horizontal_x-small">
+                <lightning-input
+                    type="text"
+                    label="Apellidos"
+                    data-field-name="LastName"
+                    onchange={handleChange}
+                    value={personAccount.LastName}
+                ></lightning-input>
+            </lightning-layout-item>
+            <lightning-layout-item size="12" class="slds-var-p-vertical_xx-small slds-var-p-horizontal_x-small">
+                <lightning-input
+                    type="email"
+                    label="Email"
+                    data-field-name="PersonEmail"
+                    onchange={handleChange}
+                    value={personAccount.PersonEmail}
+                ></lightning-input>
+            </lightning-layout-item>
+            <lightning-layout-item size="6" class="slds-var-p-vertical_xx-small slds-var-p-horizontal_x-small">
+                <lightning-combobox
+                    label="Provincia"
+                    placeholder="Selecciona una provincia"
+                    value={personAccount.Province__pc}
+                    options={provinceOptions}
+                    data-field-name="Province__pc"
+                    onchange={handleChange}
+                ></lightning-combobox>
+            </lightning-layout-item>
+            <lightning-layout-item size="6" class="slds-var-p-vertical_xx-small slds-var-p-horizontal_x-small">
+                <lightning-input
+                    type="tel"
+                    label="Teléfono"
+                    data-field-name="Phone"
+                    onchange={handleChange}
+                    value={personAccount.Phone}
+                ></lightning-input>
+            </lightning-layout-item>
+        </lightning-layout>
+
+        <template for:each={products} for:item="product">
+            <div class="planes" key={product.id}>
+                <fieldset class="slds-form-element">
+                    <legend class="slds-form-element__legend slds-form-element__label">{product.metadata.salesforce_title}</legend>
+
+                    <div class="slds-form-element__control">
+                        <template for:each={product.prices} for:item="price">
+                            <div key={price.id} class="plan slds-visual-picker slds-visual-picker_medium">
+                                <input type="radio" id={price.id} value={price.id} name="price" data-stripe-id={price.id} onclick={handleClick}/>
+                                <label for={price.id}>
+                                    <span class="slds-visual-picker__figure slds-visual-picker__text slds-align_absolute-center">
+                                        <span>
+                                            <span class="slds-text-heading_large">{price._amount} EUR</span>
+                                            <span class="slds-text-title">{price.metadata.title}</span>
+                                        </span>
+                                    </span>
+                                    <span class="slds-visual-picker__body">
+                                        <span class="slds-text-heading_small">{price.metadata.subtitle}</span>
+                                        <span class="slds-text-title">{price.metadata.description}</span>
+                                    </span>
+                                    <span class="slds-icon_container slds-visual-picker__text-check">
+                                        <svg class="slds-icon slds-icon-text-check slds-icon_x-small" aria-hidden="true">
+                                            <use
+                                                xlink:href="https://campmany.my.salesforce.com/_slds/icons/utility-sprite/svg/symbols.svg#check"
+                                            ></use>
+                                        </svg>
+                                    </span>
+                                </label>
+                            </div>
+                        </template>
+                    </div>
+                </fieldset>
+            </div>
+        </template>
+
+        <div class="slds-clearfix slds-var-p-vertical_small slds-var-p-horizontal_x-small">
+            <div class="slds-float_right">
+                <lightning-button
+                    variant="brand"
+                    label="Seguir"
+                    title="Seguir"
+                    name="next"
+                    onclick={handleClick}
+                    disabled={preventNext}
+                ></lightning-button>
+            </div>
+
+            <div class="slds-float_left"></div>
+        </div>
+    </div>
+</template>

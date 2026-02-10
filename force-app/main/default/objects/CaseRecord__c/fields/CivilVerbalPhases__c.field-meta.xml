@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>CivilVerbalPhases__c</fullName>
+    <label>Fases civil verbal</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Estudio</fullName>
+                <default>false</default>
+                <label>Estudio</label>
+            </value>
+            <value>
+                <fullName>Presentación demanda</fullName>
+                <default>false</default>
+                <label>Presentación demanda</label>
+            </value>
+            <value>
+                <fullName>Admisión</fullName>
+                <default>false</default>
+                <label>Admisión</label>
+            </value>
+            <value>
+                <fullName>Contestación demanda</fullName>
+                <default>false</default>
+                <label>Contestación demanda</label>
+            </value>
+            <value>
+                <fullName>Juicio</fullName>
+                <default>false</default>
+                <label>Juicio</label>
+            </value>
+            <value>
+                <fullName>Sentencia</fullName>
+                <default>false</default>
+                <label>Sentencia</label>
+            </value>
+            <value>
+                <fullName>Recurso apelación</fullName>
+                <default>false</default>
+                <label>Recurso apelación</label>
+            </value>
+            <value>
+                <fullName>Impugnación recurso apelación</fullName>
+                <default>false</default>
+                <label>Impugnación recurso apelación</label>
+            </value>
+            <value>
+                <fullName>Sentencia audiencia provincial</fullName>
+                <default>false</default>
+                <label>Sentencia audiencia provincial</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

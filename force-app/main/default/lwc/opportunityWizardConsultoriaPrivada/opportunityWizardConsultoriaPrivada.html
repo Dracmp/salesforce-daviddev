@@ -1,0 +1,82 @@
+<template>
+    <lightning-layout multiple-rows horizontal-align="center">
+        <template for:each={plans} for:item="plan">
+            <lightning-layout-item size="4" key={plan.productName}>
+                <div class="ca-plan-container">
+                    <lightning-layout multiple-rows>
+                        <lightning-layout-item size="12">
+                            <div class="ca-plan">{plan.productName}</div>
+                        </lightning-layout-item>
+                        <lightning-layout-item size="12">
+                            <div class="ca-price">{plan.price}€/mes</div>
+                        </lightning-layout-item>
+                        <lightning-layout-item size="12">
+                            <div class="ca-button-plan">
+                                <lightning-button
+                                    label="Seleccionar"
+                                    data-name="plan"
+                                    data-pricebook-id={plan.pricebookId}
+                                    data-pricebook-entry-id={plan.pricebookEntryId}
+                                    data-price={plan.price}
+                                    onclick={handleClick}
+                                ></lightning-button>
+                            </div>
+                        </lightning-layout-item>
+                    </lightning-layout>
+                </div>
+            </lightning-layout-item>
+        </template>
+    </lightning-layout>
+    <lightning-record-edit-form
+        object-api-name="Opportunity"
+        onerror={handleError}
+        onsuccess={handleSuccess}
+        record-id={opportunityId}
+        onload={handleLoad}
+    >
+        <lightning-layout multiple-rows>
+            <lightning-layout-item class="slds-p-horizontal_xx-small" flexibility="grow">
+                <lightning-input
+                    type="text"
+                    label="¿De qué documentación dispones respecto a la consulta?"
+                    data-name="documentation"
+                    value={documentation}
+                    onchange={handleChange}
+                ></lightning-input>
+            </lightning-layout-item>
+            <template if:true={inPersonAvailable}>
+                <lightning-layout-item flexibility="shrink">
+                    <div class="slds-clearfix">
+                        <div class="slds-float_right">
+                            <div class="slds-form-element slds-form-element_stacked">
+                                <label class="slds-form-element__label">Cita</label>
+                                <div class="slds-form-element__control">
+                                    <label class="slds-checkbox_toggle slds-grid">
+                                        <input type="checkbox" lwc:ref="appointment" />
+                                        <span class="slds-checkbox_faux_container">
+                                            <span class="slds-checkbox_faux"></span>
+                                            <span class="slds-checkbox_on">Presencial</span>
+                                            <span class="slds-checkbox_off">Telemática</span>
+                                        </span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </lightning-layout-item>
+            </template>
+            <lightning-layout-item class="slds-p-horizontal_xx-small" size="12">
+                <label class="slds-form-element__label"
+                    >¿Qué dudas principales tiene el cliente? ¿Qué pretendes solucionar con la contratación del servicio?</label
+                >
+                <lightning-input-field
+                    variant="label-hidden"
+                    field-name="Motivo_Contrataci_n__c"
+                    data-name="motivoContratacion"
+                    onchange={handleChange}
+                >
+                </lightning-input-field>
+            </lightning-layout-item>
+        </lightning-layout>
+    </lightning-record-edit-form>
+</template>

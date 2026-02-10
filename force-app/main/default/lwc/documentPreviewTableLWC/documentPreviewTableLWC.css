@@ -1,0 +1,157 @@
+.slds-table {
+    table-layout: fixed;
+    width: 100%;
+    border: 1px solid #dddbda;
+    text-overflow: ellipsis;
+    overflow: hidden;
+
+}
+
+.slds-table th {
+    border-bottom: none;
+}
+
+.slds-table td {
+    border-bottom: none;
+    vertical-align: middle;
+    padding: 0.5rem;
+    text-overflow: ellipsis;
+    overflow: hidden;
+
+}
+
+.document-link {
+    color: #0070d2;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.document-link:hover {
+    text-decoration: underline;
+}
+
+.validated {
+    color: green;
+    font-weight: 600;
+}
+
+.rejected {
+    color: red;
+    font-weight: 600;
+}
+
+.pending {
+    color: orange;
+    font-weight: 600;
+}
+
+.slds-scrollable_y {
+    border-radius: 0.25rem;
+}
+
+
+.slds-table td {
+    text-align: left;
+    vertical-align: middle;
+}
+
+.document-link {
+    color: #c9563d;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.document-link:hover {
+    text-decoration: none;
+}
+
+.validated {
+    color: green;
+    min-width: 50px;
+}
+
+.rejected {
+    color: red;
+    min-width: 50px;
+}
+
+.pending {
+    color: orange;
+    min-width: 50px;
+}
+
+.unknown-status {
+    color: gray;
+    min-width: 50px;
+}
+
+.escrito-table {
+    margin-bottom: 20px;
+}
+
+.medical-table {
+    margin-bottom: 20px;
+}
+
+.tipo-documento-column {
+    min-width: 200px;
+}
+
+.col-nombre-doc {
+    width: 60%;
+}
+
+.estado-column {
+    min-width: 150px;
+}
+
+.document-table-header {
+    font-size: 1.15rem;
+    font-weight: bold;
+    margin-bottom: 10px;
+    margin-top: 20px;
+    color: #333;
+}
+
+.no-documents-message {
+    color: #555;
+    font-size: 16px;
+    font-style: italic;
+    text-align: center;
+    margin-top: 10px;
+}
+
+.col-tipo-doc {
+    width: 52%;
+}
+
+.col-f-doc,
+.col-f-subida {
+    width: 10%;
+}
+
+.col-estado {
+    width: 20%;
+}
+.col-url {
+    width: 8%;
+}
+
+.doc-desc {
+    display: block;
+    white-space: normal;
+    overflow: visible;
+    text-overflow: unset;
+    font-size: 0.85rem;
+    color: #000;
+    margin-top: 0.25rem;
+    line-height: 1.2;
+}
+
+.doc-desc {
+    display: block;
+    white-space: normal;
+    color: #000;
+    font-size: 0.75rem;
+    margin-top: 5px;
+}

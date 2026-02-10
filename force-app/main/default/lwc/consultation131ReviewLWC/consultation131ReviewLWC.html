@@ -1,0 +1,196 @@
+<template>
+    <lightning-card title="Revisar Consulta 1-3-1" icon-name="standard:question_feed">
+        <div class="slds-var-m-around_medium">
+            <template if:true={showMainForm}>
+                <lightning-layout multiple-rows>
+                    <lightning-layout-item size="12" padding="around-small">
+                        <lightning-textarea name="consulta" label="Explicación de la consulta o duda" value={consulta}
+                            disabled>
+                        </lightning-textarea>
+                    </lightning-layout-item>
+                    <lightning-layout-item size="12" padding="around-small">
+                        <lightning-textarea name="solucion1" label="Primera posible solución propuesta"
+                            value={solucion1} disabled={isEditable1} onchange={handleInputChange}>
+                        </lightning-textarea>
+                        <br>
+                        <lightning-button-icon icon-name="utility:edit" alternative-text="Editar" onclick={toggleEdit1}
+                            class="slds-m-top_medium slds-p-top_small">
+                        </lightning-button-icon>
+                    </lightning-layout-item>
+                </lightning-layout>
+
+                <lightning-layout multiple-rows>
+                    <lightning-layout-item size="12" padding="around-small">
+                        <lightning-textarea name="solucion2" label="Segunda posible solución propuesta"
+                            value={solucion2} disabled={isEditable2} onchange={handleInputChange}>
+                        </lightning-textarea>
+                        <br>
+                        <lightning-button-icon icon-name="utility:edit" alternative-text="Editar" onclick={toggleEdit2}
+                            class="slds-m-top_medium slds-p-top_small">
+                        </lightning-button-icon>
+                    </lightning-layout-item>
+                    <lightning-layout-item size="12" padding="around-small">
+                        <lightning-textarea name="solucion3" label="Tercera posible solución propuesta"
+                            value={solucion3} disabled={isEditable3} onchange={handleInputChange}>
+                        </lightning-textarea>
+                        <br>
+                        <lightning-button-icon icon-name="utility:edit" alternative-text="Editar" onclick={toggleEdit3}
+                            class="slds-m-top_medium slds-p-top_small">
+                        </lightning-button-icon>
+                    </lightning-layout-item>
+                </lightning-layout>
+
+                <lightning-layout multiple-rows>
+                    <lightning-layout-item size="6" padding="around-small">
+                        <lightning-input name="posibleSolucion" label="Solución posible seleccionada por el usuario"
+                            value={posibleSolucionCorrecta} disabled>
+                        </lightning-input>
+
+                    </lightning-layout-item>
+                    <lightning-layout-item size="6" padding="around-small">
+                        <lightning-combobox name="solucionCorrecta" label="Seleccione la solución correcta"
+                            value={solucionPicklistOptionCorrecta} placeholder="Seleccione una opción"
+                            options={solucionOptions} onchange={handleCorrectSolutionChange}
+                            disabled={isEditablePicklist} required>
+                        </lightning-combobox>
+                    </lightning-layout-item>
+                </lightning-layout>
+
+                <lightning-layout multiple-rows if:true={showCustomSolutionField}>
+                    <lightning-layout-item size="12" padding="around-small">
+                        <lightning-textarea name="customSolution" label="Escriba la solución correcta"
+                            value={customSolution} onchange={handleInputChange} required>
+                        </lightning-textarea>
+                    </lightning-layout-item>
+                </lightning-layout>
+            </template>
+
+            <lightning-layout if:true={showResponsibleCheckbox} multiple-rows>
+                <lightning-layout-item size="12" padding="around-small">
+                    <lightning-input type="checkbox" label="¿Es necesario cambiar de responsable?"
+                        checked={changeResponsible} onchange={handleResponsibleChange}>
+                    </lightning-input>
+                </lightning-layout-item>
+            </lightning-layout>
+
+            <lightning-layout if:true={showKnowledgeCheckbox} multiple-rows>
+                <lightning-layout-item size="12" padding="around-small">
+                    <lightning-input type="checkbox" label="¿Esta consulta ya estaba en Knowledge?"
+                        checked={knowledgeExist} onchange={handleKnowledgeChange}>
+                    </lightning-input>
+                </lightning-layout-item>
+            </lightning-layout>
+
+            <template if:true={changeResponsible}>
+                <lightning-record-picker label="Users" placeholder="Buscar Usuarios..." object-api-name="User"
+                    value={newResponsibleId} onchange={handleNewResponsible}>
+                </lightning-record-picker>
+                <div if:false={showButtons} class="slds-grid slds-grid_align-spread slds-m-top_large">
+                    <div class="slds-col_bump-left">
+                        <lightning-button label="Atras" onclick={backStep}
+                            class="slds-m-right_small"></lightning-button>
+                        <lightning-button label="Enviar Consulta" onclick={handleSaveNewResponsible}
+                            variant="brand"></lightning-button>
+                    </div>
+                </div>
+            </template>
+
+
+            <template if:true={knowledgeExist}>
+                <div class="slds-var-m-around_medium">
+                    <lightning-record-picker label="Articulos" placeholder="Buscar Articulos..."
+                        object-api-name="Knowledge__kav" value={articleId} onchange={handleAddKnowledge}
+                        disabled={articleSelected}>
+                    </lightning-record-picker>
+
+                    <div if:false={showButtons} class="slds-grid slds-grid_align-spread slds-m-top_large">
+                        <div class="slds-col_bump-left">
+                            <lightning-button label="Atras" onclick={backStepKnowledge}
+                                class="slds-m-right_small"></lightning-button>
+                            <lightning-button label="Añadir Articulo a la Respuesta" onclick={handleSaveKnowledge}
+                                variant="brand"></lightning-button>
+                        </div>
+                    </div>
+                </div>
+            </template>
+
+            <!-- REVIEW PART-->
+            <template if:true={isCalificationStep}>
+                <div class="slds-m-top_large">
+                    <p class="slds-text-align_center slds-m-bottom_small">
+                        Por favor, califica la consulta realizada.
+                    </p>
+                    <div class="star-rating slds-m-top_large slds-grid slds-grid_align-center">
+                        <template for:each={stars} for:item="star">
+                            <svg key={star.id} class={star.class} data-index={star.id} onclick={handleStarClick}
+                                onmouseover={handleStarHover} onmouseout={handleStarMouseOut}
+                                xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="32" height="32"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <polygon
+                                    points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2">
+                                </polygon>
+                            </svg>
+                        </template>
+                    </div>
+                    <template if:true={isRatingRequired}>
+                        <p class="slds-text-color_error slds-text-align_center">¡Es necesario seleccionar una
+                            calificación!</p>
+                    </template>
+                </div>
+            </template>
+
+            <!-- KNOWLEDGE PART-->
+            <template if:true={isKnowledgeStep}>
+                <div class="slds-m-top_large">
+                    <lightning-input type="checkbox" label="¿Quieres añadir esta consulta a Knowledge?"
+                        checked={addToKnowledge} onchange={handleAddToKnowledge}>
+                    </lightning-input>
+
+                    <template if:true={addToKnowledge}>
+                        <lightning-input label="Título del artículo" value={articleTitle} onchange={handleTitleChange}
+                            required>
+                        </lightning-input>
+                    </template>
+                </div>
+            </template>
+
+            <!--NULL PART-->
+            <template if:true={isNullOption}>
+                <lightning-layout multiple-rows>
+                    <lightning-layout-item size="12" padding="around-small">
+                        <lightning-textarea name="nullSolution" label="Explica brevemente por que esta consulta no es valida."
+                            value={nullSolution} onchange={handleNullSolutionChange} required>
+                        </lightning-textarea>
+                    </lightning-layout-item>
+                </lightning-layout>
+                <div class="slds-grid slds-grid_align-spread slds-m-top_large">
+                    <div class="slds-col_bump-left">
+                        <lightning-button label="Atras" onclick={backStepNull}
+                            class="slds-m-right_small"></lightning-button>
+                        <lightning-button label="Cerrar Consulta" onclick={handleSaveNullOption}
+                            variant="brand"></lightning-button>
+                    </div>
+                </div>
+            </template>
+
+            <lightning-spinner if:true={isLoading} alternative-text="Cargando..."></lightning-spinner>
+            <div if:true={showButtons} class="slds-grid slds-grid_align-spread slds-m-top_large">
+                <div class="slds-col_bump-left">
+                    <lightning-button if:false={isKnowledgeStep} label="Cancelar" onclick={closeModal} class="slds-m-right_small"></lightning-button>
+                    <lightning-button if:true={showBackButton} label="Atras" onclick={backStep}
+                        class="slds-m-right_small"></lightning-button>
+                    <lightning-button if:true={showMainForm} label="Aceptar y Calificar Consulta" onclick={handleCalification}
+                        variant="brand"></lightning-button>
+                    <lightning-button if:true={isCalificationStep} label="Calificar y Continuar " onclick={handleSave}
+                        variant="brand"></lightning-button>
+                    <lightning-button if:true={isKnowledgeStep} label="No Crear Artículo y Cerrar" onclick={closeModal}
+                        class="slds-m-right_small"></lightning-button>
+                    <lightning-button if:true={isKnowledgeStep} label="Crear artículo y cerrar"
+                        onclick={handleCreateArticleAndClose} variant="brand">
+                    </lightning-button>
+                </div>
+            </div>
+        </div>
+    </lightning-card>
+</template>

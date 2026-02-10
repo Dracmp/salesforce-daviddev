@@ -1,0 +1,325 @@
+.showcount{
+    width: auto;
+    margin: 0 auto;
+    font-size: 88%;
+    text-align: right;
+    line-height: 1.4em;
+    position: relative;
+}
+.sickness-results-secondary{	
+    margin: 0 auto 1rem;
+}
+.sickness-results-main label{	
+    font-size: 1rem;		
+    font-weight: 600;		
+    color: #ad7264;
+}
+.sickness-results-secondary label{	
+    font-size: 1rem;		
+    font-weight: 600;		
+    color: #ad7264;
+}
+.sickness-results label{
+    font-size: 1rem;	
+    font-weight: 600;
+    color: #ad7264;
+}
+h3.sickness-main{		
+    margin: 1rem auto 0;
+}
+h3.sickness-secondary{		
+    margin: .5rem auto 0;
+}
+h3.sickness-notfound{		
+    margin: .5rem auto 0;
+}
+.sickness-main-choice{
+    text-indent: .5rem;		
+    margin-top: .5rem;
+}
+.sickness-secondary-choice{
+    text-indent: .5rem;		
+    margin-top: .5rem;
+    margin-bottom: 1.5rem;
+}
+.sickness-notfound-choice{
+    text-indent: .5rem;		
+    margin-top: .5rem;
+    margin-bottom: 1.5rem;
+}  
+.ca-question-container.sickness-cause{		
+    margin-top: 1rem;	
+    padding-top: 1.5rem;		
+    border-top: 1px solid #eaeaea;
+}
+.sickness-container{
+    padding: 0 1rem 1rem;
+    border-radius: .5rem;
+    margin-left: 1rem;
+    padding-left: 2rem;
+}
+lightning-icon.sickness-delete{
+    margin-bottom: .15rem;
+}
+.slds-input-has-icon .slds-input__icon{
+    margin-top:-.4375rem!important;
+}
+.slds-visual-picker{
+    width: 43%;
+    margin-right: var(--lwc-spacingMedium, 1rem);
+    margin-bottom: var(--lwc-spacingMedium, 1rem);
+    margin-left: 0!important;
+}
+.slds-listbox-item{
+    cursor:pointer;
+}
+.slds-listbox-item.selected .slds-pill{
+    background: #c9563bb8;
+    border: none;
+    color: #ffffff;
+}
+
+.slds-pill {
+    border: 1px solid #cacaca;
+    border-radius: .35rem;
+    width: fit-content;
+    height: 40px;
+    padding: 0 .5rem;
+    display: flex;
+    gap: .25rem;
+    font-family: 'Source Sans 3', Arial, sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+svg.disease-icons {
+    display: none;
+}
+
+.slds-listbox-item.selected .disease-icons {
+    fill: #fff;
+}
+
+.slds-listbox-item.selected .li-selection-group-disease-pill-label {
+    color: #fff;
+}
+
+.slds-listbox-item.selected .li-selection-group-disease-pill-remove svg {
+    fill: #fff;
+}
+
+.sickness-cause-fieldset, .work-fieldset {
+    width: 100%;
+    margin: 2rem auto 3rem;
+}
+
+.slds-dropdown-trigger_click .slds-dropdown{
+    display: block;
+}
+
+.work-icons {
+    width: 20px;
+}
+
+.slds-text-heading_small{
+    align-content: center;
+}
+
+.slds-listbox_selection-group{
+    margin-bottom: 10px;
+    height: unset !important;
+}
+
+.disease-icons{
+    width: 24px;
+}
+
+.ca-question-container.sickness-cause{
+    margin-top: 0px!important;
+}
+
+.slds-listbox_horizontal{
+    display: ruby;
+}
+
+.element-disease {
+    margin: 1rem auto 1.5rem;
+}
+
+/* Elementos */
+
+.first-container-disease {
+    padding: 0;
+}
+.ca-question-container {
+    padding: 0;
+    margin: 2rem auto 1.5rem;
+    text-align: left;
+}
+
+.custom-text-heading-small {
+    font-size: 1.15rem;
+    margin: 0 auto 1rem;
+    font-weight: 500;
+    font-family: 'Quicksand', Arial, sans-serif;
+}
+
+label .custom-text-heading-small {
+    font-weight: 400;
+}
+
+.selection-group-disease {
+    margin: 1rem auto;
+    padding: 0;
+    width: 100%;
+}
+
+.dropdown-disease .slds-dropdown {
+    display: block;
+    border: none !important;
+    margin-top: 1rem;
+    padding: 1rem;
+    box-shadow: 0 0 10px #ededed;
+}
+
+.disease-listbox-span-text {
+    font-size: 1.05rem;
+    padding: .25rem;
+}
+
+.sickness-cause-title {
+    font-size: 1.15rem;
+    margin: 1.5rem auto 1rem;
+    font-weight: 600;
+}
+
+h2.text-title-principal {
+    font-size: .8rem;
+    font-family: 'Quicksand', Arial, sans-serif;
+    margin: .5rem auto;
+    padding: .5rem;
+    text-align: center;
+}
+
+h2.custom-text-heading-small.sickness-cause-title {
+    font-size: 1.15rem;
+    margin: 1.5rem auto 1rem;
+    font-weight: 600;
+}
+
+.sickness-cause-first-container, .work-first-container {
+    display: flex;
+    flex-flow: row wrap;
+    max-width: 100%;
+    margin: 0 auto;
+    gap: 1rem;
+}
+
+.sickness-cause-second-container, .work-second-container {
+    display: flex;
+    flex-flow: row;
+    justify-content: center;
+    align-items: center;
+    flex: 1 1 calc(50% - 1rem);
+    padding: 0;
+    margin: 0;
+}
+
+.sickness-cause-span, .work-span {
+    display: flex;
+    flex-flow: row;
+    justify-content: center;
+    align-items: center;
+    gap: .35rem;
+    padding: 1.5rem 1rem;
+    border: 1px solid #efefef;
+    border-radius: .35rem;
+    cursor: pointer;
+    background: transparent;
+    box-shadow: none;
+}
+
+.work-span {
+    border: none;
+}
+
+.work-label {
+    border: 1px solid #efefef;
+    border-radius: .35rem;
+}
+
+.sickness-cause-span:hover, .work-label:hover {
+    border: 1px solid #fafafa !important;
+    background: #fafafa;
+}
+
+.sickness-cause-second-container label, .work-second-container label {
+    width: 100%;
+}
+
+.custom-speciality {
+    margin: 1.5rem auto;
+}
+
+span.custom-icon-contingency svg {
+    width: 40px;
+    height: 40px;
+}
+
+span.custom-icon-contingency {
+    flex: 0;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    max-height: 40px;
+}
+
+.work-selected {
+    background-color: #c9563d0f;
+    border: 2px solid #c9563d;
+    border-radius: .35rem;
+}
+
+.work-label.work-selected:hover {
+    background-color: #c9563d0f;
+    border: 2px solid #c9563d !important;
+    border-radius: .35rem;
+}
+
+@media screen and (max-width: 536px){
+    .sickness-delete{
+        margin-bottom: .10rem;
+    }
+    /*.ca-question-container {
+        text-align: center;
+    }*/
+    .custom-pill-contingency {
+        text-align: left;
+    }
+    .sickness-cause-title {
+        text-align: center;
+    }
+    .sickness-cause-title {
+    font-size: 1.15rem;
+    margin: 1rem auto 1rem;
+    font-weight: 600;
+}
+    .li-selection-group-disease {
+        padding: var(--lwc-spacingXxxSmall, 0.125rem) var(--lwc-spacingXxxSmall, 0.125rem) 0;
+        flex: 0 1 50%;
+        text-overflow: ellipsis;
+        overflow: hidden;
+    }
+}
+.dropdown-open{
+    visibility: visible!important;
+    opacity: 1!important;
+    display: block!important;
+    position: relative;
+}
+.dropdown-close{
+    display: none!important;
+}

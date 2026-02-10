@@ -1,0 +1,30 @@
+<template>
+    <article if:false={defaultvaloration} class="slds-card" style="background-color: #fafafa; box-shadow: none; margin-bottom: 10px;">
+        <div class="slds-card__body slds-card__body_inner ca-fixed-height" if:false={defaultvaloration}>
+            <div class="ca-question-container mobileTextCenter">
+                <h2 class="card-title">{LABELS.Title}</h2>
+                <h3 class="card-subtitle">{LABELS.Subtitle}</h3>
+                <h4 class="card-status">
+                    <lightning-icon icon-name="utility:warning" size="xx-small" class="yellowWarningIcon" if:true={warning}></lightning-icon>
+                    <lightning-icon icon-name="utility:warning" size="xx-small" class="redWarningIcon" if:true={error}></lightning-icon> 
+                    <lightning-icon icon-name="action:check" size="xx-small" class="validatedIcon" if:true={finished}></lightning-icon>
+                    {body}
+                </h4>
+            </div>
+            <div if:true={warningButton} class="slds-float_right mobilebuttonCenter" style="float: none !important; margin-top: 10px;">
+                <button style="font-size: 18px; font-weight: 600; background: linear-gradient(to right, #e28f7a, #ca573e); color: white; padding: 15px 30px; border: 0px; font-family: 'Quicksand', Arial, sans-serif; border-radius: .5rem;" 
+                    onclick={handlePendingClick}>Continuar <lightning-icon icon-name="utility:forward" alternative-text="Confirmar" title="Confirmar" variant="inverse" size="xx-small"></lightning-icon></button>
+            </div>
+            <div if:true={errorButton} class="slds-float_right mobilebuttonCenter" style="float: none !important; margin-top: 10px;">
+                <button style="font-size: 18px; font-weight: 600; background: linear-gradient(to right, #e28f7a, #ca573e); color: white; padding: 15px 30px; border: 0px; font-family: 'Quicksand', Arial, sans-serif; border-radius: .5rem;" 
+                onclick={handleErrorClick}>Solucionar <lightning-icon icon-name="utility:forward" alternative-text="Confirmar" title="Confirmar" variant="inverse" size="xx-small"></lightning-icon></button>
+            </div>
+        </div>
+    </article>
+
+    <article if:true={defaultvaloration} class="defaultCard" style="margin-left: auto; margin-right: auto;">
+        <div class="slds-card__body slds-card__body_inner" style="margin-bottom: 30px; text-align: center;">
+            <p style="font-family: 'Quicksand', Arial, sans-serif; font-size: 15px;">{LABELS.DefaultValoration}<strong>{LABELS.DefualtValorationStrong}</strong></p>
+        </div>
+    </article>
+</template>

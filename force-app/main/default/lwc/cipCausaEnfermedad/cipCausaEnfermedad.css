@@ -1,0 +1,84 @@
+.showcount {
+    width: auto;
+    margin: 0 auto;
+    font-size: 88%;
+    text-align: right;
+    line-height: 1.4em;
+    position: relative;
+}
+
+.sickness-results-secondary {	
+  margin: 0 auto 1rem;
+}
+
+.sickness-results-main label {	
+  font-size: 1rem;		
+  font-weight: 600;		
+  color: #ad7264;
+}
+
+.sickness-results-secondary label {	
+    font-size: 1rem;		
+    font-weight: 600;		
+    color: #ad7264;
+  }
+
+.sickness-results label {
+  font-size: 1rem;	
+  font-weight: 600;
+  color: #ad7264;
+}
+
+h3.sickness-main {		
+  margin: 1rem auto 0;
+}
+
+h3.sickness-secondary {		
+  margin: .5rem auto 0;
+}
+
+h3.sickness-notfound {		
+    margin: .5rem auto 0;
+  }
+
+.sickness-main-choice {
+  text-indent: .5rem;		
+  margin-top: .5rem;
+}
+
+.sickness-secondary-choice {
+  text-indent: .5rem;		
+  margin-top: .5rem;
+  margin-bottom: 1.5rem;
+}
+
+.sickness-notfound-choice {
+    text-indent: .5rem;		
+    margin-top: .5rem;
+    margin-bottom: 1.5rem;
+  }
+  
+
+.ca-question-container.sickness-cause {		
+  margin-top: 1rem;	
+  padding-top: 1.5rem;		
+  border-top: 1px solid #eaeaea;
+}
+
+.sickness-container {
+    padding: 0 1rem 1rem;
+    /*background: #f8f8f8;*/
+    border-radius: .5rem;
+    margin-left: 1rem;
+    padding-left: 2rem;
+}
+
+lightning-icon.sickness-delete {
+    margin-bottom: .15rem;
+}
+
+@media screen and (max-width: 768px) {
+    .sickness-delete {
+        margin-bottom: .10rem;
+    }
+  }

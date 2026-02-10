@@ -1,0 +1,142 @@
+h2.val-login-title {
+    font-family: 'Quicksand', Arial, sans-serif;
+    text-align: center;
+    font-size: 2.5rem;
+    font-weight: bold;
+}
+
+h4.val-login-subtitle {
+    color: #727272;
+    font-family: 'Source Sans 3', Arial, sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: .25rem;
+    text-align: center;
+    margin-bottom: 1rem;
+    margin-top: .35rem;
+}
+
+.val-login-subtext {
+    max-width: 100%;
+    text-align: center;
+}
+
+span.val-login-subtext-message {
+    font-size: 1rem;
+    font-family: 'Source Sans 3', Arial, sans-serif;
+    color: #383838;
+    font-weight: normal;
+    margin: 1rem auto;
+    padding: 1rem .5rem;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.val-login-input {
+    max-width: 80%;
+    margin: 0 auto;
+}
+
+.val-login-input .slds-input, .slds-input_faux {
+    padding-left: 3rem !important;
+}
+
+.val-login-input .slds-input {
+    font-weight: normal !important;
+    font-family: 'Source Sans 3', Arial, sans-serif !important;
+    font-size: 1.15rem !important;
+    color: #676464 !important;
+}
+
+.val-login-tips {
+    margin: 1rem auto;
+}
+
+.val-login-tips {
+    max-width: 65%;
+}
+
+.val-login-tips p, .val-login-tips li {
+    font-family: 'Source Sans 3', sans-serif !important;
+    letter-spacing: .15rem;
+    line-height: 1.15;
+    text-transform: uppercase;
+    color: #686868 !important;
+    font-weight: 600 !important;
+    font-size: .8rem !important;
+    padding: 0px;
+}
+
+.password-toggle {
+    width: 15px !important;  /* Increase icon size */
+    height: 15px !important;
+    padding: 5px !important;  /* Adjust padding */
+}
+
+.password-toggle lightning-icon {
+    transform: scale(1.1); /* Scale up icon */
+}
+
+@media screen and (max-width: 768px) {
+    .val-login-tips {
+        max-width: 80% !important;
+    }
+}
+
+.mobileFooter {
+    width: 80%;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+
+@media screen and (max-width: 600px) {
+
+    .mobilebuttonCenter {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .mobileTextCenter {
+        text-align: center;
+    }
+
+    .mobileTextCenter > h2 {
+        font-size: 30px;
+    }
+
+    .mobileInputContainer {
+        width: 80%;
+        display: block;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .mobileInputCenter {
+        
+    }
+
+    .mobileFooter {
+        width: 80%;
+        display: block;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .mobilePasswdText {
+        width: 75;
+        display: block;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+}
+
+.input-no-border {
+    --lwc-shadowButtonFocus: 0;
+    --lwc-borderWidthThin: 0;
+    --slds-c-input-shadow-focus: 0;
+    --sds-c-input-shadow-focus: 0;
+}

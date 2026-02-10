@@ -1,0 +1,98 @@
+<template>
+    <lightning-record-edit-form
+        object-api-name="Opportunity"
+        onerror={handleError}
+        onsuccess={handleSuccess}
+        record-id={opportunityId}
+        onload={handleLoad}
+    >
+        <lightning-layout multiple-rows class="fees-container">
+            <template for:each={configObj.fees} for:item="fee">
+                <lightning-layout-item key={fee.name} size="6" class="fee-name"> {fee.name} </lightning-layout-item>
+                <lightning-layout-item key={fee.name} size="6" class="fee-value"> {fee.value} </lightning-layout-item>
+            </template>
+        </lightning-layout>
+        <lightning-layout multiple-rows class="fees-container">
+            <lightning-layout-item flexibility="grow" class="slds-p-horizontal_xx-small">
+                <label class="slds-form-element__label">¿Fecha despido?</label>
+                <lightning-input-field variant="label-hidden" field-name="DissmisalDate__c" onchange={handleChange}>
+                </lightning-input-field>
+            </lightning-layout-item>
+            <lightning-layout-item flexibility="grow" class="slds-p-horizontal_xx-small">
+                <label class="slds-form-element__label">¿Fecha de contratación?</label>
+                <lightning-input-field variant="label-hidden" field-name="HiringDate__c" onchange={handleChange}> </lightning-input-field>
+            </lightning-layout-item>
+            <lightning-layout-item flexibility="grow" class="slds-p-horizontal_xx-small slds-is-relative">
+                <section
+                    aria-describedby="dialog-body-id-115"
+                    aria-labelledby="dialog-heading-id-1"
+                    class="slds-is-absolute slds-popover slds-popover_error slds-nubbin_bottom slds-hide ca-popover"
+                    role="dialog"
+                    lwc:ref="popover"
+                >
+                    <header class="slds-popover__header">
+                        <div class="slds-media slds-media_center slds-has-flexi-truncate">
+                            <div class="slds-media__figure">
+                                <span class="slds-icon_container slds-icon-utility-error">
+                                    <svg class="slds-icon slds-icon_x-small" aria-hidden="true">
+                                        <use xlink:href="/_slds/icons/utility-sprite/svg/symbols.svg#error"></use>
+                                    </svg>
+                                </span>
+                            </div>
+                            <div class="slds-media__body">
+                                <h2 class="slds-truncate slds-text-heading_medium" id="dialog-heading-id-1" title="We hit a snag.">
+                                    Fuera de plazo
+                                </h2>
+                            </div>
+                        </div>
+                    </header>
+                    <div class="slds-popover__body" id="dialog-body-id-115">
+                        <p>De acuerdo con la fecha de despido, el cliente está fuera de plazo.</p>
+                    </div>
+                </section>
+                <label class="slds-form-element__label">Fecha fine plazo</label>
+                <lightning-input-field variant="label-hidden" field-name="FinePlazo__c" lwc:ref="plazo" onchange={handleChange} read-only>
+                </lightning-input-field>
+            </lightning-layout-item>
+            <template if:true={inPersonAvailable}>
+                <lightning-layout-item flexibility="shrink">
+                    <div class="slds-clearfix">
+                        <div class="slds-float_right">
+                            <div class="slds-form-element slds-form-element_stacked">
+                                <label class="slds-form-element__label">Cita</label>
+                                <div class="slds-form-element__control">
+                                    <label class="slds-checkbox_toggle slds-grid">
+                                        <input type="checkbox" lwc:ref="appointment" />
+                                        <span class="slds-checkbox_faux_container">
+                                            <span class="slds-checkbox_faux"></span>
+                                            <span class="slds-checkbox_on">Presencial</span>
+                                            <span class="slds-checkbox_off">Telemática</span>
+                                        </span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </lightning-layout-item>
+            </template>
+        </lightning-layout>
+        <lightning-layout multiple-rows class="fees-container">
+            <lightning-layout-item size="6" class="slds-p-horizontal_xx-small">
+                <label class="slds-form-element__label">Tipo de despido</label>
+                <lightning-input-field variant="label-hidden" field-name="TipoDespidoBp5__c" onchange={handleChange}>
+                </lightning-input-field>
+            </lightning-layout-item>
+            <lightning-layout-item size="6" class="slds-p-horizontal_xx-small">
+                <label class="slds-form-element__label">Salario bruto anual</label>
+                <lightning-input-field variant="label-hidden" field-name="SalarioBruto__c" onchange={handleChange}> </lightning-input-field>
+            </lightning-layout-item>
+            <lightning-layout-item size="12" class="slds-p-horizontal_xx-small">
+                <label class="slds-form-element__label"
+                    >Explique brevemente la situación, confirmar que tiene la carta de despido y pedir contrato de trabajo</label
+                >
+                <lightning-input-field variant="label-hidden" field-name="Motivo_Contrataci_n__c" onchange={handleChange}>
+                </lightning-input-field>
+            </lightning-layout-item>
+        </lightning-layout>
+    </lightning-record-edit-form>
+</template>

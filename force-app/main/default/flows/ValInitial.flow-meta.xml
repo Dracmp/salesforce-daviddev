@@ -1,0 +1,572 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>ObtenerPlazoCarolina</name>
+        <label>ObtenerPlazo</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <actionName>WorkingDays.get1x2e2Add_working_days</actionName>
+        <actionType>externalService</actionType>
+        <connector>
+            <targetReference>Asignamos_EndDate_en_Valoracion_c</targetReference>
+        </connector>
+        <flowTransactionModel>Automatic</flowTransactionModel>
+        <inputParameters>
+            <name>key</name>
+            <value>
+                <stringValue>334A47D1-381B-137D-13CB-6968115E58B1</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>country_code</name>
+            <value>
+                <stringValue>ES</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>start_date</name>
+            <value>
+                <elementReference>NotifParseCarolina</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>increment</name>
+            <value>
+                <numberValue>30.0</numberValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>configuration</name>
+            <value>
+                <elementReference>Formula_CCAA</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>WorkingDays.get1x2e2Add_working_days</nameSegment>
+        <offset>0</offset>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </actionCalls>
+    <actionCalls>
+        <name>ObtenerPlazoMarta</name>
+        <label>ObtenerPlazo</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <actionName>WorkingDays.get1x2e2Add_working_days</actionName>
+        <actionType>externalService</actionType>
+        <connector>
+            <targetReference>Asignamos_EndDate_Marta_en_Valoracion_c</targetReference>
+        </connector>
+        <flowTransactionModel>Automatic</flowTransactionModel>
+        <inputParameters>
+            <name>key</name>
+            <value>
+                <stringValue>334A47D1-381B-137D-13CB-6968115E58B1</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>country_code</name>
+            <value>
+                <stringValue>ES</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>start_date</name>
+            <value>
+                <elementReference>NotifParseMarta</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>increment</name>
+            <value>
+                <numberValue>20.0</numberValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>configuration</name>
+            <value>
+                <elementReference>Formula_CCAA</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>WorkingDays.get1x2e2Add_working_days</nameSegment>
+        <offset>0</offset>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </actionCalls>
+    <apiVersion>64.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <name>Asignamos_EndDate_en_Valoracion_c</name>
+        <label>Asignamos EndDate en Valoracion__c</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>Get_Valoracion.EndDate__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>EndDataCarolina</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Show_Fine_Plazo</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Asignamos_EndDate_Marta_en_Valoracion_c</name>
+        <label>Asignamos EndDate en Valoracion__c</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>Get_Valoracion.EndDate__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>EndDateMarta</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Copy_1_of_Show_Fine_Plazo</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Initial_questions_completed</name>
+        <label>Initial questions completed</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>Get_Valoracion</assignToReference>
+            <operator>Assign</operator>
+        </assignmentItems>
+    </assignments>
+    <customProperties>
+        <name>ScreenProgressIndicator</name>
+        <value>
+            <stringValue>{&quot;location&quot;:&quot;top&quot;,&quot;type&quot;:&quot;simple&quot;}</stringValue>
+        </value>
+    </customProperties>
+    <decisions>
+        <name>BuyerPersonaAPI</name>
+        <label>BuyerPersona</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Initial_questions_completed</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Carolina_path</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Valoracion.BuyerPersona__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>persona_8</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Carolina_Screen</targetReference>
+            </connector>
+            <label>Carolina</label>
+        </rules>
+        <rules>
+            <name>Manuel_path</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Valoracion.BuyerPersona__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>persona_4</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <isGoTo>true</isGoTo>
+                <targetReference>Carolina_Screen</targetReference>
+            </connector>
+            <label>Manuel</label>
+        </rules>
+        <rules>
+            <name>Montse_path</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Valoracion.BuyerPersona__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>persona_9</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <isGoTo>true</isGoTo>
+                <targetReference>Carolina_Screen</targetReference>
+            </connector>
+            <label>Montse</label>
+        </rules>
+        <rules>
+            <name>Mauricio_path</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Valoracion.BuyerPersona__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>persona_11</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Mauricio_screen</targetReference>
+            </connector>
+            <label>Mauricio</label>
+        </rules>
+        <rules>
+            <name>Pablo_path</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Valoracion.BuyerPersona__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>persona_3</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Initial_questions_completed</targetReference>
+            </connector>
+            <label>Pablo</label>
+        </rules>
+        <rules>
+            <name>Marta_path</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Valoracion.BuyerPersona__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>persona_5</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Marta_screen</targetReference>
+            </connector>
+            <label>Marta</label>
+        </rules>
+        <rules>
+            <name>Encarna_path</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Valoracion.BuyerPersona__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <elementReference>Encarna_path</elementReference>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Initial_questions_completed</targetReference>
+            </connector>
+            <label>Encarna</label>
+        </rules>
+    </decisions>
+    <environments>Default</environments>
+    <formulas>
+        <name>EndDataCarolina</name>
+        <dataType>Date</dataType>
+        <expression>DATEVALUE({!ObtenerPlazoCarolina.200.result.endx5fdate})</expression>
+    </formulas>
+    <formulas>
+        <name>EndDateMarta</name>
+        <dataType>Date</dataType>
+        <expression>DATEVALUE({!ObtenerPlazoMarta.200.result.endx5fdate})</expression>
+    </formulas>
+    <formulas>
+        <name>Formula_CCAA</name>
+        <dataType>String</dataType>
+        <expression>CASE(
+  {!Get_Valoracion.Opportunity__r.Account.Province__pc},
+  &apos;01&apos;, &apos;ES-AN&apos;,
+  &apos;02&apos;, &apos;ES-CM&apos;,
+  &apos;03&apos;, &apos;ES-VC&apos;,
+  &apos;04&apos;, &apos;ES-AN&apos;,
+  &apos;05&apos;, &apos;ES-CL&apos;,
+  &apos;06&apos;, &apos;ES-EX&apos;,
+  &apos;07&apos;, &apos;ES-IB&apos;,
+  &apos;08&apos;, &apos;ES-CT&apos;,
+  &apos;09&apos;, &apos;ES-CL&apos;,
+  &apos;10&apos;, &apos;ES-EX&apos;,
+  &apos;11&apos;, &apos;ES-AN&apos;,
+  &apos;12&apos;, &apos;ES-VC&apos;,
+  &apos;13&apos;, &apos;ES-CM&apos;,
+  &apos;14&apos;, &apos;ES-AN&apos;,
+  &apos;15&apos;, &apos;ES-GA&apos;,
+  &apos;16&apos;, &apos;ES-CM&apos;,
+  &apos;17&apos;, &apos;ES-CT&apos;,
+  &apos;18&apos;, &apos;ES-AN&apos;,
+  &apos;19&apos;, &apos;ES-CM&apos;,
+  &apos;20&apos;, &apos;ES-PV&apos;,
+  &apos;21&apos;, &apos;ES-AN&apos;,
+  &apos;22&apos;, &apos;ES-AR&apos;,
+  &apos;23&apos;, &apos;ES-AN&apos;,
+  &apos;24&apos;, &apos;ES-CL&apos;,
+  &apos;25&apos;, &apos;ES-CT&apos;,
+  &apos;26&apos;, &apos;ES-RI&apos;,
+  &apos;27&apos;, &apos;ES-GA&apos;,
+  &apos;28&apos;, &apos;ES-MD&apos;,
+  &apos;29&apos;, &apos;ES-AN&apos;,
+  &apos;30&apos;, &apos;ES-MC&apos;,
+  &apos;31&apos;, &apos;ES-NC&apos;,
+  &apos;32&apos;, &apos;ES-GA&apos;,
+  &apos;33&apos;, &apos;ES-AS&apos;,
+  &apos;34&apos;, &apos;ES-CL&apos;,
+  &apos;35&apos;, &apos;ES-CN&apos;,
+  &apos;36&apos;, &apos;ES-GA&apos;,
+  &apos;37&apos;, &apos;ES-CL&apos;,
+  &apos;38&apos;, &apos;ES-CN&apos;,
+  &apos;39&apos;, &apos;ES-CB&apos;,
+  &apos;40&apos;, &apos;ES-CL&apos;,
+  &apos;41&apos;, &apos;ES-AN&apos;,
+  &apos;42&apos;, &apos;ES-CL&apos;,
+  &apos;43&apos;, &apos;ES-CT&apos;,
+  &apos;44&apos;, &apos;ES-AR&apos;,
+  &apos;45&apos;, &apos;ES-CM&apos;,
+  &apos;46&apos;, &apos;ES-VC&apos;,
+  &apos;47&apos;, &apos;ES-CL&apos;,
+  &apos;48&apos;, &apos;ES-PV&apos;,
+  &apos;49&apos;, &apos;ES-CL&apos;,
+  &apos;50&apos;, &apos;ES-AR&apos;,
+  &apos;51&apos;, &apos;ES-CE&apos;,
+  &apos;52&apos;, &apos;ES-ML&apos;,
+  &apos;ES-ES&apos;
+)</expression>
+    </formulas>
+    <formulas>
+        <name>NotifParseCarolina</name>
+        <dataType>String</dataType>
+        <expression>TEXT(YEAR({!notificationDate})) &amp; &quot;-&quot; &amp;
+RIGHT(&quot;0&quot; &amp; TEXT(MONTH({!notificationDate})), 2) &amp; &quot;-&quot; &amp;
+RIGHT(&quot;0&quot; &amp; TEXT(DAY({!notificationDate})), 2)</expression>
+    </formulas>
+    <formulas>
+        <name>NotifParseMarta</name>
+        <dataType>String</dataType>
+        <expression>TEXT(YEAR({!fecha_despido_input})) &amp; &quot;-&quot; &amp;
+RIGHT(&quot;0&quot; &amp; TEXT(MONTH({!fecha_despido_input})), 2) &amp; &quot;-&quot; &amp;
+RIGHT(&quot;0&quot; &amp; TEXT(DAY({!fecha_despido_input})), 2)</expression>
+    </formulas>
+    <interviewLabel>ValInitial {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>ValInitial</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>Flow</processType>
+    <recordLookups>
+        <name>Get_Valoracion</name>
+        <label>Get Valoración</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>BuyerPersonaAPI</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>recordId</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Valoracion__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <screens>
+        <name>Carolina_Screen</name>
+        <label>Carolina_Screen</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <connector>
+            <targetReference>ObtenerPlazoCarolina</targetReference>
+        </connector>
+        <fields>
+            <name>notificationDate</name>
+            <dataType>Date</dataType>
+            <fieldText>¿En qué fecha te han notificado la resolución?</fieldText>
+            <fieldType>InputField</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+            <validationRule>
+                <errorMessage>&lt;p&gt;La fecha no puede ser anterior a hace 35 días naturales.&lt;/p&gt;</errorMessage>
+                <formulaExpression>{!notificationDate} &gt;= (TODAY() - 35)</formulaExpression>
+            </validationRule>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <screens>
+        <name>Copy_1_of_Show_Fine_Plazo</name>
+        <label>Copy 1 of Show Fine Plazo</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>true</allowPause>
+        <connector>
+            <targetReference>Initial_questions_completed</targetReference>
+        </connector>
+        <fields>
+            <name>Copy_1_of_fineplazoscreen</name>
+            <fieldText>&lt;p&gt;{!ObtenerPlazoMarta.200.result.endx5fdate}&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
+        <name>Marta_screen</name>
+        <label>Marta_screen</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <connector>
+            <targetReference>ObtenerPlazoMarta</targetReference>
+        </connector>
+        <fields>
+            <name>fecha_despido_input</name>
+            <dataType>Date</dataType>
+            <fieldText>¿En qué fecha te han notificado el despido? (fecha de efectos)</fieldText>
+            <fieldType>InputField</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+            <validationRule>
+                <errorMessage>&lt;p&gt;La fecha de despido no puede ser superior a 30 días&lt;/p&gt;</errorMessage>
+                <formulaExpression>{!fecha_despido_input} &gt;= (TODAY() - 30)</formulaExpression>
+            </validationRule>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <screens>
+        <name>Mauricio_screen</name>
+        <label>Mauricio_screen</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <connector>
+            <targetReference>Initial_questions_completed</targetReference>
+        </connector>
+        <fields>
+            <name>AccidentDate</name>
+            <dataType>Date</dataType>
+            <fieldText>¿En qué fecha tuviste el accidente?</fieldText>
+            <fieldType>InputField</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <screens>
+        <name>Show_Fine_Plazo</name>
+        <label>Show Fine Plazo</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>true</allowPause>
+        <connector>
+            <targetReference>Initial_questions_completed</targetReference>
+        </connector>
+        <fields>
+            <name>fineplazoscreen</name>
+            <fieldText>&lt;p&gt;{!ObtenerPlazoCarolina.200.result.endx5fdate}&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Get_Valoracion</targetReference>
+        </connector>
+    </start>
+    <status>Draft</status>
+    <variables>
+        <name>EndDate</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <value>
+            <elementReference>ObtenerPlazoCarolina.200.result.endx5fdate</elementReference>
+        </value>
+    </variables>
+    <variables>
+        <name>FinePlazo</name>
+        <apexClass>ExternalService__WorkingDays_inlinex5fresponsex5f200</apexClass>
+        <dataType>Apex</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>true</isOutput>
+    </variables>
+    <variables>
+        <name>recordId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+</Flow>

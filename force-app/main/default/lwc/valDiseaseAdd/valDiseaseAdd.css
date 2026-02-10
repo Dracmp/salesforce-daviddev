@@ -1,0 +1,38 @@
+.mobileTextCenter {
+    text-align: center;
+}
+
+.mobilebuttonCenter {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mobileTextCenter > h2 {
+    font-size: 30px;
+}
+
+.slds-card {
+    width: 50%;
+}
+
+.yellowWarningIcon {
+    --sds-c-icon-color-foreground-default: #ffa019;
+    padding-right: 3px;
+}
+
+.redWarningIcon {
+    --sds-c-icon-color-foreground-default: #bf4242;
+    padding-right: 3px;
+}
+
+@media screen and (max-width: 750px) {
+
+    .slds-card {
+        width: 90%;
+    }
+
+    .mobileTextCenter > h2 {
+        font-size: 20px;
+    }
+}

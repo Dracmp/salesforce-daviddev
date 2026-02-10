@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Cobros_vencidos_recibos</fullName>
+    <columns>Lawyer__c</columns>
+    <columns>NAME</columns>
+    <columns>Account__c</columns>
+    <columns>PaymentAmount__c</columns>
+    <columns>PaymentMethod__c</columns>
+    <columns>Iban__c</columns>
+    <columns>ScheduledDate__c</columns>
+    <columns>Status__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Status__c</field>
+        <operation>equals</operation>
+        <value>01</value>
+    </filters>
+    <filters>
+        <field>ScheduledDate__c</field>
+        <operation>lessOrEqual</operation>
+        <value>TODAY</value>
+    </filters>
+    <filters>
+        <field>PaymentMethod__c</field>
+        <operation>equals</operation>
+        <value>02</value>
+    </filters>
+    <label>Cobros vencidos recibos</label>
+</ListView>

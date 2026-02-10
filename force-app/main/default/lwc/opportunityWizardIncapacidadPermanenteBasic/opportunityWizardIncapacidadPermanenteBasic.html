@@ -1,0 +1,309 @@
+<template>
+    <div data-page="1">
+        <lightning-layout>
+            <lightning-layout-item size="12" class="slds-p-horizontal_xx-small">
+                <lightning-combobox
+                    label="Buyer persona"
+                    data-name="persona"
+                    placeholder="Selecciona una opción"
+                    options={buyerPersonaOptions}
+                    onchange={handleChange}
+                    value={buyerPersona}
+                ></lightning-combobox>
+            </lightning-layout-item>
+        </lightning-layout>
+
+        <lightning-record-edit-form object-api-name="Opportunity" onerror={handleError} onsuccess={handleSuccess}>
+            <template lwc:if={isAntonioResto}>
+                <lightning-layout multiple-rows>
+                    <lightning-layout-item size="9">
+                        <lightning-layout multiple-rows>
+                            <lightning-layout-item size="6">
+                                <lightning-input-field variant="label-stacked" field-name="DissabiltyCause__c" onchange={handleChange}>
+                                </lightning-input-field>
+                            </lightning-layout-item>
+                            <lightning-layout-item size="3">
+                                <lightning-input-field variant="label-stacked" field-name="YearsWorked__c" onchange={handleChange}>
+                                </lightning-input-field>
+                            </lightning-layout-item>
+                            <lightning-layout-item size="3">
+                                <lightning-input-field variant="label-stacked" field-name="WorkedYearsLast10__c" onchange={handleChange}>
+                                </lightning-input-field>
+                            </lightning-layout-item>
+                            <lightning-layout-item size="6">
+                                <lightning-input-field variant="label-stacked" field-name="MainDisease__c" onchange={handleChange}>
+                                </lightning-input-field>
+                            </lightning-layout-item>
+                            <lightning-layout-item size="6">
+                                <lightning-input-field variant="label-stacked" field-name="UsualWork__c" onchange={handleChange}>
+                                </lightning-input-field>
+                            </lightning-layout-item>
+                            <lightning-layout-item size="6">
+                                <lightning-input-field
+                                    variant="label-stacked"
+                                    field-name="WorkingSituation__c"
+                                    onchange={handleChange}
+                                    data-name="workingSituation"
+                                >
+                                </lightning-input-field>
+                            </lightning-layout-item>
+                            <template lwc:if={isBajaMedica}>
+                                <lightning-layout-item size="6">
+                                    <lightning-input-field variant="label-stacked" field-name="FechaBajaMedica__c" onchange={handleChange}>
+                                    </lightning-input-field>
+                                </lightning-layout-item>
+                            </template>
+                        </lightning-layout>
+                    </lightning-layout-item>
+                    <lightning-layout-item size="3">
+                        <lightning-input-field variant="label-stacked" field-name="SStype__c" onchange={handleChange} data-name="ssType">
+                        </lightning-input-field>
+                    </lightning-layout-item>
+                </lightning-layout>
+            </template>
+            <template lwc:if={isPablo}>
+                <lightning-layout multiple-rows>
+                    <lightning-layout-item size="9">
+                        <lightning-layout multiple-rows>
+                            <lightning-layout-item size="6">
+                                <lightning-input-field variant="label-stacked" field-name="UsualWork__c" onchange={handleChange}>
+                                </lightning-input-field>
+                            </lightning-layout-item>
+                            <lightning-layout-item size="6">
+                                <lightning-input-field variant="label-stacked" field-name="DissabiltyCause__c" onchange={handleChange}>
+                                </lightning-input-field>
+                            </lightning-layout-item>
+                            <lightning-layout-item size="6">
+                                <lightning-input-field variant="label-stacked" field-name="ActualIPGrade__c" onchange={handleChange}>
+                                </lightning-input-field>
+                            </lightning-layout-item>
+                            <lightning-layout-item size="6">
+                                <lightning-input-field variant="label-stacked" field-name="MainDisease__c" onchange={handleChange}>
+                                </lightning-input-field>
+                            </lightning-layout-item>
+                            <lightning-layout-item size="6">
+                                <lightning-input-field
+                                    variant="label-stacked"
+                                    field-name="ImportePensionReconocido__c"
+                                    onchange={handleChange}
+                                ></lightning-input-field>
+                            </lightning-layout-item>
+                            <lightning-layout-item size="6">
+                                <lightning-input-field variant="label-stacked" field-name="NotificationDate__c" onchange={handleChange}>
+                                </lightning-input-field>
+                            </lightning-layout-item>
+                        </lightning-layout>
+                    </lightning-layout-item>
+                    <lightning-layout-item size="3">
+                        <lightning-input-field variant="label-stacked" field-name="SStype__c" onchange={handleChange}>
+                        </lightning-input-field>
+                    </lightning-layout-item>
+                </lightning-layout>
+            </template>
+            <template lwc:if={isManuel}>
+                <lightning-layout multiple-rows>
+                    <lightning-layout-item size="9">
+                        <lightning-layout multiple-rows>
+                            <lightning-layout-item size="4">
+                                <lightning-input-field variant="label-stacked" field-name="UsualWork__c" onchange={handleChange}>
+                                </lightning-input-field>
+                            </lightning-layout-item>
+                            <lightning-layout-item size="4">
+                                <lightning-input-field
+                                    variant="label-stacked"
+                                    field-name="NotificationDate__c"
+                                    data-name="notificationDate"
+                                    onchange={handleChange}
+                                >
+                                </lightning-input-field>
+                            </lightning-layout-item>
+                            <lightning-layout-item size="4">
+                                <lightning-input-field variant="label-stacked" field-name="FinePlazo__c" read-only> </lightning-input-field>
+                            </lightning-layout-item>
+                            <lightning-layout-item size="6">
+                                <lightning-input-field variant="label-stacked" field-name="OriginalIP__c" onchange={handleChange}>
+                                </lightning-input-field>
+                            </lightning-layout-item>
+                            <lightning-layout-item size="6">
+                                <lightning-input-field
+                                    variant="label-stacked"
+                                    field-name="ActualIPGrade__c"
+                                    onchange={handleChange}
+                                ></lightning-input-field>
+                            </lightning-layout-item>
+                            <lightning-layout-item size="6">
+                                <lightning-input-field variant="label-stacked" field-name="ImportePensionReconocido__c" onchange={handleChange}>
+                                </lightning-input-field>
+                            </lightning-layout-item>
+                            <lightning-layout-item size="6">
+                                <lightning-input-field variant="label-stacked" field-name="MainDisease__c" onchange={handleChange}>
+                                </lightning-input-field>
+                            </lightning-layout-item>
+                        </lightning-layout>
+                    </lightning-layout-item>
+                    <lightning-layout-item size="3">
+                        <lightning-input-field variant="label-stacked" field-name="SStype__c" onchange={handleChange}>
+                        </lightning-input-field>
+                    </lightning-layout-item>
+                </lightning-layout>
+            </template>
+            <template lwc:if={isCarolina}>
+                <lightning-layout multiple-rows>
+                    <lightning-layout-item size="9">
+                        <lightning-layout multiple-rows>
+                            <lightning-layout-item size="4">
+                                <lightning-input-field variant="label-stacked" field-name="UsualWork__c" onchange={handleChange}>
+                                </lightning-input-field>
+                            </lightning-layout-item>
+                            <lightning-layout-item size="4">
+                                <lightning-input-field
+                                    variant="label-stacked"
+                                    field-name="NotificationDate__c"
+                                    data-name="notificationDate"
+                                    onchange={handleChange}
+                                >
+                                </lightning-input-field>
+                            </lightning-layout-item>
+                            <lightning-layout-item size="4">
+                                <lightning-input-field variant="label-stacked" field-name="FinePlazo__c" read-only> </lightning-input-field>
+                            </lightning-layout-item>
+                            <lightning-layout-item size="4">
+                                <lightning-input-field
+                                    variant="label-stacked"
+                                    field-name="DissabiltyCause__c"
+                                    onchange={handleChange}
+                                ></lightning-input-field>
+                            </lightning-layout-item>
+                            <lightning-layout-item size="4">
+                                <lightning-input-field variant="label-stacked" field-name="YearsWorked__c" onchange={handleChange}>
+                                </lightning-input-field>
+                            </lightning-layout-item>
+                            <lightning-layout-item size="4">
+                                <lightning-input-field variant="label-stacked" field-name="WorkedYearsLast10__c" onchange={handleChange}>
+                                </lightning-input-field>
+                            </lightning-layout-item>
+                            <lightning-layout-item size="4">
+                                <lightning-input-field variant="label-stacked" field-name="MainDisease__c" onchange={handleChange}>
+                                </lightning-input-field>
+                            </lightning-layout-item>
+                            <lightning-layout-item size="4">
+                                <lightning-input-field
+                                    variant="label-stacked"
+                                    field-name="WorkingSituation__c"
+                                    onchange={handleChange}
+                                    data-name="workingSituation"
+                                >
+                                </lightning-input-field>
+                            </lightning-layout-item>
+                            <template lwc:if={isBajaMedica}>
+                                <lightning-layout-item size="4">
+                                    <lightning-input-field variant="label-stacked" field-name="FechaBajaMedica__c" onchange={handleChange}>
+                                    </lightning-input-field>
+                                </lightning-layout-item>
+                            </template>
+                        </lightning-layout>
+                    </lightning-layout-item>
+                    <lightning-layout-item size="3">
+                        <lightning-input-field variant="label-stacked" field-name="SStype__c" data-name="ssType" onchange={handleChange}>
+                        </lightning-input-field>
+                    </lightning-layout-item>
+                </lightning-layout>
+            </template>
+            <template lwc:if={isMontse}>
+                <lightning-layout multiple-rows>
+                    <lightning-layout-item size="9">
+                        <lightning-layout multiple-rows>
+                            <lightning-layout-item size="4">
+                                <lightning-input-field
+                                    variant="label-stacked"
+                                    field-name="ActualIPGrade__c"
+                                    onchange={handleChange}
+                                ></lightning-input-field>
+                            </lightning-layout-item>
+                            <lightning-layout-item size="4">
+                                <lightning-input-field
+                                    variant="label-stacked"
+                                    field-name="NotificationDate__c"
+                                    data-name="notificationDate"
+                                    onchange={handleChange}
+                                >
+                                </lightning-input-field>
+                            </lightning-layout-item>
+                            <lightning-layout-item size="4">
+                                <lightning-input-field variant="label-stacked" field-name="FinePlazo__c" read-only> </lightning-input-field>
+                            </lightning-layout-item>
+                            <lightning-layout-item size="6">
+                                <lightning-input-field variant="label-stacked" field-name="UsualWork__c" onchange={handleChange}>
+                                </lightning-input-field>
+                            </lightning-layout-item>
+                            <lightning-layout-item size="6">
+                                <lightning-input-field
+                                    variant="label-stacked"
+                                    field-name="ImportePensionReconocido__c"
+                                    onchange={handleChange}
+                                >
+                                </lightning-input-field>
+                            </lightning-layout-item>
+                            <lightning-layout-item size="6">
+                                <lightning-input-field variant="label-stacked" field-name="DissabiltyCause__c"></lightning-input-field>
+                            </lightning-layout-item>
+                            <lightning-layout-item size="6">
+                                <lightning-input-field variant="label-stacked" field-name="MainDisease__c"> </lightning-input-field>
+                            </lightning-layout-item>
+                        </lightning-layout>
+                    </lightning-layout-item>
+                    <lightning-layout-item size="3">
+                        <lightning-input-field variant="label-stacked" field-name="SStype__c"> </lightning-input-field>
+                    </lightning-layout-item>
+                </lightning-layout>
+            </template>
+            <template lwc:if={isMauricio}>
+                <lightning-layout multiple-rows>
+                    <lightning-layout-item size="9">
+                        <lightning-layout multiple-rows>
+                            <lightning-layout-item size="4">
+                                <lightning-input-field variant="label-stacked" field-name="UsualWork__c" onchange={handleChange}>
+                                </lightning-input-field>
+                            </lightning-layout-item>
+                            <lightning-layout-item size="4">
+                                <lightning-input-field variant="label-stacked" field-name="SalarioBruto__c" onchange={handleChange}>
+                                </lightning-input-field>
+                            </lightning-layout-item>
+                            <lightning-layout-item size="4">
+                                <lightning-input-field variant="label-stacked" field-name="FechaAccidenteIpBp11__c" onchange={handleChange}>
+                                </lightning-input-field>
+                            </lightning-layout-item>
+                            <lightning-layout-item size="4">
+                                <lightning-input-field variant="label-stacked" field-name="DissabiltyCause__c" onchange={handleChange}> </lightning-input-field>
+                            </lightning-layout-item>
+                            <lightning-layout-item size="4">
+                                <lightning-input-field variant="label-stacked" field-name="MainDisease__c" onchange={handleChange}></lightning-input-field>
+                            </lightning-layout-item>
+                            <lightning-layout-item size="2">
+                                <lightning-input-field variant="label-stacked" field-name="YearsWorked__c" onchange={handleChange}> </lightning-input-field>
+                            </lightning-layout-item>
+                            <lightning-layout-item size="2">
+                                <lightning-input-field variant="label-stacked" field-name="WorkedYearsLast10__c" onchange={handleChange}> </lightning-input-field>
+                            </lightning-layout-item>
+                            <lightning-layout-item size="4">
+                                <lightning-input-field variant="label-stacked" field-name="WorkingSituation__c" data-name="workingSituation" onchange={handleChange}> </lightning-input-field>
+                            </lightning-layout-item>
+                            <template lwc:if={isBajaMedica}>
+                                <lightning-layout-item size="4">
+                                    <lightning-input-field variant="label-stacked" field-name="ContingenciaBajaBp11__c" onchange={handleChange}> </lightning-input-field>
+                                </lightning-layout-item>
+                                <lightning-layout-item size="4">
+                                    <lightning-input-field variant="label-stacked" field-name="FechaBajaMedica__c" onchange={handleChange}>
+                                    </lightning-input-field>
+                                </lightning-layout-item>
+                            </template>
+                        </lightning-layout>
+                    </lightning-layout-item>
+                    <lightning-layout-item size="3">
+                        <lightning-input-field variant="label-stacked" field-name="SStype__c" onchange={handleChange}> </lightning-input-field>
+                    </lightning-layout-item>
+                </lightning-layout>
+            </template>
+        </lightning-record-edit-form>
+    </div>
+</template>

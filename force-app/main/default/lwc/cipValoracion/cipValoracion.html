@@ -1,0 +1,530 @@
+<template>
+    <article class="slds-card resultado">
+        <div class="slds-card__body slds-card__body_inner ca-fixed-height">
+            <template if:true={isClasesPasivasAntonioCarolinaMauricioOtros}>
+                <p>
+                    En caso de clases pasivas el cálculo es distinto del régimen ordinario de Seguridad Social, para hacer el cálculo debes
+                    hacerlo mediante esta web:
+                </p>
+                <p>
+                    <a>https://www.igae.pap.hacienda.gob.es/simula/inicio</a>
+                </p>
+                <p>Si tienes dudas de cómo efectuarlo te podemos ayudar si eres o te haces suscriptor Premium.</p>
+                <p>Con nuestro servicio de <strong>Premium tendrás las siguientes ventajas</strong></p>
+                <ul class="ca-valoracion-lista">
+                    <li>cálculo exacto de pensiones</li>
+                    <li>asesoramiento online ilimitado</li>
+                    <li>siempre el mismo abogado</li>
+                    <li>respuesta a todas tus consultas en menos de 24 horas</li>
+                    <li>descuentos en nuestros honorarios en caso de proceso</li>
+                    <li>acceso a una comunidad y a contenidos exclusivos</li>
+                </ul>
+            </template>
+            <template if:false={isClasesPasivasAntonioCarolinaMauricioOtros}>
+                <template if:true={interview.ValoracionAsesor__c}>
+                    <div>
+                        <template if:true={asesor.data}>
+                            <h2 class="ca-valoracion-header">
+                                <strong> ¡Gracias por utilizar nuestra calculadora! </strong>
+                            </h2>
+                            <!--
+                            <h2 class="ca-valoracion-header">
+                                Te va a llamar, <span class="ca-asesor-name">{asesor.data.FirstName}</span>, <span>{asesorTitle}</span> de
+                                Campmany Abogados, desde el teléfono <span class="ca-asesor-phone">{asesor.data.Phone}</span> para una
+                                valoración personalizada de tu incapacidad permanente en las próximas horas de forma gratuita.
+                            </h2>
+                            -->
+                            <h2 class="ca-valoracion-header">
+                                El siguiente paso para valorar tu caso es estudiar tu documentación.
+                                Hemos asignado a <span class="ca-asesor-name">{asesor.data.FirstName}</span>, para que te guíe en el proceso gratuito de valoración.
+                                Te acabamos de enviar un correo desde su email <span class="ca-asesor-phone">{asesor.data.Email}</span>, por favor, revisa tu correo {interview.Email__c}.
+                                Si no lo encuentras, revisa la carpeta de SPAM o llámanos al <span class="ca-asesor-phone">{asesor.data.Phone}</span>.
+                            </h2>
+                        </template>
+                        <p>
+                            Y aquí tienes los <strong>resultados finales</strong> del cálculo de tu posible pensión de incapacidad
+                            permanente, según grados.
+                        </p>
+                        <p>
+                            Los <strong>importes estimados</strong>, una vez hallada la base reguladora actualizada en tu caso concreto -de
+                            la que te hemos informado en la pantalla anterior-, son los siguientes:
+                        </p>
+                        <ul class="ca-valoracion-lista">
+                            <li>
+                                En caso de que te concedan una <strong>incapacidad permanente total</strong> para tu trabajo habitual de
+                                {interview.Profesion__c}, cobrarías una pensión de
+                                <lightning-formatted-number
+                                    value={importeIncapacidadTotal}
+                                    maximum-fraction-digits="2"
+                                ></lightning-formatted-number>
+                                €
+                                <template if:true={incapacidadTotalExcedida}>*</template>
+                                <template if:true={topeMinimoIncapacidadTotal}>*</template>
+                                &nbsp;al mes (el {percentByAge} de tu base reguladora).
+                            </li>
+                            <li>
+                                Si consideran que no puedes ejercer ningún tipo de trabajo y te otorgan una
+                                <strong> incapacidad permanente absoluta</strong>, te ingresarían
+                                <lightning-formatted-number
+                                    value={importeIncapacidadAbsoluta}
+                                    maximum-fraction-digits="2"
+                                ></lightning-formatted-number>
+                                €
+                                <template if:true={incapacidadAbsolutaExcedida}>*</template>
+                                <template if:true={showTableIncapacidadAbsoluta}>*</template>
+                                &nbsp;al mes (el 100 % de tu base reguladora).
+                            </li>
+                            <li>
+                                Y en el supuesto de necesitar, además, ayuda de terceras personas para las actividades más básicas de la
+                                vida diaria, te correspondería una pensión de <strong>gran invalidez</strong> valorada en
+                                <lightning-formatted-number
+                                    value={importeGranInvalidez}
+                                    maximum-fraction-digits="2"
+                                ></lightning-formatted-number>
+                                €
+                                <template if:true={incapacidadGranInvalidezExcedida}>*</template>
+                                <template if:true={showTableGranInvalidez}>*</template>
+                                &nbsp;(el 145 % de tu base reguladora más un complemento).
+                            </li>
+                        </ul>
+                        <p>
+                            Aprovechamos para informarte sobre nuestro servicio <strong>Premium</strong> con el que
+                            <strong> tendrás las siguientes ventajas</strong>:
+                        </p>
+                        <ul class="ca-valoracion-lista">
+                            <li>asesoramiento online ilimitado</li>
+                            <li>siempre el mismo abogado</li>
+                            <li>respuesta a todas tus consultas en menos de 24 horas</li>
+                            <li>descuentos en nuestros honorarios en caso de proceso</li>
+                            <li>acceso a una comunidad y a contenidos exclusivos</li>
+                        </ul>
+                        <template if:true={isCarolinaMontseManuel}>
+                            <p>
+                                Te informamos de que, si deseas recurrir, tienes un plazo de <strong>30 días hábiles</strong> -es decir,
+                                laborables, no naturales- a contar desde la fecha de notificación.
+                            </p>
+                            <template if:true={interview.Plazo__c}>
+                                <p>Según los datos facilitados, el <strong>último día</strong> para recurrir es:</p>
+                                <p class="ca-plazo">
+                                    <lightning-formatted-date-time
+                                        year="numeric"
+                                        month="numeric"
+                                        day="numeric"
+                                        value={interview.Plazo__c}
+                                    ></lightning-formatted-date-time>
+                                </p>
+                            </template>
+                            <template if:false={interview.Plazo__c}>
+                                <p>Según los datos facilitados, estás <strong>fuera de plazo</strong> para recurrir.</p>
+                            </template>
+                        </template>
+                        <template if:true={topeMaximoAplicado}>
+                            <p class="disclaimer">
+                                *Estas son las cuantías que te corresponden ya que, según tu base reguladora, sobrepasas la cantidad máxima
+                                permitida por el Estado.
+                            </p>
+                        </template>
+                        <template if:true={topeMinimoAplicado}>
+                            <p class="disclaimer">
+                                *Hemos detectado que, en tu caso, tu pensión no llega a la cantidad mínima asegurada por el Estado. En la
+                                siguiente tabla puedes ver las cuantías mínimas a las que podrías tener derecho.
+                            </p>
+                        </template>
+                        <template if:true={showTableIncapacidadTotal}>
+                            <table>
+                                <tr>
+                                    <th>Incapacidad Total</th>
+                                    <th>Cuantías mínimas mensuales</th>
+                                </tr>
+                                <template for:each={cuantiasMinimas.data.Total} for:item="cm">
+                                    <tr key={cm.Id}>
+                                        <td>{cm.MasterLabel}</td>
+                                        <td>
+                                            <lightning-formatted-number
+                                                value={cm.CuantiaMensual__c}
+                                                format-style="currency"
+                                                currency-code="EUR"
+                                            ></lightning-formatted-number>
+                                        </td>
+                                    </tr>
+                                </template>
+                            </table>
+                        </template>
+                        <template if:true={showTableIncapacidadTotalMayor65}>
+                            <table>
+                                <tr>
+                                    <th>Incapacidad Total</th>
+                                    <th>Cuantías mínimas mensuales</th>
+                                </tr>
+                                <template for:each={cuantiasMinimas.data.Absoluta} for:item="cm">
+                                    <tr key={cm.Id}>
+                                        <td>{cm.MasterLabel}</td>
+                                        <td>
+                                            <lightning-formatted-number
+                                                value={cm.CuantiaMensual__c}
+                                                format-style="currency"
+                                                currency-code="EUR"
+                                            ></lightning-formatted-number>
+                                        </td>
+                                    </tr>
+                                </template>
+                            </table>
+                        </template>
+                        <template if:true={showTableIncapacidadTotalDerivada}>
+                            <table>
+                                <tr>
+                                    <th>Incapacidad Total</th>
+                                    <th>Cuantías mínimas mensuales</th>
+                                </tr>
+                                <template for:each={cuantiasMinimas.data.TotalDerivada} for:item="cm">
+                                    <tr key={cm.Id}>
+                                        <td>{cm.MasterLabel}</td>
+                                        <td>
+                                            <lightning-formatted-number
+                                                value={cm.CuantiaMensual__c}
+                                                format-style="currency"
+                                                currency-code="EUR"
+                                            ></lightning-formatted-number>
+                                        </td>
+                                    </tr>
+                                </template>
+                            </table>
+                        </template>
+                        <template if:true={showTableIncapacidadAbsoluta}>
+                            <table>
+                                <tr>
+                                    <th>Incapacidad Absoluta</th>
+                                    <th>Cuantías mínimas mensuales</th>
+                                </tr>
+                                <template for:each={cuantiasMinimas.data.Absoluta} for:item="cm">
+                                    <tr key={cm.Id}>
+                                        <td>{cm.MasterLabel}</td>
+                                        <td>
+                                            <lightning-formatted-number
+                                                value={cm.CuantiaMensual__c}
+                                                format-style="currency"
+                                                currency-code="EUR"
+                                            ></lightning-formatted-number>
+                                        </td>
+                                    </tr>
+                                </template>
+                            </table>
+                        </template>
+                        <template if:true={showTableGranInvalidez}>
+                            <table>
+                                <tr>
+                                    <th>Gran Invalidez</th>
+                                    <th>Cuantías mínimas mensuales</th>
+                                </tr>
+                                <template for:each={cuantiasMinimas.data.GranInvalidez} for:item="cm">
+                                    <tr key={cm.Id}>
+                                        <td>{cm.MasterLabel}</td>
+                                        <td>
+                                            <lightning-formatted-number
+                                                value={cm.CuantiaMensual__c}
+                                                format-style="currency"
+                                                currency-code="EUR"
+                                            ></lightning-formatted-number>
+                                        </td>
+                                    </tr>
+                                </template>
+                            </table>
+                        </template>
+                    </div>
+                </template>
+                <template if:false={interview.ValoracionAsesor__c}>
+                    <div>
+                        <h2 class="ca-valoracion-header">
+                            Los <strong>importes estimados</strong>, una vez calculada la base reguladora aplicable en tu caso concreto
+                            -mediante la información que nos has facilitado-, son los siguientes:
+                        </h2>
+                        <ul class="ca-valoracion-lista">
+                            <li>
+                                En caso de que te concedan una <strong>incapacidad permanente total</strong> para tu trabajo habitual de
+                                {interview.Profesion__c}, cobrarías una pensión de
+                                <lightning-formatted-number
+                                    value={importeIncapacidadTotal}
+                                    maximum-fraction-digits="2"
+                                ></lightning-formatted-number>
+                                €
+                                <template if:true={incapacidadTotalExcedida}>*</template>
+                                <template if:true={topeMinimoIncapacidadTotal}>*</template>
+                                &nbsp;al mes (el {percentByAge} de tu base reguladora).
+                            </li>
+                            <li>
+                                Si consideran que no puedes ejercer ningún tipo de trabajo y te otorgan una
+                                <strong> incapacidad permanente absoluta</strong>, te ingresarían
+                                <lightning-formatted-number
+                                    value={importeIncapacidadAbsoluta}
+                                    maximum-fraction-digits="2"
+                                ></lightning-formatted-number>
+                                €
+                                <template if:true={incapacidadAbsolutaExcedida}>*</template>
+                                <template if:true={showTableIncapacidadAbsoluta}>*</template>
+                                &nbsp;al mes (el 100 % de tu base reguladora).
+                            </li>
+                            <li>
+                                Y en el supuesto de necesitar, además, ayuda de terceras personas para las actividades más básicas de la
+                                vida diaria, te correspondería una pensión de <strong>gran invalidez</strong> valorada en
+                                <lightning-formatted-number
+                                    value={importeGranInvalidez}
+                                    maximum-fraction-digits="2"
+                                ></lightning-formatted-number>
+                                €
+                                <template if:true={incapacidadGranInvalidezExcedida}>*</template>
+                                <template if:true={showTableGranInvalidez}>*</template>
+                                &nbsp;(el 145 % de tu base reguladora más un complemento).
+                            </li>
+                        </ul>
+                        <template if:true={topeMaximoAplicado}>
+                            <p class="disclaimer">
+                                *Hemos detectado que, según tu base reguladora, tu pensión sobrepasaría la cantidad máxima permitida por el
+                                Estado. Por ello, te informamos aquí del importe máximo que tendría tu pensión.
+                            </p>
+                        </template>
+                        <template if:true={topeMinimoAplicado}>
+                            <p class="disclaimer">
+                                *Hemos detectado que, en tu caso, tu pensión no llega a la cantidad mínima asegurada por el Estado. En la
+                                siguiente tabla puedes ver las cuantías mínimas a las que podrías tener derecho.
+                            </p>
+                        </template>
+                        <template if:true={showTableIncapacidadTotal}>
+                            <table>
+                                <tr>
+                                    <th>Incapacidad Total</th>
+                                    <th>Cuantías mínimas mensuales</th>
+                                </tr>
+                                <template for:each={cuantiasMinimas.data.Total} for:item="cm">
+                                    <tr key={cm.Id}>
+                                        <td>{cm.MasterLabel}</td>
+                                        <td>
+                                            <lightning-formatted-number
+                                                value={cm.CuantiaMensual__c}
+                                                format-style="currency"
+                                                currency-code="EUR"
+                                            ></lightning-formatted-number>
+                                        </td>
+                                    </tr>
+                                </template>
+                            </table>
+                        </template>
+                        <template if:true={showTableIncapacidadTotalMayor65}>
+                            <table>
+                                <tr>
+                                    <th>Incapacidad Total</th>
+                                    <th>Cuantías mínimas mensuales</th>
+                                </tr>
+                                <template for:each={cuantiasMinimas.data.Absoluta} for:item="cm">
+                                    <tr key={cm.Id}>
+                                        <td>{cm.MasterLabel}</td>
+                                        <td>
+                                            <lightning-formatted-number
+                                                value={cm.CuantiaMensual__c}
+                                                format-style="currency"
+                                                currency-code="EUR"
+                                            ></lightning-formatted-number>
+                                        </td>
+                                    </tr>
+                                </template>
+                            </table>
+                        </template>
+                        <template if:true={showTableIncapacidadTotalDerivada}>
+                            <table>
+                                <tr>
+                                    <th>Incapacidad Total</th>
+                                    <th>Cuantías mínimas mensuales</th>
+                                </tr>
+                                <template for:each={cuantiasMinimas.data.TotalDerivada} for:item="cm">
+                                    <tr key={cm.Id}>
+                                        <td>{cm.MasterLabel}</td>
+                                        <td>
+                                            <lightning-formatted-number
+                                                value={cm.CuantiaMensual__c}
+                                                format-style="currency"
+                                                currency-code="EUR"
+                                            ></lightning-formatted-number>
+                                        </td>
+                                    </tr>
+                                </template>
+                            </table>
+                        </template>
+                        <template if:true={showTableIncapacidadAbsoluta}>
+                            <table>
+                                <tr>
+                                    <th>Incapacidad Absoluta</th>
+                                    <th>Cuantías mínimas mensuales</th>
+                                </tr>
+                                <template for:each={cuantiasMinimas.data.Absoluta} for:item="cm">
+                                    <tr key={cm.Id}>
+                                        <td>{cm.MasterLabel}</td>
+                                        <td>
+                                            <lightning-formatted-number
+                                                value={cm.CuantiaMensual__c}
+                                                format-style="currency"
+                                                currency-code="EUR"
+                                            ></lightning-formatted-number>
+                                        </td>
+                                    </tr>
+                                </template>
+                            </table>
+                        </template>
+                        <template if:true={showTableGranInvalidez}>
+                            <table>
+                                <tr>
+                                    <th>Gran Invalidez</th>
+                                    <th>Cuantías mínimas mensuales</th>
+                                </tr>
+                                <template for:each={cuantiasMinimas.data.GranInvalidez} for:item="cm">
+                                    <tr key={cm.Id}>
+                                        <td>{cm.MasterLabel}</td>
+                                        <td>
+                                            <lightning-formatted-number
+                                                value={cm.CuantiaMensual__c}
+                                                format-style="currency"
+                                                currency-code="EUR"
+                                            ></lightning-formatted-number>
+                                        </td>
+                                    </tr>
+                                </template>
+                            </table>
+                        </template>
+                        <p>¡Ha sido un placer!</p>
+                        <p>Esperamos que el cálculo obtenido te sea de utilidad.</p>
+                    </div>
+                    <template if:true={isAntonioMauricio}>
+                        <p>
+                            Por último, te recordamos que para poder hacer un <strong>seguimiento de tu caso</strong> si decides solicitar
+                            la incapacidad, tienes a tu disposición nuestro servicio de <strong>Campmany Premium</strong>, que entre otras
+                            ventajas incluye:
+                        </p>
+                        <ul class="ca-valoracion-lista">
+                            <li>asesoramiento online ilimitado</li>
+                            <li>siempre el mismo abogado</li>
+                            <li>respuesta a todas tus consultas en menos de 24 horas</li>
+                            <li>descuentos en nuestros honorarios en caso de proceso</li>
+                            <li>acceso a una comunidad y a contenidos exclusivos</li>
+                        </ul>
+                    </template>
+                    <template if:true={isCarolina}>
+                        <p>
+                            Te informamos de que, si deseas recurrir, tienes un plazo de <strong>30 días hábiles</strong> -es decir,
+                            laborables, no naturales- a contar desde la fecha de notificación de la denegación de tu incapacidad.
+                        </p>
+                        <template if:true={interview.Plazo__c}>
+                            <p>Según los datos facilitados, el <strong>último día</strong> para recurrir es:</p>
+                            <p class="ca-plazo">
+                                <lightning-formatted-date-time
+                                    year="numeric"
+                                    month="numeric"
+                                    day="numeric"
+                                    value={interview.Plazo__c}
+                                ></lightning-formatted-date-time>
+                            </p>
+                        </template>
+                        <template if:false={interview.Plazo__c}>
+                            <p>Según los datos facilitados, estás <strong>fuera de plazo</strong> para recurrir.</p>
+                        </template>
+                        <p>
+                            Por último, te recordamos que para poder estudiar si es viable reclamar la incapacidad que te han denegado,
+                            puedes reservar una <strong>consulta privada</strong>
+                            <a href="https://www.campmanyabogados.com/consulta-privada" target="_blank">aquí</a> con uno de nuestros
+                            abogados, quien evaluará tu caso mediante videoconferencia para <strong>informarte de las opciones</strong> que
+                            tienes y de cuál sería el <strong>siguiente paso</strong>.
+                        </p>
+                    </template>
+                    <template if:true={isPabloMontse}>
+                        <template if:true={isMontse}>
+                            <p>
+                                Te informamos de que, si deseas recurrir, tienes un plazo de <strong>30 días hábiles</strong> -es decir,
+                                laborables, no naturales- a contar desde la fecha de notificación de la denegación de tu incapacidad.
+                            </p>
+                            <template if:true={interview.Plazo__c}>
+                                <p>Según los datos facilitados, el <strong>último día</strong> para recurrir es:</p>
+                                <p class="ca-plazo">
+                                    <lightning-formatted-date-time
+                                        year="numeric"
+                                        month="numeric"
+                                        day="numeric"
+                                        value={interview.Plazo__c}
+                                    ></lightning-formatted-date-time>
+                                </p>
+                            </template>
+                            <template if:false={interview.Plazo__c}>
+                                <p>Según los datos facilitados, estás <strong>fuera de plazo</strong> para recurrir.</p>
+                            </template>
+                        </template>
+                        <p>
+                            Por último, quizá te interese saber que hemos creado <strong>un servicio para proteger la pensión</strong> de
+                            las personas que están en tu situación. Se trata del <strong>Plan Pensionista</strong> de
+                            <strong>Campmany Premium</strong>, que entre otras ventajas incluye:
+                        </p>
+                        <ul class="ca-valoracion-lista">
+                            <li>preparación de tus revisiones de oficio*</li>
+                            <li>estudio de compatibilidad trabajo/incapacidad*</li>
+                            <li>asesoramiento online ilimitado</li>
+                            <li>siempre el mismo abogado</li>
+                            <li>respuesta a todas tus consultas en menos de 24 horas</li>
+                            <li>descuentos en nuestros honorarios en caso de proceso</li>
+                            <li>acceso a una comunidad y a contenidos exclusivos</li>
+                        </ul>
+                        <p>
+                            <strong>*(valorado en 249 € para no suscriptores).</strong>
+                        </p>
+                    </template>
+                    <template if:true={isManuel}>
+                        <p>
+                            Te informamos de que, si deseas recurrir, tienes un plazo de <strong>30 días hábiles</strong> -es decir,
+                            laborables, no naturales- a contar desde la fecha de notificación, o desde la fecha en la que conforme a la
+                            normativa se entiende se ha producido el silencio administrativo (si lo ha habido).
+                        </p>
+                        <template if:true={interview.Plazo__c}>
+                            <p>Según los datos facilitados, el <strong>último día</strong> para recurrir es:</p>
+                            <p class="ca-plazo">
+                                <lightning-formatted-date-time
+                                    year="numeric"
+                                    month="numeric"
+                                    day="numeric"
+                                    value={interview.Plazo__c}
+                                ></lightning-formatted-date-time>
+                            </p>
+                        </template>
+                        <template if:false={interview.Plazo__c}>
+                            <p>Según los datos facilitados, estás <strong>fuera de plazo</strong> para recurrir.</p>
+                        </template>
+                        <p>
+                            Y si quieres que te acompañemos en las diferentes etapas de tu recurso, te aconsejamos que te informes de
+                            nuestro servicio Campmany Premium, donde podrás disfrutar del asesoramiento continuado de uno de nuestros
+                            abogados.
+                        </p>
+                    </template>
+                    <template if:true={isOtro}>
+                        <p>
+                            Recuerda que si necesitas ayuda más adelante, puedes reservar una <strong>consulta privada</strong>
+                            <a href="https://www.campmanyabogados.com/consulta-privada" target="_blank">aquí</a> con uno de nuestros
+                            abogados, o suscribirte al servicio <strong>Campmany Premium</strong>, que entre otras ventajas incluye:
+                        </p>
+                        <ul class="ca-valoracion-lista">
+                            <li>asesoramiento online ilimitado</li>
+                            <li>siempre el mismo abogado</li>
+                            <li>respuesta a todas tus consultas en menos de 24 horas</li>
+                            <li>descuentos en nuestros honorarios en caso de proceso</li>
+                            <li>acceso a una comunidad y a contenidos exclusivos</li>
+                        </ul>
+                    </template>
+                </template>
+            </template>
+        </div>
+        <footer class="slds-card__footer">
+            <div class="slds-clearfix">
+                <div class="slds-float_left">
+                    <template if:true={showVolver}>
+                        <button class="slds-button slds-button_outline-brand" onclick={handleClick} name="back">Volver</button>
+                    </template>
+                </div>
+                <div class="slds-float_right">
+                    <button class="slds-button slds-button_brand" onclick={handleClick} name="next">Ir a Premium</button>
+                </div>
+            </div>
+        </footer>
+    </article>
+</template>

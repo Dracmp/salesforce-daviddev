@@ -1,0 +1,15 @@
+.ca-table-footer {
+    height: 40px;
+}
+
+.ca-body-container {
+    max-height: 60vh;
+}
+
+.ca-toggle-container[data-disabled="true"] {
+    pointer-events: none;
+}
+
+.ca-save-errors {
+    border-radius: 8px;
+}

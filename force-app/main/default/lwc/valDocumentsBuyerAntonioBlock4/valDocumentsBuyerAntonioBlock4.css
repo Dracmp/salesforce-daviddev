@@ -1,0 +1,114 @@
+.input-no-border {
+    --lwc-shadowButtonFocus: 0;
+    --lwc-borderWidthThin: 0;
+    --slds-c-input-shadow-focus: 0;
+    --sds-c-input-shadow-focus: 0;
+}
+
+.mobileTextCenter {
+    text-align: center;
+}
+
+.mobilebuttonCenter {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mobileInputContainer {
+    width: 80%;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.mobileFooter {
+    width: 80%;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/*.slds-card {
+    width: 50%;
+}*/
+
+.valoration-result {
+    margin: 1.5rem auto 2rem !important;
+    text-align: left;
+    font-size: 1rem;
+    font-family: 'Source Sans 3', sans-serif;
+    color: #383838;
+}
+
+.card-title {
+    font-family: 'Quicksand', Arial, sans-serif;
+    font-weight: bold; 
+    font-size: 1.875rem;
+    line-height: 1.35;
+}
+
+.card-subtitle {
+    font-family: 'Source Sans 3', sans-serif;
+    letter-spacing: .25rem;
+    line-height: 1.35;
+    text-transform: uppercase;
+    color: #737373;
+    font-weight: bold;
+    font-size: 18px;
+    padding: 0px;
+    margin-top: .25rem;
+}
+.results-messages .inline-rich-text span p {
+    display: inline-block !important; /* Forces the <p> tag to behave like inline content */
+    margin: 0; /* Removes any default margins */
+}
+
+/* Results messages section titles */
+
+.section-title {
+    text-align: center;
+    margin: 20px 0; /* Add spacing around the entire section */
+}
+
+.title-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px; /* Space between lines and the title */
+    margin-bottom: 1rem; /* Space between the title and the content */
+    margin-top: 2rem;
+}
+
+.title-container .line {
+    flex: 1; /* Lines expand to fill space */
+    height: 1px; /* Thickness of the lines */
+    background-color: #ccc; /* Color of the lines */
+}
+
+.title-container .message-title {
+    font-weight: bold; /* Bold text for the title */
+    font-size: 1rem; /* Adjust font size */
+    color: #3b3b3b; /* Accent color */
+    white-space: nowrap; /* Prevent title from breaking into multiple lines */
+    font-family: 'Source Sans 3', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.25rem;
+}
+
+.message-content {
+    font-size: 1rem; /* Adjust font size of the explanation */
+    text-align: left; /* Align text content */
+    margin-top: 10px; /* Spacing from the title section */
+    margin-bottom: 15px;
+    color: #383838;
+    font-family: 'Source Sans 3', sans-serif;
+    font-weight: normal;
+}
+
+@media screen and (max-width: 650px) {
+
+    .slds-card {
+        width: 90%;
+    }
+}

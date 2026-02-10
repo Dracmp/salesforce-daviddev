@@ -1,0 +1,163 @@
+<template>
+    <div style="display: flex;">
+        <div class="slds-p-around_small" style="width: 30%;">
+            <!-- Campo DocumentTypification__c -->
+            <lightning-record-edit-form object-api-name="DocumentTypification__c">
+                <lightning-input-field class="ob-input" name="type" label="Tipificación de documentos" required="true"
+                    value={doc.type} field-name="Type__c" onchange={handleOnChangeType} disabled={disabledTypification}>
+                </lightning-input-field>
+            </lightning-record-edit-form>
+
+            <!-- Valoraciones -->
+            <lightning-combobox class="ob-input" name="valoracionId" label="Valoracion" value={doc.valoracionId}
+                required="true" placeholder="Selecciona una opción" options={valoracionesOptions}
+                disabled={disabledValoracion} onchange={handleOnChange}>
+            </lightning-combobox>
+
+            <template if:true={showTypification}>
+
+                <!-- Si el documento es DNI -->
+                <template if:true={doc.isDni}>
+                    <c-val-typification-dni doc={doc} client={client} onclosemodal={handleCloseModal}></c-val-typification-dni>
+                </template>
+
+                <!-- Si el documento es Informe Médico -->
+                <template if:true={doc.isInformeMedico}>
+                    <c-val-typification-informe-medico doc={doc} client={client} onclosemodal={handleCloseModal}></c-val-typification-informe-medico>
+                </template>
+
+                <!-- Si el documento es Certificado IAE  -->
+                <template if:true={doc.isCertificadoIAE}>
+                    <c-val-typification-certificado-i-a-e doc={doc} client={client} onclosemodal={handleCloseModal}></c-val-typification-certificado-i-a-e>
+                </template>
+
+                <!-- Si el documento es Contrato trabajo  -->
+                <template if:true={doc.isContratoTrabajo}>
+                    <c-val-typification-contrato-trabajo doc={doc} client={client} onclosemodal={handleCloseModal}></c-val-typification-contrato-trabajo>
+                </template>
+
+                <!-- Si el documento es Resolucion Paro  -->
+                <template if:true={doc.isResolucionParo}>
+                    <c-val-typification-resolucion-paro doc={doc} client={client} onclosemodal={handleCloseModal}></c-val-typification-resolucion-paro>
+                </template>
+
+                <!-- Si el documento es Parte Baja  -->
+                <template if:true={doc.isParteBaja}>
+                    <c-val-typification-parte-baja doc={doc} client={client} onclosemodal={handleCloseModal}></c-val-typification-parte-baja>
+                </template>
+
+                <!-- Si el documento es IMS/dictamen  -->
+                <template if:true={doc.isIMSDictamen}>
+                    <c-val-typification-i-m-s-dictamen doc={doc} client={client} onclosemodal={handleCloseModal}></c-val-typification-i-m-s-dictamen>
+                </template>
+
+                <!-- Si el documento es Carta de despido  -->
+                <template if:true={doc.isCartaDespido}>
+                    <c-val-typification-carta-despido doc={doc} client={client} onclosemodal={handleCloseModal}></c-val-typification-carta-despido>
+                </template>
+
+                <!-- Si el documento es Finiquito  -->
+                <template if:true={doc.isFiniquito}>
+                    <c-val-typification-finiquito doc={doc} client={client} onclosemodal={handleCloseModal}></c-val-typification-finiquito>
+                </template>
+
+                <!-- Si el documento es Condiciones Particulares  -->
+                <template if:true={doc.isCondicionesParticulares}>
+                    <c-val-typification-condiciones-particulares doc={doc} client={client} onclosemodal={handleCloseModal}></c-val-typification-condiciones-particulares>
+                </template>
+
+                <!-- Si el documento es Condiciones Generales  -->
+                <template if:true={doc.isCondicionesGenerales}>
+                    <c-val-typification-condiciones-generales doc={doc} client={client} onclosemodal={handleCloseModal}></c-val-typification-condiciones-generales>
+                </template>
+
+                <!-- Si el documento es Cuestionario Salud  -->
+                <template if:true={doc.isCuestionarioSalud}>
+                    <c-val-typification-cuestionario-salud doc={doc} client={client} onclosemodal={handleCloseModal}></c-val-typification-cuestionario-salud>
+                </template>
+
+                <!-- Si el documento es Informe Demandante Empleo  -->
+                <template if:true={doc.isInformeEmpleo}>
+                    <c-val-typification-informe-empleo doc={doc} client={client} onclosemodal={handleCloseModal}></c-val-typification-informe-empleo>
+                </template>
+
+                <!-- Si el documento es Informe Grado discapacidad  -->
+                <template if:true={doc.isGradoDiscapacidad}>
+                    <c-val-typification-grado-discapacidad doc={doc} client={client} onclosemodal={handleCloseModal}></c-val-typification-grado-discapacidad>
+                </template>
+
+                <!-- Si el documento es Dependencia  -->
+                <template if:true={doc.isDependencia}>
+                    <c-val-typification-dependencia doc={doc} client={client} onclosemodal={handleCloseModal}></c-val-typification-dependencia>
+                </template>
+
+                <!-- Si el documento es Servicios Prestados  -->
+                <template if:true={doc.isServiciosPrestados}>
+                    <c-val-typification-servicios-prestados doc={doc} client={client} onclosemodal={handleCloseModal}></c-val-typification-servicios-prestados>
+                </template>
+
+                <!-- Si el documento es Nombramiento clases pasivas  -->
+                <template if:true={doc.isNombramiento}>
+                    <c-val-typification-clases-pasivas doc={doc} client={client} onclosemodal={handleCloseModal}></c-val-typification-clases-pasivas>
+                </template>
+
+                <!-- Si el documento es Nomina  -->
+                <template if:true={doc.isNomina}>
+                    <c-val-typification-nomina doc={doc} client={client} onclosemodal={handleCloseModal}></c-val-typification-nomina>
+                </template>
+
+                <!-- Si el documento es certificado de defuncion  -->
+                <template if:true={doc.isCertificadoDefuncion}>
+                    <c-val-typification-certificado-defuncion doc={doc} client={client} onclosemodal={handleCloseModal}></c-val-typification-certificado-defuncion>
+                </template>
+
+                <!-- Si el documento es libro de familia  -->
+                <template if:true={doc.isLibroFamilia}>
+                    <c-val-typification-libro-familia doc={doc} client={client} onclosemodal={handleCloseModal}></c-val-typification-libro-familia>
+                </template>
+
+                <!-- Si el documento es vida laboral  -->
+                <template if:true={doc.isVidaLaboral}>
+                    <c-val-typification-vida-laboral doc={doc} client={client} onclosemodal={handleCloseModal}></c-val-typification-vida-laboral>
+                </template>
+
+                <!-- Si el documento es bases de cotizacion  -->
+                <template if:true={doc.isBasesCotizacion}>
+                    <c-val-typification-base-cotizacion doc={doc} client={client} onclosemodal={handleCloseModal}></c-val-typification-base-cotizacion>
+                </template>
+                <!-- Si el documento es Resolución INSS  -->
+                <template if:true={doc.isINSSResolution}>
+                    <c-val-typification-resolucion-i-n-s-s doc={doc} client={client} onclosemodal={handleCloseModal}></c-val-typification-resolucion-i-n-s-s>
+                </template>
+                
+                <!-- Si el documento es Sentencia  -->
+                <template if:true={doc.isSentencia}>
+                    <c-val-typification-sentencia doc={doc} client={client} onclosemodal={handleCloseModal}></c-val-typification-sentencia>
+                </template>
+
+                <template if:true={doc.isSeguroDeVida}>
+                    <c-val-typification-seguro-de-vida doc={doc} client={client} onclosemodal={handleCloseModal}></c-val-typification-seguro-de-vida>
+                </template>
+
+                <template if:true={doc.isInformeSintesis}>
+                    <c-val-typification-informe-sintesis doc={doc} client={client} onclosemodal={handleCloseModal}></c-val-typification-informe-sintesis>
+                </template>
+
+                <template if:true={doc.isRecargoPrestaciones}>
+                    <c-val-typification-recargo-prestaciones doc={doc} client={client} onclosemodal={handleCloseModal}></c-val-typification-recargo-prestaciones>
+                </template>
+            </template>
+
+        </div>
+        <div class="slds-p-around_small" style="width: 70%;">
+            <!-- Renderizado de PDF -->
+            <template if:true={isPdf}>
+                <iframe src={doc.url} width="100%" height="600px"></iframe>
+            </template>
+            <!-- Renderizado de imagen -->
+            <template if:true={isImage}>
+                <img src={doc.url} width="100%" alt="Render de Imagen" />
+            </template>
+        </div>
+    </div>
+</template>

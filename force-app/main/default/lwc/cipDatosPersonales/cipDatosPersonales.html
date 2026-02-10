@@ -1,0 +1,86 @@
+<template>
+    <article class="slds-card">
+        <div class="slds-card__body slds-card__body_inner ca-fixed-height">
+            <template if:false={showDuplicateValoration}>
+                <p>
+                    Para permitir que nuestro sistema lleve a cabo el cálculo y poder <strong>enviártelo por correo
+                        electrónico</strong>, por
+                    favor rellena los siguientes campos:
+                </p>
+                <div class="ca-question-container">
+                    <h2 class="slds-text-heading_small">Nombre</h2>
+                    <lightning-input type="text" variant="label-hidden" data-name="firstName"
+                        value={interview.Nombre__c} onchange={handleChange}></lightning-input>
+                </div>
+                <div class="ca-question-container">
+                    <h2 class="slds-text-heading_small">Apellidos</h2>
+                    <lightning-input type="text" variant="label-hidden" data-name="lastName"
+                        value={interview.Apellidos__c} onchange={handleChange}></lightning-input>
+                </div>
+                <div class="ca-question-container">
+                    <h2 class="slds-text-heading_small">Email</h2>
+                    <lightning-input type="email" variant="label-hidden" data-name="email" onchange={handleChange}
+                        value={interview.Email__c}
+                        message-when-type-mismatch="Ha introducido un formato no válido."></lightning-input>
+                </div>
+                <div class="slds-notify slds-notify_alert slds-m-vertical_medium slds-hide" role="alert"
+                    data-name="wrongEmail">
+                    <span class="slds-assistive-text">info</span>
+                    <span class="slds-icon_container slds-icon-utility-user slds-m-right_x-small"
+                        title="Description of icon when needed">
+                        <svg class="slds-icon slds-icon_x-small" aria-hidden="true">
+                            <use xlink:href="/_slds/icons/utility-sprite/svg/symbols.svg#user"></use>
+                        </svg>
+                    </span>
+                    <h2>Parece que este email no es válido, intente con otro valor.</h2>
+                </div>
+            </template>
+            <template if:true={showDuplicateValoration}>
+                <div class="valoration-alert">
+                    <h2 class="title-highlight">
+                        Ya existe una valoración con estos datos.
+                    </h2>
+                    <div class="warning-message">
+                        <img class="warning-icon"
+                            src="https://www.campmanyabogados.com/hubfs/Campmany%20Abogados/icons/triangle-exclamation-light.svg"
+                            alt="Advertencia" />
+                        <p>
+                            Se encontró una valoración vinculada a los datos que has introducido. Para continuar
+                            el proceso haz clic en el siguiente botón. Si necesitas cambiar o modificar los datos
+                            de tu valoración ponte en contacto con nosotros.
+                        </p>
+                    </div>
+                </div>
+            </template>
+
+        </div>
+        <footer class="slds-card__footer">
+            <div class="slds-clearfix">
+                <template if:false={showDuplicateValoration}>
+                <div class="slds-float_left">
+                    <button class="slds-button slds-button_outline-brand" onclick={handleClick}
+                        name="back">Volver</button>
+                </div>
+                
+                    <div class="slds-float_right">
+                        <template if:true={preventNext}>
+                            <button class="slds-button slds-button_brand" onclick={handleClick} name="next"
+                                disabled>Siguiente</button>
+                        </template>
+                        <template if:false={preventNext}>
+                            <button class="slds-button slds-button_brand" onclick={handleClick}
+                                name="next">Siguiente</button>
+                        </template>
+                    </div>
+                </template>
+                <template if:true={showDuplicateValoration}>
+                    <div class="slds-float_right">
+                        <button class="slds-button slds-button_brand" onclick={redirectToValoration}>
+                            Ir a mi valoración
+                        </button>
+                    </div>
+                </template>
+            </div>
+        </footer>
+    </article>
+</template>

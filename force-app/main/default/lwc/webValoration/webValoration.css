@@ -1,0 +1,179 @@
+.val-login-article.slds-card {
+    max-width: 500px !important;
+    margin: 7rem auto 1rem;
+    border-radius: 1rem;
+    border: none;
+    background-color: rgb(250, 250, 250);
+    box-shadow: none;
+    font-family: 'Quicksand', Arial, sans-serif;
+    padding: 2rem;
+}
+h4.val-login-subtitle:first-of-type {
+    color: #626262;
+    font-family: 'Source Sans 3', Arial, sans-serif;
+    font-weight: 700;
+    font-size: .9rem;
+    letter-spacing: .25rem;
+    text-align: center;
+    margin-bottom: 1rem;
+    margin-top: .35rem;
+    text-transform: uppercase;
+}
+
+h4.val-login-subsubtitle {
+    font-size: .9rem;
+    font-family: 'Source Sans 3', Arial, sans-serif;
+    color: #383838;
+    font-weight: normal;
+    margin: 0 auto 1rem;
+    padding: .5rem;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.val-login-subtext { 
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+}
+
+span.val-login-subtext-message {
+    color: #808080;
+    font-family: 'Source Sans 3', Arial, sans-serif;
+    font-weight: 400;
+    font-size: .85rem;
+    display: flex;
+    align-items: center;
+}
+.val-icon {
+    display: flex;
+    margin-right: .15rem;
+}
+.val-login-input {
+    margin: 0 auto 2rem !important;
+}
+
+.val-login-input input {
+    border: none;
+    padding: 1.5rem;
+    margin: 1rem auto 0;
+}
+
+.val-icon svg {
+    fill: #b6b5b5;
+    width: 14px;
+    height: 14px;
+    vertical-align: middle;
+    margin: 0;
+}
+.title-icon svg {
+    width: 28px;
+    height: 28px;
+    vertical-align: middle;
+    margin: 0;
+}
+.title-icon {
+    float: none;
+    display: flex;
+    align-items: center;
+    flex-flow: column;
+    justify-content: center;
+    transform: translateY(-3px);
+} 
+.fa-primary{
+    fill: orange;
+}
+.mobileFooter {
+    text-align: center; 
+    margin-top: 25px;
+}
+.mobileFooter p{
+    color: #a6a6a6;
+    font-family: 'Source Sans 3', Arial, sans-serif;
+    font-size: .8rem;
+    margin: 2rem 1rem 0;
+}
+.mobilebuttonCenter{
+    float: none !important;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.mobilebuttonCenter button{
+    margin: 0 auto; 
+    font-size: 18px; 
+    font-weight: 600; 
+    background: linear-gradient(to right, #e28f7a, #ca573e); 
+    color: white; 
+    padding: 15px 30px; 
+    border: 0px; 
+    font-family: 'Quicksand', Arial, sans-serif; 
+    border-radius: .5rem;
+}
+.mobileInputContainer{
+    text-align: left; 
+    position: relative;
+}
+.mobileInputCenter {
+    font-family: 'Source Sans 3', Arial, sans-serif; 
+    font-size: 1.15rem; 
+    border: 0px; 
+    margin-top: 10px; 
+    z-index: 1;
+}
+.password-toggle{
+    position: absolute; 
+    right: 2.5rem; 
+    top: 1.25rem; 
+    z-index: 2;
+}
+.mobilePasswdText{
+    font-family: 'Quicksand', Arial, sans-serif; 
+    color: #737373; 
+    font-weight: bold; 
+    font-size: 12px;
+}
+.val-login-subsubtitle{
+    text-align: justify;
+}
+h2.val-login-title {
+    text-align: center;
+    font-family: 'Quicksand';
+    font-size: 1.75rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+    display: flex;
+    flex-flow: row wrap;
+    gap: .5rem;
+    justify-content: center;
+    align-items: center;
+}
+
+.val-login-input .slds-input::placeholder {
+    opacity: .75;
+}
+
+.val-login-input .slds-input {
+    border: 1px solid #ededed;
+}
+
+@media screen and (max-width: 536px) {
+.val-login-article.slds-card {
+        background: none;
+        margin-top: 3.5rem;
+        padding: 0;
+}
+.val-login-subsubtitle {
+    text-align: center;
+    font-size: .9rem;
+}
+h2.val-login-title {
+    font-size: 1.5rem !important;
+}
+.title-icon svg {
+    width: 22px;
+    height: 22px;
+    vertical-align: middle;
+    margin: 0;
+}
+}

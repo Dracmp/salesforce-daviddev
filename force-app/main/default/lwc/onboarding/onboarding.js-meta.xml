@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<LightningComponentBundle>
+  <apiVersion>52</apiVersion>
+  <description>Onboarding</description>
+  <isExposed>true</isExposed>
+  <masterLabel>Onboarding</masterLabel>
+  <targets>
+    <target>lightningCommunity__Page</target>
+  </targets>
+</LightningComponentBundle>

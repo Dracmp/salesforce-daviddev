@@ -1,0 +1,217 @@
+<!-- sldsValidatorIgnore -->
+<template>
+    <div if:true={showSpinner} class="exampleHolder">
+        <lightning-spinner alternative-text="Loading" size="small"></lightning-spinner>
+    </div>
+    <article class="slds-card">
+        <div class="slds-card__body slds-card__body_inner ca-fixed-height">
+            <div if:true={showFirstSearchBar} class="ca-question-container">
+                <h2 class="slds-text-heading_small">¿Cuál es la <strong>lesión o enfermedad</strong> que más te limita
+                    para trabajar?</h2>
+                <lightning-input placeholder="Busca aqui tu enfermedad" label="Por favor, introduce sólo una enfermedad por búsqueda." type="text" 
+                    data-name="limitation" onchange={handleInputChange} max-length="100"></lightning-input>
+            </div>
+
+            <!-- Lista para seleccionar la enfermedad principal -->
+            <template if:true={showPrimaryPicklist}>
+                <lightning-combobox 
+                    class="sickness-results-main"
+                    name="primaryDisease"
+                    label={labelSearchMainDisease}
+                    options={diseaseOptions}
+                    value={selectedPrimaryDisease}
+                    placeholder="Seleccione una enfermedad"
+                    onchange={handlePrimaryDiseaseSelection}
+                    dropdown-alignment="auto">
+                </lightning-combobox>
+            </template>
+            <!-- Buscador para enfermedades secundarias -->
+            <div if:true={showSecondSearchBar} class="ca-question-container">
+                <h2 class="slds-text-heading_small">¿Quieres añadir <strong>más enfermedades</strong>?</h2>
+                <lightning-input class="secondSearchBar" placeholder="Busca aqui tu enfermedad" value={secondDisease}
+                    type="text" variant="label-hidden" data-name="limitation" onchange={handleSecondaryInputChange}
+                    max-length="100"></lightning-input>
+            </div>
+
+            <!-- Lista para seleccionar una enfermedad secundaria -->
+            <template if:true={showSecondPicklist}>
+                <lightning-combobox class="sickness-results-secondary" name="secondaryDisease" label={labelSearchSecondDisease}
+                    options={secondaryDiseaseOptions} value={selectedSecondaryDisease}
+                    placeholder="Seleccione una enfermedad"
+                    onchange={handleSecondaryDiseaseSelection}
+                    dropdown-alignment="auto"></lightning-combobox>
+            </template>
+
+            <!-- Lista para seleccionar especialidad -->
+            <template if:true={showDiseaseNotFound}>
+                <lightning-combobox name="specialityDisease"
+                    label="No hemos podido encontrar lo que estabas buscando. Por favor selecciona la especialidad de tu enfermedad."
+                    options={specialityOptions} value={selectedSpecialityDisease}
+                    onchange={handleSpecialityDiseaseSelection}
+                    dropdown-alignment="auto"></lightning-combobox>
+            </template>
+
+            <div if:true={showContainer} class="sickness-container">
+                <!--Enfermedad Principal Seleccionada -->
+                <template if:true={showPrimaryDisease}>
+                    <h3 class="sickness-main "><strong>Enfermedad que mas te limita:</strong></h3>
+                    <ul class="sickness-main-choice">
+                        {selectedPrimaryDiseaseLabel}
+                        <button class="slds-button slds-button_icon" onclick={handleResetForm}>
+                            <lightning-icon class="sickness-delete" label="Eliminar" icon-name="utility:close" alternative-text="Eliminar"
+                                size="x-small"></lightning-icon>
+                        </button>
+                    </ul>
+                </template>
+
+
+                <!-- Lista de enfermedades secundarias seleccionadas -->
+                <template if:true={showSecondaryDiseaseList}>
+                    <h3 class="sickness-secondary"><strong>Enfermedades adicionales:</strong></h3>
+                    <ul class="sickness-secondary-choice">
+                        <template for:each={selectedSecondaryDiseaseList} for:item="disease">
+                            <li key={disease.value}>
+                                {disease.label}
+                                <button class="slds-button slds-button_icon" onclick={handleRemoveSecondaryDisease}
+                                    data-id={disease.value}>
+                                    <lightning-icon class="sickness-delete" label="Eliminar" icon-name="utility:close" alternative-text="Eliminar"
+                                        size="x-small"></lightning-icon>
+                                </button>
+                            </li>
+                        </template>
+                    </ul>
+                </template>
+
+                <!-- Lista de enfermedades secundarias no econtradas -->
+                <template if:true={showInputIntentionMap}>
+                    <h3 class="sickness-notfound"><strong>Otras enfermedades:</strong></h3>
+                    <ul class="sickness-notfound-choice">
+                        <template for:each={inputIntentionMap} for:item="disease">
+                            <li key={disease.input}>
+                                {disease.input} - {disease.speciality}
+                                <button class="slds-button slds-button_icon" onclick={handleRemoveDiseaseNotFound}
+                                    data-id={disease.input}>
+                                    <lightning-icon class="sickness-delete" label="Eliminar" icon-name="utility:close" alternative-text="Eliminar"
+                                        size="x-small"></lightning-icon>
+                                </button>
+                            </li>
+                        </template>
+                    </ul>
+                </template>
+        </div>
+
+            <template if:true={showReasonDisease}>
+                <div class="ca-question-container sickness-cause">
+                    <h2 class="slds-text-heading_small">¿Qué ha <strong>causado</strong> la enfermedad o lesión de la
+                        respuesta anterior?*</h2>
+                    <p class="disclaimer">
+                        *Si no sabes exactamente la respuesta, lo más probable es que se trate de “Enfermedad Común”.
+                        Marca
+                        únicamente
+                        “Accidente de Trabajo” si la dolencia se debe a un accidente laboral. O “Enfermedad Profesional”
+                        en
+                        caso de haber
+                        contraído una patología por el ejercicio de tu trabajo. Por último, si has tenido un accidente
+                        -de
+                        cualquier tipo- ajeno
+                        a tu actividad laboral, selecciona “Accidente NO Laboral”.
+                    </p>
+                    <fieldset class="slds-form-element slds-align_absolute-center">
+                        <div class="slds-form-element__control">
+                            <div class="slds-visual-picker slds-visual-picker_vertical">
+                                <input type="radio" id="accidenteLaboral" value="accidenteLaboral"
+                                    name="example-unique-name-35" onclick={handleSelection} />
+                                <label for="accidenteLaboral">
+                                    <span
+                                        class="slds-visual-picker__figure slds-visual-picker__text slds-align_absolute-center">
+                                        <span>
+                                            <span class="slds-text-heading_small">Accidente de Trabajo</span>
+                                        </span>
+                                    </span>
+                                    <span class="slds-icon_container slds-visual-picker__text-check">
+                                        <svg class="slds-icon slds-icon-text-check slds-icon_x-small"
+                                            aria-hidden="true">
+                                            <use xlink:href="/_slds/icons/utility-sprite/svg/symbols.svg#check"></use>
+                                        </svg>
+                                    </span>
+                                </label>
+                            </div>
+                            <div class="slds-visual-picker slds-visual-picker_vertical">
+                                <input type="radio" id="accidenteNoLaboral" value="accidenteNoLaboral"
+                                    name="example-unique-name-35" onclick={handleSelection} />
+                                <label for="accidenteNoLaboral">
+                                    <span
+                                        class="slds-visual-picker__figure slds-visual-picker__text slds-align_absolute-center">
+                                        <span>
+                                            <span class="slds-text-heading_small">Accidente NO Laboral</span>
+                                        </span>
+                                    </span>
+                                    <span class="slds-icon_container slds-visual-picker__text-check">
+                                        <svg class="slds-icon slds-icon-text-check slds-icon_x-small"
+                                            aria-hidden="true">
+                                            <use xlink:href="/_slds/icons/utility-sprite/svg/symbols.svg#check"></use>
+                                        </svg>
+                                    </span>
+                                </label>
+                            </div>
+                            <div class="slds-visual-picker slds-visual-picker_vertical">
+                                <input type="radio" id="enfermedadComun" value="enfermedadComun"
+                                    name="example-unique-name-35" onclick={handleSelection} />
+                                <label for="enfermedadComun">
+                                    <span
+                                        class="slds-visual-picker__figure slds-visual-picker__text slds-align_absolute-center">
+                                        <span>
+                                            <span class="slds-text-heading_small">Enfermedad Común</span>
+                                        </span>
+                                    </span>
+                                    <span class="slds-icon_container slds-visual-picker__text-check">
+                                        <svg class="slds-icon slds-icon-text-check slds-icon_x-small"
+                                            aria-hidden="true">
+                                            <use xlink:href="/_slds/icons/utility-sprite/svg/symbols.svg#check"></use>
+                                        </svg>
+                                    </span>
+                                </label>
+                            </div>
+                            <div class="slds-visual-picker slds-visual-picker_vertical">
+                                <input type="radio" id="enfermedadProfesional" value="enfermedadProfesional"
+                                    name="example-unique-name-35" onclick={handleSelection} />
+                                <label for="enfermedadProfesional">
+                                    <span
+                                        class="slds-visual-picker__figure slds-visual-picker__text slds-align_absolute-center">
+                                        <span>
+                                            <span class="slds-text-heading_small">Enfermedad Profesional</span>
+                                        </span>
+                                    </span>
+                                    <span class="slds-icon_container slds-visual-picker__text-check">
+                                        <svg class="slds-icon slds-icon-text-check slds-icon_x-small"
+                                            aria-hidden="true">
+                                            <use xlink:href="/_slds/icons/utility-sprite/svg/symbols.svg#check"></use>
+                                        </svg>
+                                    </span>
+                                </label>
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+            </template>
+        </div>
+        <footer class="slds-card__footer">
+            <div class="slds-clearfix">
+                <div class="slds-float_left">
+                    <button class="slds-button slds-button_outline-brand" onclick={handleClick}
+                        name="back">Volver</button>
+                </div>
+                <div class="slds-float_right">
+                    <template if:true={preventNext}>
+                        <button class="slds-button slds-button_brand" onclick={handleClick} name="next"
+                            disabled>Siguiente</button>
+                    </template>
+                    <template if:false={preventNext}>
+                        <button class="slds-button slds-button_brand" onclick={handleClick}
+                            name="next">Siguiente</button>
+                    </template>
+                </div>
+            </div>
+        </footer>
+    </article>
+</template>

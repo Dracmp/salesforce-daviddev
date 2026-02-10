@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Pedidos_Stripe</fullName>
+    <columns>NAME</columns>
+    <columns>Clase_Servicio__c</columns>
+    <columns>PersonAccount__c</columns>
+    <columns>CREATED_DATE</columns>
+    <columns>Fecha_pedido__c</columns>
+    <columns>Departamento__c</columns>
+    <columns>PaidAmount__c</columns>
+    <columns>Precio__c</columns>
+    <columns>StripeChargeId__c</columns>
+    <columns>SituacionPago__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Clase_Servicio__c</field>
+        <operation>equals</operation>
+        <value>Premium,CP</value>
+    </filters>
+    <label>Pedidos Stripe</label>
+    <sharedTo>
+        <group>Finanzas</group>
+    </sharedTo>
+</ListView>

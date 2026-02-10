@@ -1,0 +1,86 @@
+<template >
+    <div if:true={showSpinner} class="exampleHolder">
+        <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+    </div>
+    <div>
+        <article class="val-login-article slds-card">
+            <div class="slds-card__body slds-card__body_inner ca-fixed-height">
+                <template if:true={showPass}>
+                    <div class="ca-question-container val-login">
+                        <h2 class="val-login-title mobileTextCenter">{LABELS.PasswdTitle}</h2>
+                        <h4 class="val-login-subtitle mobileTextCenter">{LABELS.PasswdSubtitle}</h4>
+                        <h4 class="val-login-subsubtitle">{LABELS.PasswdSubSubtitle}</h4>
+                        <div class="val-login-input slds-form-element__control slds-input-has-icon slds-input-has-icon_right mobileInputContainer">
+                            <lightning-input 
+                                data-name="pass" 
+                                class="slds-form-element input-no-border mobileInputCenter" 
+                                variant="label-hidden" 
+                                type={inputType}
+                                value={password} 
+                                onchange={handleInput} 
+                                placeholder="Introduce una contraseña">
+                            </lightning-input>
+                        
+                            <lightning-button-icon 
+                                icon-name={eyeIcon} 
+                                variant="bare" 
+                                alternative-text="Mostrar/Ocultar contraseña" 
+                                onclick={togglePasswordVisibility} 
+                                class="password-toggle"
+                                size="large">
+                            </lightning-button-icon>
+                        </div>
+                        
+                     <div class="val-login-tips">
+                        <p class="mobilePasswdText">La contraseña debe tener, al menos:</p>
+                        <ul class="mobilePasswdText">
+                            <li>&bull; 8 caracteres</li>
+                            <li>&bull; 1 letra mayúscula</li>
+                            <li>&bull; 1 número</li>
+                        </ul>
+                     </div>
+                    </div>
+                    <div class="slds-float_right mobilebuttonCenter">
+                        <button onclick={handleSubmit}>Acceder a mi valoración</button>
+                    </div>
+                </template>
+
+                <!-- DNI SCREEN -->
+                <template if:true={showDni}>
+                    <div class="ca-question-container mobileTextCenter val-login-container">
+                        <h2 class="val-login-title">{LABELS.DNITitle} 
+                            <div class="title-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path class="fa-secondary" opacity=".4" d="M80 144l0 48 64 0 0-48c0-44.2 35.8-80 80-80s80 35.8 80 80l0 48 64 0 0-48C368 64.5 303.5 0 224 0S80 64.5 80 144z"/><path class="fa-primary" d="M0 256c0-35.3 28.7-64 64-64H384c35.3 0 64 28.7 64 64V448c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64V256z"/></svg>
+                            </div>
+                        </h2>
+                        <h4 class="val-login-subtitle">{LABELS.Subtitle}</h4>
+                        <h4 class="val-login-subsubtitle">ⓘ {LABELS.SubSubtitle}</h4>
+                        <div class="val-login-subtext">
+                            <span class="val-login-subtext-message">
+                                <div class="val-icon">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+                                    <path class="custom-fill" d="M269.4 2.9C265.2 1 260.7 0 256 0s-9.2 1-13.4 2.9L54.3 82.8c-22 9.3-38.4 31-38.3 57.2c.5 99.2 41.3 280.7 213.6 363.2c16.7 8 36.1 8 52.8 0C454.7 420.7 495.5 239.2 496 140c.1-26.2-16.3-47.9-38.3-57.2L269.4 2.9zM369 209L241 337c-9.4 9.4-24.6 9.4-33.9 0l-64-64c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l47 47L335 175c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9z"></path>
+                                  </svg>     
+                                </div>
+                                  {LABELS.SubSubSubtitle}
+                            </span>
+                        </div>
+                        <div class="val-login-input slds-form-element__control slds-input-has-icon slds-input-has-icon_left mobileInputContainer">
+                            <lightning-input id="inputField" data-name="dni" class="slds-form-element input-no-border mobileInputCenter" variant="label-hidden" type="text"
+                            onchange={handleInput} placeholder={LABELS.DNIPlaceholder}></lightning-input>
+                        </div>
+                    </div>
+                    <div class="slds-float_right mobilebuttonCenter">
+                        <button onclick={handleDNI}>Acceder a mi valoración</button>
+                    </div>
+                </template>
+                <template if:true={showErrorMsg}>
+                    {errorMsg}
+                </template>
+                <div class="mobileFooter">
+                    <p>Al continuar, autorizas a Campmany Abogados SLU a almacenar, tratar y utilizar tus datos en base a nuestra <a target="_blank" href="https://www.campmanyabogados.com/politica-privacidad">Politica de privacidad.</a></p>
+                </div>
+            </div>
+        </article>
+    </div>    
+</template>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>List_11MB_File_Size_50MB</fullName>
+    <columns>NAME</columns>
+    <columns>Salesforce_File_Title__c</columns>
+    <columns>Salesforce_File_Size__c</columns>
+    <columns>Salesforce_File_Id__c</columns>
+    <columns>Manual_File_Migration_Link__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Salesforce_File_Size__c</field>
+        <operation>greaterThan</operation>
+        <value>11534336</value>
+    </filters>
+    <filters>
+        <field>S3_File__c</field>
+        <operation>equals</operation>
+    </filters>
+    <filters>
+        <field>Salesforce_File_Size__c</field>
+        <operation>lessOrEqual</operation>
+        <value>52428800</value>
+    </filters>
+    <label>11MB &lt; File Size &lt; 50MB</label>
+</ListView>

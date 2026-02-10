@@ -1,0 +1,65 @@
+.mobileTextCenter {
+    text-align: center;
+}
+
+.mobilebuttonCenter {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mobileTextCenter > h2 {
+    font-size: 30px;
+}
+
+.mobileTextCenter > h3 {
+    font-size: 12px;
+}
+
+.mobileTextCenter > h2, .mobileTextCenter > h3, .mobileTextCenter > h4  {
+    overflow-wrap: break-word;
+}
+
+.slds-card {
+    width: 50%;
+}
+
+.yellowWarningIcon {
+    --sds-c-icon-color-foreground-default: #ffa019;
+    padding-right: 3px;
+}
+
+.redWarningIcon {
+    --sds-c-icon-color-foreground-default: #bf4242;
+    padding-right: 3px;
+}
+
+.toggleInput {
+    width: fit-content;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 15px;
+    margin-bottom: 10px;
+    --slds-c-checkbox-toggle-shadow: none;
+    --slds-c-input-color-background: green;
+}
+
+.toggleInput .slds-form-element__label {
+    display : none;
+    visibility : hidden;
+}
+
+@media screen and (max-width: 750px) {
+
+    .mobileTextCenter > h2 {
+        font-size: 20px;
+    }
+
+    .mobileTextCenter > h3 {
+        font-size: 10px;
+    }
+
+    .slds-card {
+        width: 90%;
+    }
+}

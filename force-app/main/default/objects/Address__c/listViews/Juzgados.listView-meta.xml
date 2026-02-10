@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Juzgados</fullName>
+    <columns>NAME</columns>
+    <columns>Number__c</columns>
+    <columns>Address__c</columns>
+    <columns>JudicialPartyId__c</columns>
+    <columns>ProvinceId__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>RECORDTYPE</field>
+        <operation>equals</operation>
+        <value>Address__c.Juzgados</value>
+    </filters>
+    <label>Juzgados</label>
+</ListView>

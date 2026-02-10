@@ -1,0 +1,153 @@
+.avtemplate-color_gray-9 {
+    color: #706e6b;
+}.avtemplate-box__background_inverse {
+	background: var(--lwc-colorBackgroundInverse);
+}
+
+.avtemplate-box__background_brand-darker {
+	background: #164a85;
+}
+.avtemplate-attendees__icon_avatar{
+    padding: 0.05rem;
+    position: relative;
+    top: 15px;
+    right: 15px;
+    border: solid 1px white;
+}
+.avtemplate-attendees__badge_attending{
+    --sds-c-badge-color-border: var(--lwc-colorBorderSuccess);
+    --sds-c-badge-color-background: var(--lwc-colorBackgroundAlt);
+    --sds-c-badge-text-color: #4bca81;
+    --sds-c-badge-sizing-border: 2px;
+}.avtemplate-color_gray-9 {
+    color: #706e6b;
+}.avtemplate-max-width_icon-large {
+    max-width: var(--lwc-squareIconLargeContent);
+}
+.avtemplate-linkedin-card__avatar_large {
+    width: 150px;
+    height: 150px;
+}
+.avtemplate-linkedin-card__avatar_small {
+    width: 100px;
+    height: 100px;
+    opacity: .5;
+}.avtemplate-max-width_medium { 	max-width: var(--lwc-sizeMedium); } .avtemplate-width_100 { 	width: 100%; } .avtemplate-max-width_small { 	max-width: var(--lwc-sizeSmall); } .avtemplate-margin_0-auto { 	margin: 0 auto; } .avtemplate-multiple-choice__checkbox-round-badge { 	--sds-c-checkbox-radius-border: var(--lwc-borderRadiusCircle); 	--sds-c-checkbox-color-background-checked: var(--lwc-colorBrand); 	--sds-c-checkbox-color-border-checked: var(--lwc-colorBrand); 	--sds-c-checkbox-mark-color-foreground: #ffffff; 	--sds-c-checkbox-shadow: none; } .avtemplate-button__spacing-block-start_xx-large { 	--sds-c-button-spacing-block-start: var(--lwc-spacingXSmall); } .avtemplate-button__spacing-block-end_xx-large { 	--sds-c-button-spacing-block-end: var(--lwc-spacingXSmall); }.avtemplate-icon__color_brand-dark {
+    --sds-c-icon-color-foreground-default: var(--lwc-colorBrandDark);
+}
+
+.avtemplate-width_xx-small {
+    width: var(--lwc-sizeXxSmall);
+}
+
+.avtemplate-height_xx-small {
+    height: var(--lwc-sizeXxSmall);
+}.avtemplate-icon__color_brand-primary {
+    --sds-c-icon-color-foreground-default: var(--lwc-brandPrimary);
+}
+
+.avtemplate-card__footer-spacing-block-start_0 {
+    --sds-c-card-footer-spacing-block-start: 0;
+}
+
+.avtemplate-card__body-spacing-block-end_0 {
+    --sds-c-card-body-spacing-block-end: 0;
+}.avtemplate-width_xx-small {
+    width: var(--lwc-sizeXxSmall);
+}
+
+.avtemplate-recent-activity__list li:not(:last-of-type) .avtemplate-recent-activity__icon-col:before {
+    content: "";
+    width: 2px;
+    height: 100%;
+    background-color: var(--lwc-colorBorder);
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+}.avtemplate-radius_large {
+    border-radius: var(--lwc-borderRadiusLarge);
+}.avtemplate-reservation-details__background-image {
+    /* Change the URL to change the background image */
+    background-image: url('https://source.unsplash.com/67-sOi7mVIk/800x300');
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+}
+.avtemplate-height_x-small {
+    height: var(--lwc-sizeXSmall);
+}
+
+.avtemplate-right_0 {
+    right: 0;
+}
+.avtemplate-bottom_0 {
+   bottom: 0;
+}
+.avtemplate-left_0 {
+    left: 0;
+}
+
+.avtemplate-background_overlay {
+    background-color: rgba(0, 0, 0, 0.6);
+}.avtemplate-overflow_hidden {
+    overflow: hidden;
+}
+.avtemplate-background_success {
+    background-color: #4bca81;
+}
+.avtemplate-background_brand {
+    background-color: var(--lwc-colorBrand);
+}
+.avtemplate-radius_medium {
+    border-radius: var(--lwc-borderRadiusMedium);
+}
+.avtemplate-size_square-icon-large {
+    width: var(--lwc-squareIconLargeContent);
+    height: var(--lwc-squareIconLargeContent);
+}
+.avtemplate-route-details__triangle {
+    z-index: 4;
+}
+.avtemplate-route-details__triangle::after {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: -10px;
+    z-index: 4;
+    content: "";
+    height: 0;
+    border: 0 solid transparent;
+    border-left-width: 7px;
+    border-right-width: 7px;
+    border-top-width: 10px;
+}
+.avtemplate-route-details__triangle_success::after {
+    border-top-color: #4bca81;
+}
+.avtemplate-route-details__triangle_brand::after {
+    border-top-color: var(--lwc-colorBrand);
+}
+
+.avtemplate-route-details__vertical-line::after {
+    content: "";
+    width: 6px;
+    height: 100%;
+    background-color: #78b0fd;
+    position: absolute;
+    left: 26px;
+    z-index: 1;
+}.avtemplate-shift-details__badge_travelling{
+    --sds-c-badge-color-background: #ad7bee;
+    --sds-c-badge-text-color: var(--lwc-colorTextInverse);
+    --sds-c-badge-radius-border: var(--lwc-borderRadiusMedium);
+}
+.avtemplate-shift-details__badge_urgent{
+    --sds-c-badge-color-background: var(--lwc-colorBackgroundAlt);
+    --sds-c-badge-color-border: #ff9a3c;
+    --sds-c-badge-text-color: #ff9a3c ;
+    --sds-c-badge-radius-border: var(--lwc-borderRadiusMedium);
+}
+.avtemplate-shift-details__button_actions{
+    --sds-c-button-neutral-color-background: var(--lwc-colorBackground);
+    --sds-c-button-text-color: var(--lwc-colorTextLinkDisabled);
+}

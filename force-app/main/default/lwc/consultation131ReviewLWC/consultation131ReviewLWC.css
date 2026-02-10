@@ -1,0 +1,31 @@
+.star-rating {
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+}
+
+.star {
+    cursor: pointer;
+    fill: none;
+    stroke: #FFD700;
+    stroke-width: 1.5;
+    transition: fill 0.3s ease, transform 0.2s ease;
+    margin: 0 4px; 
+}
+
+.star.filled {
+    fill: #FFD700;
+    stroke: #DAA520;
+    transform: scale(1.2); 
+}
+
+.star.empty {
+    fill: #D3D3D3; 
+    stroke: #A9A9A9;
+}
+
+.star:hover {
+    transform: scale(1.1); 
+    stroke: #FFD700;
+    fill: #FFD700;
+}

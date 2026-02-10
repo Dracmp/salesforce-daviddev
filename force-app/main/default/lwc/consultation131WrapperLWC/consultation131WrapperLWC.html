@@ -1,0 +1,8 @@
+<template>
+    <template if:true={showConsultation131}>
+        <c-consultation131-l-w-c record-id={recordId} onclosemodal={handleCloseModal} ></c-consultation131-l-w-c>
+    </template>
+    <template if:true={showConsultation131Review}>
+        <c-consultation131-review-l-w-c record-id={recordId} onclosemodal={handleCloseModal}></c-consultation131-review-l-w-c>
+    </template>
+</template>

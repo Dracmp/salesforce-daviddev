@@ -1,0 +1,72 @@
+<template>
+    <article if:true={showSpinner} class="slds-card" style="background-color: #fafafa; box-shadow: none; margin-bottom: 10px;">
+        <div class="exampleHolder">
+            <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+        </div>
+    </article>
+    
+    <article if:false={showSpinner} class="slds-card" style="background-color: #ffffff; box-shadow: none; margin-bottom: 10px;">
+        <div class="slds-card__body slds-card__body_inner ca-fixed-height">
+            
+            <lightning-accordion allow-multiple-sections-open active-section-name={activeSections}>
+
+                <lightning-accordion-section if:true={block0Documents} name="block0" label="Bloque 0">
+                    <template for:each={block0Docs} for:item="doc">
+                        <div key={doc}>
+                            <h2>
+                                <lightning-icon if:true={doc.validated} icon-name="utility:success" size="small" class="validatedIcon"></lightning-icon>
+                                <lightning-icon if:true={doc.pending} icon-name="utility:warning" size="small" class="yellowWarningIcon"></lightning-icon>
+                                <lightning-icon if:true={doc.rejected} icon-name="utility:clear" size="small" class="rejectedIcon"></lightning-icon>
+                                <lightning-icon if:true={doc.new} icon-name="utility:clear" size="small" class="newIcon"></lightning-icon>
+                                <span style="padding-left: 10px; font-size: 18px;">{doc.type}</span>
+                            </h2>
+                        </div>
+                    </template>
+                </lightning-accordion-section>
+
+                <lightning-accordion-section if:true={block1Documents} name="block1" label="Bloque 1">
+                    <template for:each={block1Docs} for:item="doc">
+                        <div key={doc}>
+                            <h4>
+                                <lightning-icon if:true={doc.validated} icon-name="utility:success" size="small" class="validatedIcon"></lightning-icon>
+                                <lightning-icon if:true={doc.pending} icon-name="utility:warning" size="small" class="yellowWarningIcon"></lightning-icon>
+                                <lightning-icon if:true={doc.rejected} icon-name="utility:clear" size="small" class="rejectedIcon"></lightning-icon>
+                                <lightning-icon if:true={doc.new} icon-name="utility:clear" size="small" class="newIcon"></lightning-icon>
+                                <span style="padding-left: 10px; font-size: 18px;">{doc.type}</span>
+                            </h4>
+                        </div>
+                    </template>
+                </lightning-accordion-section>
+
+                <lightning-accordion-section if:true={block2Documents} name="block2" label="Bloque 2">
+                    <template for:each={block2Docs} for:item="doc">
+                        <div key={doc}>
+                            <h2>
+                                <lightning-icon if:true={doc.validated} icon-name="utility:success" size="small" class="validatedIcon"></lightning-icon>
+                                <lightning-icon if:true={doc.pending} icon-name="utility:warning" size="small" class="yellowWarningIcon"></lightning-icon>
+                                <lightning-icon if:true={doc.rejected} icon-name="utility:clear" size="small" class="rejectedIcon"></lightning-icon>
+                                <lightning-icon if:true={doc.new} icon-name="utility:clear" size="small" class="newIcon"></lightning-icon>
+                                <span style="padding-left: 10px; font-size: 18px;">{doc.type}</span>
+                            </h2>
+                        </div>
+                    </template>
+                </lightning-accordion-section>
+
+                <lightning-accordion-section if:true={block3Documents} name="block3" label="Bloque 3">
+                    <template for:each={block3Docs} for:item="doc">
+                        <div key={doc}>
+                            <h2>
+                                <lightning-icon if:true={doc.validated} icon-name="utility:success" size="small" class="validatedIcon"></lightning-icon>
+                                <lightning-icon if:true={doc.pending} icon-name="utility:warning" size="small" class="yellowWarningIcon"></lightning-icon>
+                                <lightning-icon if:true={doc.rejected} icon-name="utility:clear" size="small" class="rejectedIcon"></lightning-icon>
+                                <lightning-icon if:true={doc.new} icon-name="utility:clear" size="small" class="newIcon"></lightning-icon>
+                                <span style="padding-left: 10px; font-size: 18px;">{doc.type}</span>
+                            </h2>
+                        </div>
+                    </template>
+                </lightning-accordion-section>
+
+            </lightning-accordion>
+        </div>
+    </article>
+</template>

@@ -1,0 +1,219 @@
+<!-- sldsValidatorIgnore -->
+<template>
+    <template if:false={showConsulta}>
+        <article class="slds-card">
+            <div class="slds-card__header slds-grid">
+                <header class="slds-media slds-media_center slds-has-flexi-truncate">
+                    <div class="slds-media__body">
+                        <h2 class="slds-card__header-title header-fix-ca">
+                            <div class="slds-card__header-link slds-truncate">
+                                <span>¿Cuál es el <strong>motivo</strong> por el que quieres usar la calculadora?</span>
+                            </div>
+                        </h2>
+                    </div>
+                </header>
+            </div>
+            <div class="slds-card__body slds-card__body_inner ca-fixed-height">
+                <!-- autofocus trap-->
+                <input class="slds-hide" autofocus />
+
+                <fieldset class="slds-form-element slds-align_absolute-center">
+                    <div class="slds-form-element__control">
+                        <!--Antonio (01)-->
+                        <div class="slds-visual-picker slds-visual-picker_vertical">
+                            <input type="radio" id="solicitarIncapacidad" value="solicitarIncapacidad"
+                                name="example-unique-name-35" onclick={handleSelection} />
+                            <label for="solicitarIncapacidad">
+                                <span
+                                    class="slds-visual-picker__figure slds-visual-picker__text slds-align_absolute-center">
+                                    <span>
+                                        <span class="slds-text-heading_small">Quiero valorar la posibilidad de solicitar
+                                            una incapacidad</span>
+                                    </span>
+                                </span>
+                                <span class="slds-icon_container slds-visual-picker__text-check">
+                                    <svg class="slds-icon slds-icon-text-check slds-icon_x-small" aria-hidden="true">
+                                        <use xlink:href="/_slds/icons/utility-sprite/svg/symbols.svg#check"></use>
+                                    </svg>
+                                </span>
+                            </label>
+                        </div>
+                        <!--Carolina (08). Si fecha superior a 30 días es Antonio (01)-->
+                        <div class="slds-visual-picker slds-visual-picker_vertical">
+                            <input type="radio" id="solicitudDenegada" value="solicitudDenegada"
+                                name="example-unique-name-35" onclick={handleSelection} />
+                            <label for="solicitudDenegada">
+                                <span
+                                    class="slds-visual-picker__figure slds-visual-picker__text slds-align_absolute-center">
+                                    <span>
+                                        <span class="slds-text-heading_small">El INSS me ha denegado la
+                                            incapacidad</span>
+                                    </span>
+                                </span>
+                                <span class="slds-icon_container slds-visual-picker__text-check">
+                                    <svg class="slds-icon slds-icon-text-check slds-icon_x-small" aria-hidden="true">
+                                        <use xlink:href="/_slds/icons/utility-sprite/svg/symbols.svg#check"></use>
+                                    </svg>
+                                </span>
+                            </label>
+                        </div>
+                        <template if:true={isCarolina}>
+                            <div class="ca-question-container">
+                                <h2 class="slds-text-heading_small">¿Cuándo te han denegado la incapacidad?</h2>
+                                <lightning-input data-name="fechaIPDenegada" type="date" variant="label-hidden"
+                                    onchange={handleChange} value={interview.FechaIpDenegada__c}
+                                    placeholder="Por ejemplo: 10/10/1980" max={today}></lightning-input>
+                            </div>
+                        </template>
+                        <!--Mauricio (11)-->
+                        <div class="slds-visual-picker slds-visual-picker_vertical">
+                            <input type="radio" id="accidente" value="accidente" name="example-unique-name-35"
+                                onclick={handleSelection} />
+                            <label for="accidente">
+                                <span
+                                    class="slds-visual-picker__figure slds-visual-picker__text slds-align_absolute-center">
+                                    <span>
+                                        <span class="slds-text-heading_small">He sufrido un accidente y quiero
+                                            información</span>
+                                    </span>
+                                </span>
+                                <span class="slds-icon_container slds-visual-picker__text-check">
+                                    <svg class="slds-icon slds-icon-text-check slds-icon_x-small" aria-hidden="true">
+                                        <use xlink:href="/_slds/icons/utility-sprite/svg/symbols.svg#check"></use>
+                                    </svg>
+                                </span>
+                            </label>
+                        </div>
+                        <!--Si fecha >2 meses es Pablo (03). Si fecha <2 meses es Montse (09).-->
+                        <div class="slds-visual-picker slds-visual-picker_vertical">
+                            <input type="radio" id="gradoSuperior" value="gradoSuperior" name="example-unique-name-35"
+                                onclick={handleSelection} />
+                            <label for="gradoSuperior">
+                                <span
+                                    class="slds-visual-picker__figure slds-visual-picker__text slds-align_absolute-center">
+                                    <span>
+                                        <span class="slds-text-heading_small">Quiero aumentar el grado de incapacidad
+                                            que tengo reconocido</span>
+                                    </span>
+                                </span>
+                                <span class="slds-icon_container slds-visual-picker__text-check">
+                                    <svg class="slds-icon slds-icon-text-check slds-icon_x-small" aria-hidden="true">
+                                        <use xlink:href="/_slds/icons/utility-sprite/svg/symbols.svg#check"></use>
+                                    </svg>
+                                </span>
+                            </label>
+                        </div>
+                        <template if:true={isPabloMontse}>
+                            <div class="ca-question-container">
+                                <h2 class="slds-text-heading_small">¿Cuándo te han reconocido la incapacidad?</h2>
+                                <lightning-input data-name="FechaIPReconocida" type="date" variant="label-hidden"
+                                    onchange={handleChange} value={interview.FechaIpReconocida__c}
+                                    placeholder="Por ejemplo: 10/10/1980" max={today}></lightning-input>
+                            </div>
+                        </template>
+                        <!--Manuel (04)-->
+                        <div class="slds-visual-picker slds-visual-picker_vertical">
+                            <input type="radio" id="reduccionPension" value="reduccionPension"
+                                name="example-unique-name-35" onclick={handleSelection} />
+                            <label for="reduccionPension">
+                                <span
+                                    class="slds-visual-picker__figure slds-visual-picker__text slds-align_absolute-center">
+                                    <span>
+                                        <span class="slds-text-heading_small">Me han reducido o retirado la
+                                            pensión</span>
+                                    </span>
+                                </span>
+                                <span class="slds-icon_container slds-visual-picker__text-check">
+                                    <svg class="slds-icon slds-icon-text-check slds-icon_x-small" aria-hidden="true">
+                                        <use xlink:href="/_slds/icons/utility-sprite/svg/symbols.svg#check"></use>
+                                    </svg>
+                                </span>
+                            </label>
+                        </div>
+                        <template if:true={isManuel}>
+                            <div class="ca-question-container">
+                                <h2 class="slds-text-heading_small">¿Cuándo te han reducido o retirado la incapacidad?
+                                </h2>
+                                <lightning-input data-name="FechaIPReducida" type="date" variant="label-hidden"
+                                    onchange={handleChange} value={interview.FechaIpReducida__c}
+                                    placeholder="Por ejemplo: 10/10/1980" max={today}></lightning-input>
+                            </div>
+                        </template>
+                        <!--Otro (99)-->
+                        <div class="slds-visual-picker slds-visual-picker_vertical">
+                            <input type="radio" id="otro" value="otro" name="example-unique-name-35"
+                                onclick={handleSelection} />
+                            <label for="otro">
+                                <span
+                                    class="slds-visual-picker__figure slds-visual-picker__text slds-align_absolute-center">
+                                    <span>
+                                        <span class="slds-text-heading_small">Otro</span>
+                                    </span>
+                                </span>
+                                <span class="slds-icon_container slds-visual-picker__text-check">
+                                    <svg class="slds-icon slds-icon-text-check slds-icon_x-small" aria-hidden="true">
+                                        <use xlink:href="/_slds/icons/utility-sprite/svg/symbols.svg#check"></use>
+                                    </svg>
+                                </span>
+                            </label>
+                        </div>
+                        <template if:true={isBuyerPersonaOtros}>
+                            <div class="ca-question-container">
+                                <h2>Expón brevemente su situación</h2>
+                                <lightning-input type="text" variant="label-hidden" data-name="textOtros"
+                                    onchange={handleChange} value={interview.BuyerPersonaTextOtro__c}
+                                    max-length="100"></lightning-input>
+                                <div class="showCount">{charCount}</div>
+                            </div>
+                        </template>
+                    </div>
+                </fieldset>
+            </div>
+            <footer class="slds-card__footer">
+                <div class="slds-clearfix">
+                    <div class="slds-float_left">
+                        <button class="slds-button slds-button_outline-brand" onclick={handleClick}
+                            name="back">Volver</button>
+                    </div>
+                    <div class="slds-float_right">
+                        <template if:true={preventNext}>
+                            <button class="slds-button slds-button_brand" onclick={handleClick} name="next"
+                                disabled>Siguiente</button>
+                        </template>
+                        <template if:false={preventNext}>
+                            <button class="slds-button slds-button_brand" onclick={handleClick}
+                                name="next">Siguiente</button>
+                        </template>
+                    </div>
+                </div>
+            </footer>
+        </article>
+    </template>
+    <template if:true={showConsulta}>
+        <article class="slds-card">
+            <div class="slds-card__header slds-grid">
+                <header class="slds-media slds-media_center slds-has-flexi-truncate">
+                    <div class="slds-media__body">
+                        <h2 class="slds-card__header-title header-fix-ca">
+                            <div class="slds-card__header-link slds-truncate">
+                                <span>Te recomendamos una consulta online privada</span>
+                            </div>
+                        </h2>
+                    </div>
+                </header>
+            </div>
+            <div class="slds-card__body slds-card__body_inner ca-fixed-height">
+                <p>
+                    Gracias por usar nuestra calculadora, en base a los datos que nos has proporcionado, te recomendamos
+                    una
+                    consulta online privada con uno de nuestros abogados expertos, para que pueda hacer un análisis
+                    específico de tu situación y guiarte acerca de los siguientes pasos a seguir.
+                </p>
+            </div>
+            <div class="slds-m-top_medium">
+                <lightning-button label="Programar consulta" onclick={handleProgramarConsulta}
+                    variant="brand"></lightning-button>
+            </div>
+        </article>
+    </template>
+</template>

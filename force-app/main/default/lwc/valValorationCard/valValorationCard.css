@@ -1,0 +1,72 @@
+.mobileTextCenter {
+    text-align: center;
+}
+
+.mobilebuttonCenter {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.slds-card, .defaultCard {
+    width: 50%;
+}
+
+.yellowWarningIcon {
+    --sds-c-icon-color-foreground-default: #ffa019;
+    padding-right: 3px;
+}
+
+.redWarningIcon {
+    --sds-c-icon-color-foreground-default: #bf4242;
+    padding-right: 3px;
+}
+
+.validatedIcon {
+    margin-right: 5px;
+}
+
+/* Additional styling */
+
+.card-title {
+    font-family: 'Quicksand', Arial, sans-serif;
+    font-weight: bold; 
+    font-size: 2.35rem;
+    line-height: 2.5rem;
+    margin-bottom: .25rem;
+}
+
+.card-subtitle {
+    font-family: 'Source Sans 3', sans-serif;
+    letter-spacing: .15rem;
+    line-height: 1.35;
+    text-transform: uppercase;
+    color: #737373;
+    font-weight: bold;
+    font-size: .9rem;
+    padding: 0px;
+    margin-top: .5rem;
+}
+
+.card-status {
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 1.15rem;
+    margin-top: 20px; 
+    font-weight: bold;
+    color: #383838;
+}
+
+@media screen and (max-width: 750px) {
+
+    .slds-card, .defaultCard {
+        width: 90%;
+    }
+
+    .mobileTextCenter > h2 {
+        font-size: 30px;
+    }
+
+    .mobileTextCenter > h3 {
+        font-size: 12px;
+    }
+}

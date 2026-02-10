@@ -1,0 +1,65 @@
+<template>
+    <lightning-card title="Comentarios" icon-name="standard:case_comment">
+        <template if:true={loading}>
+            <lightning-spinner alternative-text="Loading"></lightning-spinner>
+        </template>
+        <template if:true={showCommentsByArticle}>
+            <template for:each={commentsByArticle} for:item="comment">
+                <lightning-layout flexibility="auto" padding="around-small" key={comment.Id}>
+                    <lightning-layout-item class="slds-scrollable" padding="around-small">
+                        <a href={comment.Url} target="_blank">
+                            <p>{comment.CreatedBy.Name} - <small>{comment.Date}</small></p>
+                        </a>
+                        <p>
+                            <lightning-formatted-rich-text value={comment.Body__c}></lightning-formatted-rich-text>
+                        </p>
+                        <a href="javascript:void(0);" padding="around-small" data-id={comment.Id} onclick={handleReply}>Responder </a>
+                        <a if:true={comment.DeleteComment} href="javascript:void(0);" padding="around-small" data-id={comment.Id} onclick={handleDelete}> Eliminar</a>
+                        <template if:true={comment.responses.length}>
+                            <template for:each={comment.responses} for:item="response">
+                                <div key={response.Id} class="slds-m-left_medium slds-m-top_small">
+                                    <lightning-layout-item>
+                                        <a href={response.Url} target="_blank">
+                                            <p>{response.CreatedBy.Name} - <small>{response.Date}</small></p>
+                                        </a>
+                                        <p>
+                                            <lightning-formatted-rich-text value={response.Body__c}></lightning-formatted-rich-text>
+                                        </p>
+                                        <a if:true={response.DeleteComment} href="javascript:void(0);" padding="around-small" data-id={response.Id} onclick={handleDelete}>Eliminar</a>
+                                    </lightning-layout-item>
+                                </div>
+                            </template>
+                        </template>
+                    </lightning-layout-item>
+                </lightning-layout>
+            </template>
+        </template>
+
+        <template if:false={showCommentArea}>
+            <lightning-layout class="slds-border_bottom">
+                <lightning-layout-item padding="around-small" class="slds-float_right">
+                    <lightning-button label="Nuevo Comentario" variant="brand" onclick={handleOpenTextArea}></lightning-button>
+                </lightning-layout-item>
+            </lightning-layout>
+        </template>
+
+        <template if:true={showCommentArea}>
+            <lightning-layout>
+                <lightning-layout-item padding="around-small">
+                    <lightning-input-rich-text disabled-categories="INSERT_CONTENT" value={newComment} onchange={handleChange}></lightning-input-rich-text>
+                </lightning-layout-item>
+            </lightning-layout>
+            <lightning-layout class="slds-border_bottom">
+                <lightning-layout-item if:false={commentSelectedReply} padding="around-small" class="slds-float_right">
+                    <lightning-button label="Comentar" variant="brand" onclick={handlePostClick}></lightning-button>
+                </lightning-layout-item>
+                <lightning-layout-item if:true={commentSelectedReply} padding="around-small" class="slds-float_right">
+                    <lightning-button label="Responder" variant="brand" onclick={handlePostReply}></lightning-button>
+                </lightning-layout-item>
+                <lightning-layout-item padding="around-small" class="slds-float_right">
+                    <lightning-button label="Volver" variant="neutral" onclick={handleReturn}></lightning-button>
+                </lightning-layout-item>
+            </lightning-layout>
+        </template>
+    </lightning-card>
+</template>

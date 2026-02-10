@@ -1,0 +1,25 @@
+<template>
+    <template if:true={loading}>
+        <div class={preloaderClass}>
+            <!-- <div class="ca-logo-loader">
+                <p class="logo"><img width="60" height="60" src="https://www.campmanyabogados.com/hubfs/Campmany%20Abogados/Branding/Logo/2023/campmany_logo_mono.svg" alt="Campmany Abogados" title="Campmany Abogados"></p>
+            </div> -->
+            <div class="spinner-container">
+                <div class="dot dot1"></div>
+                <div class="dot dot2"></div>
+                <div class="dot dot3"></div>
+            </div>
+            <div class="preloader-text">Cargando valoración...</div>
+        </div>
+    </template>
+
+    <template if:false={loading}>
+            <div class="fade-in-container">
+                <c-val-main-flow
+                    buyer-persona={buyerPersona}
+                    valoracion-id={valoracionId}
+                    account-id={accountFirstName.Id}>
+                </c-val-main-flow>
+            </div>
+        </template>
+</template>

@@ -1,0 +1,14 @@
+<template>
+    <article style="background-color: #fafafa; width: 95%; margin: 0 auto; border: 1px solid #c9c9c9; border-bottom: none; border-radius: 5px 5px 0px 0px;">
+        <template if:true={client}>
+            <lightning-card title="Tipificación de documentos rechazados" icon-name="custom:custom40" style="background-color: #f3f3f3;">
+                <lightning-datatable
+                    data={client.documentList} 
+                    columns={COLUMNS} 
+                    key-field="id"
+                    hide-checkbox-column="true">
+                </lightning-datatable>
+            </lightning-card>
+        </template>
+    </article>
+</template>

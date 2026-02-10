@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>APSentenceResult__c</fullName>
+    <label>Resultado sentencia AP</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Estima recurso con costas</fullName>
+                <default>false</default>
+                <label>Estima recurso con costas</label>
+            </value>
+            <value>
+                <fullName>Estima recurso sin costas</fullName>
+                <default>false</default>
+                <label>Estima recurso sin costas</label>
+            </value>
+            <value>
+                <fullName>Estima parcialmente recurso</fullName>
+                <default>false</default>
+                <label>Estima parcialmente recurso</label>
+            </value>
+            <value>
+                <fullName>Desestima recurso con costas</fullName>
+                <default>false</default>
+                <label>Desestima recurso con costas</label>
+            </value>
+            <value>
+                <fullName>Desestima recurso sin costas</fullName>
+                <default>false</default>
+                <label>Desestima recurso sin costas</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

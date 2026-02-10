@@ -1,0 +1,403 @@
+.attachment-container {
+    max-width: 600px;
+    margin: 0 auto;
+    display: flex
+;
+    justify-content: center;
+}
+
+.mobile-text-center {
+    text-align: center;
+}
+
+.mobile-button-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mobile-text-center h2 {
+    font-size: 30px;
+    line-height: 1.15;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px; /* separación icono-título */
+}
+
+/*.mobile-text-center  h3,
+.mobile-text-center a h3 {
+    font-family: 'Source Sans 3', sans-serif;
+    letter-spacing: .15rem;
+    line-height: 1.15;
+    text-transform: uppercase;
+    color: #686868;
+    font-weight: bold;
+    font-size: .85rem;
+    padding: 0px;
+    margin-top: .5rem;
+}*/
+
+.mobile-text-center h2,
+.mobile-text-center h3,
+.mobile-text-center h4 {
+    overflow-wrap: break-word;
+}
+
+.mobile-footer {
+    width: 80%;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.slds-card {
+    width: 50%;
+}
+
+/* ✅ ICON COLORS */
+.yellow-warning-icon {
+    --sds-c-icon-color-foreground-default: #ffa019;
+    padding-right: 3px;
+}
+
+.orange-warning-icon {
+    --sds-c-icon-color-foreground-default: #d2735e;
+    padding-right: 3px;
+}
+
+.red-warning-icon {
+    --sds-c-icon-color-foreground-default: #bf4242;
+    padding-right: 3px;
+}
+
+.green-success-icon {
+    --sds-c-icon-color-foreground-default: #2ecc71; /* verde success */
+    padding-right: 3px;
+}
+
+.gray-upload-icon {
+    --sds-c-icon-color-foreground-default: #8e8e8e;
+    padding-right: 3px;
+}
+
+/* ✅ ESTADOS TARJETA */
+.article-card.validated {
+    border: 2px solid green;
+}
+
+.article-card.pending {
+    border: 2px solid orange;
+}
+
+.article-card.rejected {
+    border: 2px solid red;
+    box-shadow: 0px 1px 20px 5px #c9563d7a;
+    margin-bottom: 2rem;
+}
+
+.article-card {
+    background-color: #fafafa;
+    box-shadow: none;
+    margin-bottom: 10px;
+    border: none;
+}
+
+/* ✅ LINK CAMBIAR DOCUMENTO */
+.change-document-link {
+    color: #c0392b;
+    cursor: pointer;
+    text-decoration: underline;
+    font-weight: bold;
+    display: inline-block;
+    margin-top: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.change-document-link:hover {
+    color: #e74c3c;
+}
+
+/* ✅ RESPONSIVE */
+@media screen and (max-width: 750px) {
+    .slds-card {
+        width: 90%;
+    }
+
+    .mobile-text-center > h2 {
+        font-size: 26px;
+    }
+
+    .mobile-text-center > h3,
+    .mobile-text-center > a > h3 {
+        font-size: .85rem;
+    }
+}
+
+/** 2.0 **/
+
+.uploaded-container {
+    background-color: #e0ffe0;
+    border: 1px solid #00a000;
+    padding: 1rem;
+    border-radius: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.uploaded-text {
+    color: #00a000;
+    font-weight: bold;
+}
+
+.normal-container {
+    padding: 1rem;
+}
+
+.document-container {
+    border-radius: 1rem;
+}
+
+.uploaded-document-message h2 {
+    font-family: 'Quicksand', 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 1.35rem;
+    line-height: 1.5rem;
+    text-align: center;
+}
+
+.uploaded-document-submessage {
+    gap: .25rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 1rem auto;
+}
+
+.uploaded-document-submessage svg {
+    max-width: 1.15rem !important;
+    width: 1.15rem;
+}
+
+.uploaded-document-submessage h3 {
+    font-family: 'Source Sans 3', Arial, sans-serif;
+    font-size: 1rem;
+    font-weight: 500;
+    color: #383838;
+}
+
+.uploaded-document-filename p {
+    font-family: 'Source Sans 3', Arial, sans-serif;
+    font-size: .85rem;
+    line-height: 1rem;
+}
+
+p.rejection-instructions {
+    font-family: 'Source Sans 3', Arial, sans-serif;
+    font-size: .85rem;
+    line-height: 1rem;
+}
+
+.val-button {
+    font-family: 'Quicksand', Arial, sans-serif;
+    font-weight: 600;
+    font-size: 1.15rem;
+    box-shadow: rgb(220, 220, 220) 1px 1px 10px 0px;
+    border: 1px solid rgb(227, 227, 227);
+    margin-top: 1.5rem;
+    z-index: 1;
+    background-color: white;
+    color: rgb(56, 56, 56);
+    padding: 15px 30px;
+    border-radius: 0.5rem;
+}
+
+.send-doc {
+    font-size: 1.15rem;
+    font-weight: 600;
+    background: linear-gradient(to right, rgb(226, 143, 122), rgb(202, 87, 62));
+    color: white;
+    padding: 15px 30px;
+    border: 0px;
+    font-family: 'Quicksand', Arial, sans-serif;
+    border-radius: 0.5rem;
+}
+
+button.val-button.val-secondary-button {
+    background: #ffffff;
+    border: 1px solid #383838;
+    color: #383838;
+    border-style: dashed;
+}
+
+.ca-question-container h3 {
+    font-size: .95rem;
+    font-family: 'Source Sans 3', Arial, sans-serif;
+    font-weight: 600;
+    letter-spacing: .25rem;
+    color: #5d5d5d;
+    margin: 1rem auto;
+}
+
+.ca-question-container p {
+    font-size: .9rem;
+    font-family: 'Source Sans 3', Arial, sans-serif;
+    line-height: 1.5rem;
+    margin: .25rem auto .75rem;
+}
+
+h2.validating-document {
+    font-family: 'Quicksand', 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 1.15rem !important;
+    line-height: 1.35rem;
+    text-align: center;
+}
+
+path.validating-icon {
+    fill: #ffc164;
+}
+
+path.success-element-icon {
+    fill: #5ece70;
+}
+
+.validating-document-message svg {
+    max-width: 1.75rem;
+    width: 1.75rem;
+}
+
+.validating-document-message {
+    display: flex;
+    justify-content: center;
+    gap: .35rem;
+    align-items: center;
+}
+
+.existing-documents-box {
+    border: none;
+    background: #ffffff;
+    border-radius: .5rem;
+    margin: 1rem auto 0;
+    max-width: 100%;
+    word-wrap: break-word;
+    display: flex;
+    flex-flow: column;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem 1rem;
+}
+
+.existing-documents-display {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.existing-documents-display svg {
+    max-width: 1.5rem;
+    width: 1.5rem;
+}
+
+.existing-documents-display span {
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    width: 250px;
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    font-family: 'Montserrat', Arial, sans-serif;
+    font-weight: 400;
+    font-size: .8rem;
+}
+
+.pending-upload-container {
+    display: flex;
+    flex-flow: column;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    background: #ffffff;
+    border-radius: .5rem;
+    padding: 1rem 1rem 2.5rem;
+}
+
+.pending-upload-container svg {
+    max-width: 2.5rem;
+    margin: .25rem auto 1rem;
+}
+
+.pending-upload-container h3 {
+    margin: 1rem auto .25rem;
+    font-family: 'Source Sans 3', Arial, sans-serif;
+    font-size: 1rem;
+    font-weight: 500;
+    letter-spacing: 0;
+    line-height: 1.35rem;
+}
+
+p.upload-multiple-documents-footnote {
+    padding: 1rem;
+    background: #fff4f5;
+    color: #383838;
+    font-size: .85rem;
+    line-height: 1.35rem;
+}
+
+p.pending-upload-filename {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+p.pending-upload-filename span {
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    width: 250px;
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.rejected-uploaded-document {
+    padding: 1rem 2rem 2rem;
+    background: #fff4f5;
+    margin: 1.5rem auto;
+    border-radius: 1rem;
+}
+
+p.rejection-reason {
+    font-family: 'Source Sans 3';
+    font-size: 1rem;
+    margin: 1rem auto;
+}
+
+p.rejection-reason-description {
+    font-family: 'Source Sans 3';
+    font-size: .9rem;
+    line-height: 1.15rem;
+}
+
+.rejected-document-support.slds-m-top_small {
+    text-align: center;
+    padding: 1rem 2rem 2rem;
+    background: #fff4f5;
+    margin: 2rem auto 0;
+    border-radius: 1rem;
+}
+
+@media screen and (max-width: 768px) {
+    .document-container {
+        padding: 2rem 1rem !important;
+        max-width: 560px !important;
+    }
+    .existing-documents-display, p.pending-upload-filename {
+    width: 175px;
+    }
+    .rejected-uploaded-document {
+        padding: 1rem 1rem 2rem;
+    }
+}

@@ -1,0 +1,74 @@
+.disease-questions {
+    max-width: 600px;
+    margin: 1rem auto 2rem;
+    padding: 1rem;
+    background: #f8f8f8;
+    border-radius: .5rem;
+}
+
+.disease-questions-title {
+    max-width: 600px;
+    margin: 2rem auto 0;
+    padding: 2rem 2rem 1rem;
+}
+
+.disease-questions-title h2 {
+    font-family: 'Quicksand', 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 1.15rem;
+    line-height: 1.35rem;
+    text-align: center;
+}
+
+.summary-card {
+    background: #f8f8f8;
+    border-radius: .5rem;
+    padding: 1rem;
+    margin-bottom: 1rem;
+}
+
+.summary-card h3 {
+    font-size: 1.15rem;
+    line-height: 1.35rem;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+    font-family: 'Source Sans 3', 'Montserrat', sans-serif;
+}
+
+.summary-card p {
+    font-family: 'Source Sans 3', 'Montserrat', sans-serif;
+    font-size: .95rem;
+    margin: 0.25rem 0;
+}
+
+.summary-card p strong {
+    color: #383833;
+    font-weight: 600;
+    font-size: .95rem;
+    filter: grayscale(.25);
+}
+
+.footnote {
+    font-size: 11px;
+    color: #555;
+    margin-top: 2rem;
+    text-align: center;
+}
+
+.separator {
+    border-top: 1px solid #ddd;
+    margin: 1rem auto;
+    max-width: 600px;
+}
+
+@media (max-width: 480px) {
+
+    .disease-questions-title {
+        max-width: 600px;
+        margin: 0rem auto 0;
+        padding: 1rem 2rem 1rem;
+    }
+    .disease-questions-title h2 {
+        font-size: 1.15rem;
+    }
+}

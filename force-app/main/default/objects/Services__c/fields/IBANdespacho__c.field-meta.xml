@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>IBANdespacho__c</fullName>
+    <externalId>false</externalId>
+    <formula>CASE(Oportunidad__r.Responsible__r.City_custom__c,
+&quot;Barcelona&quot;, &apos;ES72 0081 0026 7900 0155 2657&apos;, 
+&quot;Madrid&quot;, &apos;ES50 0049 5109 4720 1615 4057&apos;, &apos;ES72 0081 0026 7900 0155 2657&apos;)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>IBANdespacho</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>InsuranceType__c</fullName>
+    <label>Tipo de seguro</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Individual</fullName>
+                <default>false</default>
+                <label>Individual</label>
+            </value>
+            <value>
+                <fullName>Empresa</fullName>
+                <default>false</default>
+                <label>Empresa</label>
+            </value>
+            <value>
+                <fullName>Colectivo</fullName>
+                <default>false</default>
+                <label>Colectivo</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

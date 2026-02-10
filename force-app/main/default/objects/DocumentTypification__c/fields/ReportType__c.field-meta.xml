@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ReportType__c</fullName>
+    <label>Tipo Informe</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Asistencial</fullName>
+                <default>false</default>
+                <label>Asistencial</label>
+            </value>
+            <value>
+                <fullName>Prueba médica</fullName>
+                <default>false</default>
+                <label>Prueba médica</label>
+            </value>
+            <value>
+                <fullName>Pericial</fullName>
+                <default>false</default>
+                <label>Pericial</label>
+            </value>
+            <value>
+                <fullName>Urgencias</fullName>
+                <default>false</default>
+                <label>Urgencias</label>
+            </value>
+            <value>
+                <fullName>Intervención quirurgica</fullName>
+                <default>false</default>
+                <label>Intervención quirurgica</label>
+            </value>
+            <value>
+                <fullName>Otros</fullName>
+                <default>false</default>
+                <label>Otros</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>File_Size_400MB</fullName>
+    <columns>NAME</columns>
+    <columns>Salesforce_File_Title__c</columns>
+    <columns>Salesforce_File_Size__c</columns>
+    <columns>Salesforce_File_Id__c</columns>
+    <columns>Salesforce_File_Download_Link__c</columns>
+    <columns>Salesforce_File_Upload_Link__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Salesforce_File_Size__c</field>
+        <operation>greaterThan</operation>
+        <value>403967604</value>
+    </filters>
+    <filters>
+        <field>S3_File__c</field>
+        <operation>equals</operation>
+    </filters>
+    <label>File Size &gt; 400MB</label>
+</ListView>

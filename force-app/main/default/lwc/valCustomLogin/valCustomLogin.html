@@ -1,0 +1,89 @@
+<template >
+    <div if:true={showSpinner} class="exampleHolder">
+        <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+    </div>
+    <div style="width: 90%; margin-left: auto; margin-right: auto;">
+        <article class="slds-card" style="background-color: #fafafa; box-shadow: none;">
+            <div class="slds-card__body slds-card__body_inner ca-fixed-height">
+                <template if:true={showPass}>
+                    <!-- PASSWORD SCREEN -->
+                    <div class="ca-question-container val-login">
+                        <h2 class="val-login-title mobileTextCenter">{LABELS.PasswdTitle}</h2>
+                        <h4 class="val-login-subtitle mobileTextCenter">{LABELS.PasswdSubtitle}</h4>
+                        <div class="val-login-subtext">
+                            <span class="val-login-subtext-message">Una vez creado tu usuario, podrás acceder a tu valoración mediante tu correo electrónico y la contraseña que has elegido.</span>
+                        </div>
+                        <div class="val-login-input slds-form-element__control slds-input-has-icon slds-input-has-icon_right mobileInputContainer" style="text-align: left; position: relative;">
+                            <!-- Password Input Field -->
+                            <lightning-input 
+                                style="font-family: 'Source Sans 3', Arial, sans-serif; font-size: 1.15rem; border: 0px; margin-top: 10px; z-index: 1;" 
+                                data-name="pass" 
+                                class="slds-form-element input-no-border mobileInputCenter" 
+                                variant="label-hidden" 
+                                type={inputType}
+                                value={password} 
+                                onchange={handleInput} 
+                                placeholder="Introduce una contraseña">
+                            </lightning-input>
+                        
+                            <!-- Toggle Visibility Button (Eye Icon) -->
+                            <lightning-button-icon 
+                                icon-name={eyeIcon} 
+                                variant="bare" 
+                                alternative-text="Mostrar/Ocultar contraseña" 
+                                onclick={togglePasswordVisibility} 
+                                class="password-toggle"
+                                size="large"
+                                style="position: absolute; right: 2.5rem; top: 1.25rem; z-index: 2;">
+                            </lightning-button-icon>
+                        </div>
+                        
+                     <div class="val-login-tips">
+                        <p class="mobilePasswdText" style="font-family: 'Quicksand', Arial, sans-serif; color: #737373; font-weight: bold; font-size: 12px;">La contraseña debe tener, al menos:</p>
+                        <ul style="font-family: 'Quicksand', Arial, sans-serif; font-weight: bold; color: #737373; font-size: 12px; padding-left: 7px;" class="mobilePasswdText">
+                            <li>&bull; 8 caracteres</li>
+                            <li>&bull; 1 letra mayúscula</li>
+                            <li>&bull; 1 número</li>
+                        </ul>
+                     </div>
+                    </div>
+                    <div class="slds-float_right mobilebuttonCenter" style="float: none !important;">
+                        <button style="margin: 0 auto; font-size: 18px; font-weight: 600; background: linear-gradient(to right, #e28f7a, #ca573e); color: white; padding: 15px 30px; border: 0px; font-family: 'Quicksand', Arial, sans-serif; border-radius: .5rem;" 
+                            onclick={handleSubmit}>Confirmar<!-- <lightning-icon icon-name="utility:forward" alternative-text="Confirmar" title="Confirmar" variant="inverse" size="xx-small"></lightning-icon>--></button>
+                    </div>
+                </template>
+
+                <!-- DNI SCREEN -->
+                <template if:true={showDni}>
+                    <div class="ca-question-container mobileTextCenter val-login-container">
+                        <h2 class="val-login-title">{LABELS.DNITitle}</h2>
+                        <h4 class="val-login-subtitle">{LABELS.Subtitle}</h4>
+                        <div class="val-login-subtext">
+                            <span class="val-login-subtext-message">Para poder identificarte e iniciar tu valoración gratuita de manera segura y confidencial, necesitamos que introduzcas tu DNI.</span>
+                        </div>
+                        <div class="val-login-input slds-form-element__control slds-input-has-icon slds-input-has-icon_left mobileInputContainer" style="text-align: left; position: relative;">
+                             <!--  <lightning-icon icon-name="utility:identity" size="small" title="" style="position: absolute; z-index: 2; top: 1.65rem; left: .9rem;"></lightning-icon> -->
+                            <lightning-input id="inputField" style="font-family: 'Source Sans 3', Arial, sans-serif; font-size: 1.15rem; border: 0px; margin-top: 10px; z-index: 1;" data-name="dni" class="slds-form-element input-no-border mobileInputCenter" variant="label-hidden" type="text"
+                            onchange={handleInput} placeholder={LABELS.DNIPlaceholder}></lightning-input>
+                        </div>
+                    </div>
+                    <div class="slds-float_right mobilebuttonCenter" style="float: none !important;">
+                        <button style="margin: 0 auto; font-size: 18px; font-weight: 600; background: linear-gradient(to right, #e28f7a, #ca573e); color: white; padding: 15px 30px; border: 0px; font-family: 'Quicksand', Arial, sans-serif; border-radius: .5rem;" 
+                            onclick={handleDNI}>Continuar<!-- <lightning-icon icon-name="utility:forward" alternative-text="Continuar" title="Continuar" variant="inverse" size="xx-small"></lightning-icon>--></button>
+                    </div>
+                </template>
+                <template if:true={showErrorMsg}>
+                    {errorMsg}
+                </template>
+                <div style="text-align: center; margin-top: 25px;" class="mobileFooter">
+                    <p style="color: #a6a6a6; font-family: 'Quicksand', Arial, sans-serif; font-size: 12px;">Al continuar, autorizas a Campmany Abogados SLU a almacenar, tratar y utilizar tus datos en base a nuestra <a style="color: #a8a8a8 !important; font-weight: normal; text-decoration: underline" target="_blank" href="https://www.campmanyabogados.com/politica-privacidad">Politica de privacidad.</a></p>
+                </div>
+            </div>
+        </article>
+
+        <!-- <div class="ca-above-hero-image">
+            <img loading="lazy" style="width:100%; height: auto;" src="https://www.campmanyabogados.com/hubfs/Campmany%20Abogados/Im%C3%A1genes/Assets/Home/ca-homepage.svg" alt="ca-homepage" aria-label="ca-homepage">
+           </div> -->
+    </div>
+    
+</template>

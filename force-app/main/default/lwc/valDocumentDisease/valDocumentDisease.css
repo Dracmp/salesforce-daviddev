@@ -1,0 +1,72 @@
+.input-no-border {
+    --lwc-shadowButtonFocus: 0;
+    --lwc-borderWidthThin: 0;
+    --slds-c-input-shadow-focus: 0;
+    --sds-c-input-shadow-focus: 0;
+}
+
+.mobileTextCenter {
+    text-align: center;
+}
+
+.mobilebuttonCenter {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mobileTextCenter > h2 {
+    font-size: 1.625rem;
+    line-height: 1.875rem;
+    margin-top: .5rem;
+}
+
+.mobileTextCenter > h3 {
+    font-size: 1rem;
+    line-height: 1.25rem;
+}
+
+.mobileInputContainer {
+    width: 80%;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.mobileFooter {
+    width: 80%;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.slds-card {
+    width: 50%;
+}
+
+.yellowWarningIcon {
+    --sds-c-icon-color-foreground-default: #ffa019;
+    padding-right: 3px;
+}
+
+.redWarningIcon {
+    --sds-c-icon-color-foreground-default: #bf4242;
+    padding-right: 3px;
+}
+
+@media screen and (max-width: 750px) {
+
+    .slds-card {
+        width: 90%;
+    }
+
+    .mobileTextCenter > h2 {
+        font-size: 1.375rem;
+        line-height: 1.5rem;
+    }
+
+    .mobileTextCenter > h3 {
+        font-size: 1rem;
+        line-height: 1.25rem;
+    }
+}

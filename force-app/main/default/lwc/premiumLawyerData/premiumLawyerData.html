@@ -1,0 +1,15 @@
+<template>
+    <lightning-layout>
+        <template if:true={lawyer.data}>
+            <lightning-layout-item size="6" class="slds-align_absolute-center slds-p-right_x-small">
+                <div>
+                    Tu abogado Premium, <strong>{lawyer.data.FirstName}</strong>, experto en Derecho Laboral y de la Seguridad Social,
+                    <strong> ya está disponible</strong> para ti. Confía en su <strong>experiencia y conocimiento</strong>.
+                </div>
+            </lightning-layout-item>
+            <lightning-layout-item size="6" class="slds-p-left_x-small">
+                <img src={lawyer.data.FullPhotoUrl} />
+            </lightning-layout-item>
+        </template>
+    </lightning-layout>
+</template>

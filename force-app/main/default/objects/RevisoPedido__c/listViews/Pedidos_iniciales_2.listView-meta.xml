@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Pedidos_iniciales_2</fullName>
+    <columns>NAME</columns>
+    <columns>Clase_Servicio__c</columns>
+    <columns>PersonAccount__c</columns>
+    <columns>Abogado__c</columns>
+    <columns>OWNER.ALIAS</columns>
+    <columns>CREATEDBY_USER.ALIAS</columns>
+    <columns>CREATED_DATE</columns>
+    <columns>Departamento__c</columns>
+    <columns>Expediente__c</columns>
+    <columns>Fecha_pedido__c</columns>
+    <columns>Precio__c</columns>
+    <columns>OBJECT_ID</columns>
+    <columns>Type__c</columns>
+    <columns>SituacionPago__c</columns>
+    <columns>Comments__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Fecha_pedido__c</field>
+        <operation>greaterOrEqual</operation>
+        <value>THIS_YEAR</value>
+    </filters>
+    <filters>
+        <field>Type__c</field>
+        <operation>equals</operation>
+        <value>01</value>
+    </filters>
+    <filters>
+        <field>Precio__c</field>
+        <operation>equals</operation>
+        <value>600</value>
+    </filters>
+    <label>Pedidos iniciales .2</label>
+</ListView>

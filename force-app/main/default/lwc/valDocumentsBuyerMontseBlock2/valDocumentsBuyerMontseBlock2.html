@@ -1,0 +1,85 @@
+<template>
+    <div if:true={showSpinner} class="exampleHolder">
+        <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+    </div>
+    <div style="margin-bottom: 50px;" if:true={show2Block}>
+
+        <!-- TU VALORACION SCREEN -->
+        <c-val-valoration-card if:true={yourValorationCheking} warning body={LABELS.YourValorationCheckingBody}></c-val-valoration-card>
+        <c-val-valoration-card if:true={yourValorationWaiting} warning body={LABELS.YourValorationWaitingBody}></c-val-valoration-card>
+        <c-val-valoration-card if:true={yourValorationInValidation} warning body={LABELS.YourValorationInValidationBody}></c-val-valoration-card>
+        <c-val-valoration-card if:true={yourValorationError} error showbutton onerrorclick={travelToErrorCard} body={LABELS.YourValorationErrorBody}></c-val-valoration-card>
+        <c-val-valoration-card if:true={yourValorationValidated} finished body={LABELS.YourValorationCompletedBody}></c-val-valoration-card>
+
+        <!-- INFORMACION MEDICA SCREEN -->
+        <template if:true={medicalInformationVisible}>
+            <article class="slds-card" style="background-color: #fafafa; box-shadow: none; margin-bottom: 10px;">
+                <div class="slds-card__body slds-card__body_inner ca-fixed-height;" style="padding: 20px 10px;">
+                    <div class="ca-question-container mobileTextCenter">
+                        <h2 style="font-family: 'Quicksand', Arial, sans-serif; font-weight: bold;">{LABELS.MedicalInformationTitle}</h2>
+                    <h4 if:false={medicalInformationQuestionsAnsered} style="font-family: 'Source Sans 3', Arial, sans-serif; color: #383838; font-size: 16px; max-width: 85%; margin: 1rem auto;">{LABELS.MedicalInformationBodyQuestions}</h4>
+                    <h4 if:true={medicalInformationQuestionsAnsered} style="font-family: 'Source Sans 3', Arial, sans-serif; color: #383838; font-size: 16px; max-width: 85%; margin: 1rem auto;">{LABELS.MedicalInformationBodyAnswered}</h4>
+                    </div>
+                    <div class="slds-float_right mobilebuttonCenter" style="float: none !important; margin-top: 10px;">
+                        <button style="font-size: 18px; font-weight: 600; background: linear-gradient(to right, #e28f7a, #ca573e); color: white; padding: 15px 30px; border: 0px; font-family: 'Quicksand', Arial, sans-serif; border-radius: .5rem;" 
+                            onclick={handleBlockChange}>Continuar <lightning-icon icon-name="utility:forward" alternative-text="Confirmar" title="Confirmar" variant="inverse" size="xx-small"></lightning-icon></button>
+                    </div>
+                </div>
+            </article>
+        </template>
+
+        <!-- BENEFICIOS ADICIONALES SCREEN -->    
+        <template if:true={additionalBenefitsOptional}>
+            <article class="slds-card" style="box-shadow: none; margin-bottom: 10px;">
+                <div class="slds-card__body slds-card__body_inner ca-fixed-height" style="padding: 20px 10px;">
+                    <div class="ca-question-container mobileTextCenter">
+                        <h2 style="font-family: 'Quicksand', Arial, sans-serif; font-weight: bold;">{LABELS.AdditionalBenefitsTitle}</h2>
+                        <h4 style="font-family: 'Source Sans 3', Arial, sans-serif; color: #383838; font-size: 16px; margin-top: 20px; margin-top: 15px; margin-bottom: 15px;">{LABELS.AdditionalBenefitsBody2}<span style="text-decoration: underline;">{LABELS.AdditionalBenefitsBody2Underline}</span>.</h4>
+                    </div>                   
+                </div>
+            </article>
+        </template>
+    
+        <!-- AUMENTA TU PENSION SCREEN -->
+        <template if:true={increasePensionVisible}>
+            <article class="slds-card slds-is-relative" id="increasePensionArticle" style="background-color: #fafafa; box-shadow: none; margin-bottom: 10px;">
+                <div class="slds-card__body slds-card__body_inner ca-fixed-height" style="margin-left: auto; margin-right: auto;">
+                    <div class="ca-question-container mobileTextCenter" if:false={dniAttached} style="padding: 0px 10px;">
+                        <h2 style="font-family: 'Quicksand', Arial, sans-serif; font-weight: bold; font-size: 30px;">{LABELS.IncreasePensionTitle}</h2>
+                        <h4 style="font-family: 'Source Sans 3', sans-serif; letter-spacing: .15rem; line-height: 1.15; text-transform: uppercase; color: #686868; font-weight: bold; font-size: .85rem; padding: 0px; margin-top: .5rem;">{LABELS.IncreasePensionSubtitle}</h4>
+                        <h4 style="font-family: 'Source Sans 3', Arial, sans-serif; color: #383838; font-size: 16px; max-width: 65%; margin: 1rem auto;">{LABELS.IncreasePensionBody}</h4>
+                    </div>
+                    <div class="ca-question-container mobileTextCenter " style="margin-top: 10px;">
+                        <h4 style="font-family: 'Source Sans 3', sans-serif; letter-spacing: .15rem; line-height: 1.15; text-transform: uppercase; color: #686868; font-weight: bold; font-size: .85rem; padding: 0px; margin-top: .5rem;" for="hasDisability">¿TIENES UN GRADO DE DISCAPACIDAD?</h4>
+                        <lightning-input id="hasDisability" class="toggleInput" type="toggle" onchange={handleDisabilityChange} message-toggle-active="" message-toggle-inactive=""></lightning-input>
+                        <h4 style="font-family: 'Source Sans 3', sans-serif; letter-spacing: .15rem; line-height: 1.15; text-transform: uppercase; color: #686868; font-weight: bold; font-size: .85rem; padding: 0px; margin-top: .5rem;" for="hasDependence">¿TIENES UN GRADO DE DEPENDENCIA?</h4>
+                        <lightning-input  id="hasDependence" class="toggleInput" type="toggle" onchange={handleDependenceChange} message-toggle-active="" message-toggle-inactive=""></lightning-input>
+                        <h4 style="font-family: 'Source Sans 3', sans-serif; letter-spacing: .15rem; line-height: 1.15; text-transform: uppercase; color: #686868; font-weight: bold; font-size: .85rem; padding: 0px; margin-top: .5rem;" for="hasLifeInsurance">¿TIENES UN SEGURO DE VIDA?</h4>
+                        <lightning-input  id="hasLifeInsurance" class="toggleInput" type="toggle" onchange={handleLifeInsurance} message-toggle-active="" message-toggle-inactive=""></lightning-input>
+                    </div>
+                    <div class="slds-float_right mobilebuttonCenter" style="float: none !important; margin-top: 10px;">
+                        <button style="font-size: 18px; font-weight: 600; background: linear-gradient(to right, #e28f7a, #ca573e); color: white; padding: 15px 30px; border: 0px; font-family: 'Quicksand', Arial, sans-serif; border-radius: .5rem;" 
+                            onclick={handleSendingIncreasePensionClick}>Enviar <lightning-icon icon-name="utility:forward" alternative-text="Confirmar" title="Confirmar" variant="inverse" size="xx-small"></lightning-icon></button>
+                    </div>
+                </div>
+                <div if:true={dniSpinner} class="exampleHolder">
+                    <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+                </div>
+            </article>
+        </template> 
+
+        <!-- ATTACHMENTS CARDS -->
+        <template for:each={attachmentCardsData} for:item="doc">
+            <c-val-attachment-card if:true={doc.visible} key={doc.name} class={doc.article} document={doc} valid={valid} documenttype={doc.name}
+                title={doc.title} titleerror={doc.titleError} subtitle={doc.subtitle} body={doc.body}
+                bodystrong={doc.bodyStrong} strongbodyerror={doc.bodyStrongError} otherregimes={doc.otherRegimes} 
+                otherregimesvalue={doc.otherRegimesValue} multiple={doc.multiple} oncheckchanged={handleOtherRegimesChanged}
+                link={doc.link} linktext={doc.linkText}>
+            </c-val-attachment-card>
+        </template> 
+    </div>
+
+    <template if:true={show3Block}>
+        <c-val-documents-buyer-montse-block3 valid={valid} onblockchange={handleBlockChange}></c-val-documents-buyer-montse-block3>
+    </template>
+</template>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>isYTD_1__c</fullName>
+    <formula>AND(
+  MONTH(Fecha_pedido__c) = MONTH(TODAY()),
+  YEAR(Fecha_pedido__c) = YEAR(TODAY()) - 1,
+  DAY(Fecha_pedido__c) &lt;= DAY(TODAY())
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>isYTD-1</label>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

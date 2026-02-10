@@ -1,0 +1,23 @@
+.warning-message {
+    display: flex;
+    align-items: flex-start;
+    background-color: #FFF8F6;
+    padding: 1rem;
+    border-radius: 4px;
+    margin-bottom: 1.5rem;
+    font-size: 1rem;
+}
+
+.warning-icon {
+    width: 100%;
+    height: auto;
+    margin-right: 1rem;
+    max-width: 50px;
+}
+
+.title-highlight {
+    font-size: 1.4rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: #000000;
+}

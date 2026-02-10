@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>CalculatorInterviewId__c</fullName>
+    <label>Calculadora prestaciones</label>
+    <referenceTo>InternalUsersCalculatorInterview__c</referenceTo>
+    <relationshipLabel>Bases de cotización mensual</relationshipLabel>
+    <relationshipName>BasesCotizacion</relationshipName>
+    <relationshipOrder>0</relationshipOrder>
+    <reparentableMasterDetail>false</reparentableMasterDetail>
+    <trackTrending>false</trackTrending>
+    <type>MasterDetail</type>
+    <writeRequiresMasterRead>false</writeRequiresMasterRead>
+</CustomField>

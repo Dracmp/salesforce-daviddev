@@ -1,0 +1,770 @@
+<template>
+    <div style="height: 90vh" lwc:ref="spinnerContainer" class="slds-hide">
+        <lightning-spinner alternative-text="Loading"></lightning-spinner>
+    </div>
+
+    <div if:true={showSpinner} class="exampleHolder">
+        <lightning-spinner alternative-text="Loading" size="small"></lightning-spinner>
+    </div>  
+
+    <div lwc:ref="bodyContainer">
+        <lightning-layout multiple-rows if:true={isFirstPage}>
+            <lightning-layout-item size="6" class="slds-var-p-vertical_xx-small slds-var-p-horizontal_x-small">
+                <lightning-input
+                    type="text"
+                    label="Nombre"
+                    data-account-field-name="FirstName"
+                    onchange={handleChange}
+                    value={personAccount.FirstName}
+                ></lightning-input>
+            </lightning-layout-item>
+            <lightning-layout-item size="6" class="slds-var-p-vertical_xx-small slds-var-p-horizontal_x-small">
+                <lightning-input
+                    type="text"
+                    label="Apellidos"
+                    data-account-field-name="LastName"
+                    onchange={handleChange}
+                    value={personAccount.LastName}
+                ></lightning-input>
+            </lightning-layout-item>
+            <lightning-layout-item size="6" class="slds-var-p-vertical_xx-small slds-var-p-horizontal_x-small">
+                <lightning-input
+                    type="email"
+                    label="Email"
+                    data-account-field-name="PersonEmail"
+                    onchange={handleChange}
+                    value={personAccount.PersonEmail}
+                ></lightning-input>
+            </lightning-layout-item>
+             <lightning-layout-item size="6" class="slds-var-p-vertical_xx-small slds-var-p-horizontal_x-small">
+                    <lightning-input
+                        label="Fecha de nacimiento"
+                        data-name="birthdate"
+                        type="date"
+                        value={personAccount.PersonBirthdate}
+                        onchange={handleChange}
+                        placeholder="Por ejemplo: 10/10/1980"
+                        data-account-field-name="PersonBirthdate"
+                        max={maxBirthdate}
+                        message-when-range-overflow="La edad mínima para haber cotizado es 16 años."
+                        min={minBirthdate}
+                        message-when-range-underflow="La edad no debe superar los 67 años."
+                    ></lightning-input>
+                </lightning-layout-item>
+            <lightning-layout-item size="6" class="slds-var-p-vertical_xx-small slds-var-p-horizontal_x-small">
+                <lightning-input
+                    type="tel"
+                    label="Teléfono"
+                    data-account-field-name="Phone"
+                    onchange={handleChange}
+                    value={personAccount.Phone}
+                ></lightning-input>
+            </lightning-layout-item>
+            <lightning-layout-item size="6" class="slds-var-p-vertical_xx-small slds-var-p-horizontal_x-small">
+                <lightning-combobox
+                    label="Provincia"
+                    placeholder="Selecciona una provincia"
+                    value={personAccount.Province__pc}
+                    options={provinceOptions}
+                    data-account-field-name="Province__pc"
+                    onchange={handleChange}
+                ></lightning-combobox>
+            </lightning-layout-item>
+            <lightning-layout-item size="12" class="slds-var-p-vertical_xx-small slds-var-p-horizontal_x-small">
+                <lightning-combobox
+                    label="¿Cuál es tu situación?"
+                    placeholder="Selecciona una opción"
+                    value={opportunity.BuyerPersona__c}
+                    options={buyerPersonaOptions}
+                    data-opportunity-field-name="BuyerPersona__c"
+                    onchange={handleChange}
+                ></lightning-combobox>
+            </lightning-layout-item>
+        </lightning-layout>
+        <template if:true={isSecondPage}>
+            <c-utils-disease-detail form={form} onformactualizado={handleFormActualizado} oncustom={handleChangeStep} get-step={currentStep}></c-utils-disease-detail>
+        </template>
+        <lightning-layout multiple-rows if:true={isThirdPage}>
+            <template if:true={isBp1Antonio}>               
+                <lightning-layout-item size="12" class="slds-var-p-vertical_xx-small slds-var-p-horizontal_x-small">
+                    <lightning-input
+                        type="text"
+                        label="Profesión"
+                        data-account-field-name="Profession__pc"
+                        data-opportunity-field-name="UsualWork__c"
+                        onchange={handleChange}
+                        value={personAccount.Profession__pc}
+                    ></lightning-input>
+                </lightning-layout-item>
+                <template if:true={showLeadScoringYearsCotizados}>
+                    <lightning-layout-item size="12" class="slds-var-p-vertical_xx-small slds-var-p-horizontal_x-small">
+                        <lightning-input
+                            type="number"
+                            label="¿Cuántos años has cotizado en toda tu vida laboral?"
+                            data-name="workingYears"
+                            data-opportunity-field-name="YearsWorked__c"
+                            value={opportunity.YearsWorked__c}
+                            step="0"
+                            onchange={handleChange}
+                            min="0"
+                            message-when-range-underflow="Debes introducir valores positivos."
+                            max={maxContributionYears}
+                            message-when-range-overflow={messageWhenRangeOverflowWorkingYears}
+                            max-length="2"
+                        ></lightning-input>
+                    </lightning-layout-item>
+                </template>
+                <template if:true={opportunity.YearsWorked__c}>
+                    <lightning-layout-item size="12" class="slds-var-p-vertical_xx-small slds-var-p-horizontal_x-small">
+                        <lightning-input
+                            type="number"
+                            label="¿Cuántos años has cotizado en los últimos 10 años?"
+                            data-opportunity-field-name="WorkedYearsLast10__c"
+                            value={opportunity.WorkedYearsLast10__c}
+                            data-name="workingYearsLastTenYears"
+                            step="0"
+                            onchange={handleChange}
+                            min="0"
+                            message-when-range-underflow="Debes introducir valores positivos."
+                            max={maxWorkingYearsLastTenYears}
+                            message-when-range-overflow={messageWhenRangeOverflowWorkingYearsLastTenYears}
+                            max-length="2"
+                        ></lightning-input>
+                    </lightning-layout-item>
+                </template>
+                <lightning-layout-item size="12" class="slds-var-p-vertical_xx-small slds-var-p-horizontal_x-small">
+                    <lightning-combobox
+                        label="¿Cuál es tu situación laboral?"
+                        placeholder="Selecciona una opción"
+                        value={personAccount.WorkSituation__pc}
+                        options={workSituationOptions}
+                        data-account-field-name="WorkSituation__pc"
+                        data-opportunity-field-name="WorkingSituation__c"
+                        onchange={handleChange}
+                    ></lightning-combobox>
+                </lightning-layout-item>
+
+                <template if:true={isNotWorking}>
+                <lightning-layout-item size="12" class="slds-var-p-vertical_xx-small slds-var-p-horizontal_x-small">
+                    <lightning-input
+                        label={buttonLabelWork}
+                        data-name="initialDate"
+                        type="date"
+                        value={laboursituation.InitialDate__c}
+                        onchange={handleChange}
+                        placeholder="Por ejemplo: 10/10/1980"
+                        data-laboursituation-field-name="InitialDate__c"
+                    ></lightning-input>
+                </lightning-layout-item>
+                </template>
+
+                <lightning-layout-item size="12" class="slds-var-p-vertical_xx-small slds-var-p-horizontal_x-small">
+                <!-- Título de la sección -->
+                <div class="checkbox-options-title">
+                     <h2>¿Cuál es tu Régimen de la SS?</h2>
+                </div>
+                    <!-- Lista de checkboxes -->
+                <div class="checkbox-options">
+                    <div class="choices-list">
+                        <template for:each={computedOptions} for:item="opt">
+                            <lightning-input
+                                key={opt.value}
+                                label={opt.label}
+                                value={opt.value}
+                                type="checkbox"
+                                checked={opt.checked}
+                                onchange={handleCheckboxChange}>
+                            </lightning-input>
+                        </template>
+                    </div>
+                    <!-- Lista de seleccionados (solo si hay alguno) -->
+                    <div class="selected-choices">
+                    <template if:true={RegimenSelectedValues.length}>
+                        <div class="selected-list">
+                            <h3>Seleccionados:</h3>
+                            <template for:each={RegimenSelectedValues} for:item="val">
+                                <div class="selected-item" key={val}>
+                                    {val}
+                                </div>
+                            </template>
+                        </div>
+                    </template>
+                    </div>
+                    </div>
+                </lightning-layout-item>
+            </template>
+
+            <template if:true={isBp3Pablo}>                
+                <lightning-layout-item size="12" class="slds-var-p-vertical_xx-small slds-var-p-horizontal_x-small">
+                    <lightning-input
+                        type="date"
+                        name="date"
+                        label="Fecha de reconocimiento de incapacidad"
+                        data-opportunity-field-name="IPConcessionDate__c"
+                        onchange={handleChange}
+                        value={opportunity.IPConcessionDate__c}
+                        placeholder="Por ejemplo: 10/10/1980"
+                        max={today}
+                        message-when-range-overflow="No puede ser superior a hoy."
+                    ></lightning-input>
+                </lightning-layout-item>
+                <lightning-layout-item size="12" class="slds-var-p-vertical_xx-small slds-var-p-horizontal_x-small">
+                    <lightning-combobox
+                        label="¿Qué grado tienes reconocido?"
+                        placeholder="Selecciona una opción"
+                        value={opportunity.ActualIPGrade__c}
+                        options={ipGradeOptions}
+                        data-opportunity-field-name="ActualIPGrade__c"
+                        onchange={handleChange}
+                    ></lightning-combobox>
+                </lightning-layout-item>
+                <lightning-layout-item size="12" class="slds-var-p-vertical_xx-small slds-var-p-horizontal_x-small">
+                    <!-- Título de la sección -->
+                    <div class="checkbox-options-title">
+                         <h2>¿Cuál es tu Régimen de la SS?</h2>
+                    </div>
+                    <!-- Lista de checkboxes -->
+                    <div class="checkbox-options">
+                        <div class="choices-list">
+                            <template for:each={computedOptions} for:item="opt">
+                                <lightning-input
+                                    key={opt.value}
+                                    label={opt.label}
+                                    value={opt.value}
+                                    type="checkbox"
+                                    checked={opt.checked}
+                                    onchange={handleCheckboxChange}>
+                                </lightning-input>
+                            </template>
+                        </div>    
+                        <!-- Lista de seleccionados (solo si hay alguno) -->
+                        <div class="selected-choices">
+                        <template if:true={RegimenSelectedValues.length}>
+                            <div class="selected-list">
+                                <h3>Seleccionados:</h3>
+                                <template for:each={RegimenSelectedValues} for:item="val">
+                                    <div class="selected-item" key={val}>
+                                        {val}
+                                    </div>
+                                </template>
+                            </div>
+                        </template>
+                        </div>
+                        </div>
+                    </lightning-layout-item>
+            </template>
+
+            <template if:true={isBp4Manuel}>              
+                <lightning-layout-item size="12" class="slds-var-p-vertical_xx-small slds-var-p-horizontal_x-small">
+                    <!-- Título de la sección -->
+                    <div class="checkbox-options-title">
+                         <h2>¿Cuál es tu Régimen de la SS?</h2>
+                    </div>
+                    <!-- Lista de checkboxes -->
+                    <div class="checkbox-options">
+                        <div class="choices-list">
+                            <template for:each={computedOptions} for:item="opt">
+                                <lightning-input
+                                    key={opt.value}
+                                    label={opt.label}
+                                    value={opt.value}
+                                    type="checkbox"
+                                    checked={opt.checked}
+                                    onchange={handleCheckboxChange}>
+                                </lightning-input>
+                            </template>
+                        </div>    
+                        <!-- Lista de seleccionados (solo si hay alguno) -->
+                        <div class="selected-choices">
+                        <template if:true={RegimenSelectedValues.length}>
+                            <div class="selected-list">
+                                <h3>Seleccionados:</h3>
+                                <template for:each={RegimenSelectedValues} for:item="val">
+                                    <div class="selected-item" key={val}>
+                                        {val}
+                                    </div>
+                                </template>
+                            </div>
+                        </template>
+                        </div>
+                        </div>
+                    </lightning-layout-item>
+                <lightning-layout-item size="12" class="slds-var-p-vertical_xx-small slds-var-p-horizontal_x-small">
+                    <lightning-input
+                        type="text"
+                        label="Profesión"
+                        data-account-field-name="Profession__pc"
+                        data-opportunity-field-name="UsualWork__c"
+                        onchange={handleChange}
+                        value={personAccount.Profession__pc}
+                    ></lightning-input>
+                </lightning-layout-item>
+                <lightning-layout-item size="12" class="slds-var-p-vertical_xx-small slds-var-p-horizontal_x-small">
+                    <lightning-input
+                        type="date"
+                        name="date"
+                        label="¿En qué fecha te han notificado la resolución?"
+                        data-opportunity-field-name="NotificationDate__c"
+                        onchange={handleChange}
+                        value={opportunity.NotificationDate__c}
+                        placeholder="Por ejemplo: 10/10/1980"
+                        min={minNotificationDate}
+                        message-when-range-underflow="No pueden superar los 30 días hábiles."
+                        max={today}
+                        message-when-range-overflow="No puede ser superior a hoy."
+                    ></lightning-input>
+                </lightning-layout-item>
+                <lightning-layout-item size="12" class="slds-var-p-vertical_xx-small slds-var-p-horizontal_x-small">
+                    <div class="slds-form-element">
+                        <label class="slds-form-element__label"> ¿Tienes una IP reconocida actualmente? </label>
+                        <div class="slds-form-element__control">
+                            <div class="slds-button-group slds-var-p-horizontal_xx-small opcion-boton" role="group" style="width: 100%">
+                                <button
+                                    class="slds-button slds-button_neutral slds-button_stretch"
+                                    name="1"
+                                    type="button"
+                                    onclick={handleButtonGroupChange}
+                                >
+                                    <label>Sí</label>
+                                </button>
+                                <button
+                                    class="slds-button slds-button_neutral slds-button_stretch"
+                                    name="0"
+                                    type="button"
+                                    onclick={handleButtonGroupChange}
+                                >
+                                    <label>No</label>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </lightning-layout-item>
+                <template if:true={showGradoActual}>
+                    <lightning-layout-item size="12" class="slds-var-p-vertical_xx-small slds-var-p-horizontal_x-small">
+                        <lightning-combobox
+                            label="Grado actual"
+                            placeholder="Selecciona el grado actual reconocido"
+                            value={opportunity.ActualIPGrade__c}
+                            options={ipGradeOptions}
+                            data-opportunity-field-name="ActualIPGrade__c"
+                            onchange={handleChange}
+                        ></lightning-combobox>
+                    </lightning-layout-item>
+                </template>
+                <template if:true={showGradoAnterior}>
+                    <lightning-layout-item size="12" class="slds-var-p-vertical_xx-small slds-var-p-horizontal_x-small">
+                        <lightning-combobox
+                            label="Grado anterior"
+                            placeholder="Selecciona el grado anterior reconocido"
+                            value={opportunity.OriginalIP__c}
+                            options={ipGradeOptions}
+                            data-opportunity-field-name="OriginalIP__c"
+                            onchange={handleChange}
+                        ></lightning-combobox>
+                    </lightning-layout-item>
+                </template>
+            </template>
+
+            <template if:true={isBp8Carolina}>               
+                <lightning-layout-item size="12" class="slds-var-p-vertical_xx-small slds-var-p-horizontal_x-small">
+                    <!-- Título de la sección -->
+                    <div class="checkbox-options-title">
+                         <h2>¿Cuál es tu Régimen de la SS?</h2>
+                    </div>
+                        <!-- Lista de checkboxes -->
+                    <div class="checkbox-options">
+                        <div class="choices-list">
+                            <template for:each={computedOptions} for:item="opt">
+                                <lightning-input
+                                    key={opt.value}
+                                    label={opt.label}
+                                    value={opt.value}
+                                    type="checkbox"
+                                    checked={opt.checked}
+                                    onchange={handleCheckboxChange}>
+                                </lightning-input>
+                            </template>
+                        </div>    
+                        <!-- Lista de seleccionados (solo si hay alguno) -->
+                        <div class="selected-choices">
+                        <template if:true={RegimenSelectedValues.length}>
+                            <div class="selected-list">
+                                <h3>Seleccionados:</h3>
+                                <template for:each={RegimenSelectedValues} for:item="val">
+                                    <div class="selected-item" key={val}>
+                                        {val}
+                                    </div>
+                                </template>
+                            </div>
+                        </template>
+                        </div>
+                        </div>
+                    </lightning-layout-item>
+                <lightning-layout-item size="6" class="slds-var-p-vertical_xx-small slds-var-p-horizontal_x-small">
+                    <lightning-input
+                        type="text"
+                        label="Profesión"
+                        data-account-field-name="Profession__pc"
+                        data-opportunity-field-name="UsualWork__c"
+                        onchange={handleChange}
+                        value={personAccount.Profession__pc}
+                    ></lightning-input>
+                </lightning-layout-item>
+                <lightning-layout-item size="12" class="slds-var-p-vertical_xx-small slds-var-p-horizontal_x-small">
+                    <lightning-input
+                        type="date"
+                        name="date"
+                        label="¿En qué fecha te han notificado la resolución?"
+                        data-opportunity-field-name="NotificationDate__c"
+                        onchange={handleChange}
+                        value={opportunity.NotificationDate__c}
+                        placeholder="Por ejemplo: 10/10/1980"
+                        min={minNotificationDate}
+                        message-when-range-underflow="No pueden superar los 30 días hábiles."
+                        max={today}
+                        message-when-range-overflow="No puede ser superior a hoy."
+                    ></lightning-input>
+                </lightning-layout-item>
+                <template if:true={showLeadScoringYearsCotizados}>
+                    <lightning-layout-item size="12" class="slds-var-p-vertical_xx-small slds-var-p-horizontal_x-small">
+                        <lightning-input
+                            type="number"
+                            label="¿Cuántos años has cotizado?"
+                            data-opportunity-field-name="YearsWorked__c"
+                            onchange={handleChange}
+                            value={opportunity.YearsWorked__c}
+                            min="0"
+                            message-when-range-underflow="Debes introducir valores positivos."
+                            max={maxContributionYears}
+                            message-when-range-overflow={messageWhenRangeOverflowWorkingYears}
+                            max-length="2"
+                            step="0"
+                            message-when-step-mismatch="No puedes añadir decimales."
+                        ></lightning-input>
+                    </lightning-layout-item>
+                </template>
+                <template if:true={opportunity.YearsWorked__c}>
+                    <lightning-layout-item size="12" class="slds-var-p-vertical_xx-small slds-var-p-horizontal_x-small">
+                        <lightning-input
+                            type="number"
+                            label="¿Cuántos años has cotizado en los últimos 10?"
+                            data-opportunity-field-name="WorkedYearsLast10__c"
+                            onchange={handleChange}
+                            value={opportunity.WorkedYearsLast10__c}
+                            step="0"
+                            min="0"
+                            message-when-range-underflow="Debes introducir valores positivos."
+                            max={maxWorkingYearsLastTenYears}
+                            message-when-range-overflow={messageWhenRangeOverflowWorkingYearsLastTenYears}
+                            max-length="2"
+                        ></lightning-input>
+                    </lightning-layout-item>
+                </template>
+                <lightning-layout-item size="12" class="slds-var-p-vertical_xx-small slds-var-p-horizontal_x-small">
+                    <lightning-combobox
+                        label="¿Cuál es tu situación laboral?"
+                        placeholder="Selecciona una opción"
+                        value={personAccount.WorkSituation__pc}
+                        options={workSituationOptions}
+                        data-account-field-name="WorkSituation__pc"
+                        data-opportunity-field-name="WorkingSituation__c"
+                        onchange={handleChange}
+                    ></lightning-combobox>
+                </lightning-layout-item>
+            </template>
+
+            <template if:true={isBp9Montse}>                
+                <lightning-layout-item size="12" class="slds-var-p-vertical_xx-small slds-var-p-horizontal_x-small">
+                    <lightning-input
+                        type="text"
+                        label="Profesión"
+                        data-account-field-name="Profession__pc"
+                        data-opportunity-field-name="UsualWork__c"
+                        onchange={handleChange}
+                        value={personAccount.Profession__pc}
+                    ></lightning-input>
+                </lightning-layout-item>
+                <lightning-layout-item size="12" class="slds-var-p-vertical_xx-small slds-var-p-horizontal_x-small">
+                    <lightning-input
+                        type="date"
+                        name="date"
+                        label="¿En qué fecha te han notificado la resolución?"
+                        data-opportunity-field-name="NotificationDate__c"
+                        onchange={handleChange}
+                        value={opportunity.NotificationDate__c}
+                        placeholder="Por ejemplo: 10/10/1980"
+                        min={minNotificationDate}
+                        message-when-range-underflow="No pueden superar los 30 días hábiles."
+                        max={today}
+                        message-when-range-overflow="No puede ser superior a hoy."
+                    ></lightning-input>
+                </lightning-layout-item>
+                <lightning-layout-item size="12" class="slds-var-p-vertical_xx-small slds-var-p-horizontal_x-small">
+                    <lightning-combobox
+                        label="Grado actual"
+                        placeholder="Selecciona el grado actual reconocido"
+                        value={opportunity.ActualIPGrade__c}
+                        options={ipGradeOptions}
+                        data-opportunity-field-name="ActualIPGrade__c"
+                        onchange={handleChange}
+                    ></lightning-combobox>
+                </lightning-layout-item>
+            </template>
+
+            <template if:true={isBp11Mauricio}>            
+                <lightning-layout-item size="12" class="slds-var-p-vertical_xx-small slds-var-p-horizontal_x-small">
+                    <!-- Título de la sección -->
+                    <div class="checkbox-options-title">
+                         <h2>¿Cuál es tu Régimen de la SS?</h2>
+                    </div>
+                    <!-- Lista de checkboxes -->
+                    <div class="checkbox-options">
+                        <div class="choices-list">
+                            <template for:each={computedOptions} for:item="opt">
+                                <lightning-input
+                                    key={opt.value}
+                                    label={opt.label}
+                                    value={opt.value}
+                                    type="checkbox"
+                                    checked={opt.checked}
+                                    onchange={handleCheckboxChange}>
+                                </lightning-input>
+                            </template>
+                        </div>    
+                        <!-- Lista de seleccionados (solo si hay alguno) -->
+                        <div class="selected-choices">
+                        <template if:true={RegimenSelectedValues.length}>
+                            <div class="selected-list">
+                                <h3>Seleccionados:</h3>
+                                <template for:each={RegimenSelectedValues} for:item="val">
+                                    <div class="selected-item" key={val}>
+                                        {val}
+                                    </div>
+                                </template>
+                            </div>
+                        </template>
+                        </div>
+                        </div>
+                    </lightning-layout-item>
+                <lightning-layout-item size="12" class="slds-var-p-vertical_xx-small slds-var-p-horizontal_x-small">
+                    <lightning-input
+                        type="text"
+                        label="Profesión"
+                        data-account-field-name="Profession__pc"
+                        data-opportunity-field-name="UsualWork__c"
+                        onchange={handleChange}
+                        value={personAccount.Profession__pc}
+                    ></lightning-input>
+                </lightning-layout-item>
+                <template if:true={personAccount.PersonBirthdate}>
+                    <lightning-layout-item size="12" class="slds-var-p-vertical_xx-small slds-var-p-horizontal_x-small">
+                        <lightning-input
+                            label="Fecha del accidente"
+                            data-name="birthdate"
+                            type="date"
+                            value={opportunity.FechaAccidenteIpBp11__c}
+                            onchange={handleChange}
+                            placeholder="Por ejemplo: 10/10/1980"
+                            data-opportunity-field-name="FechaAccidenteIpBp11__c"
+                            min={personAccount.PersonBirthdate}
+                            message-when-range-underflow="No pueden superar tu fecha de nacimiento."
+                            max={today}
+                            message-when-range-overflow="No puede ser superior a hoy."
+                        ></lightning-input>
+                    </lightning-layout-item>
+                </template>
+                <lightning-layout-item size="12" class="slds-var-p-vertical_xx-small slds-var-p-horizontal_x-small">
+                    <lightning-combobox
+                        label="¿Cuál es tu situación laboral?"
+                        placeholder="Selecciona una opción"
+                        value={personAccount.WorkSituation__pc}
+                        options={workSituationOptions}
+                        data-account-field-name="WorkSituation__pc"
+                        data-opportunity-field-name="WorkingSituation__c"
+                        onchange={handleChange}
+                    ></lightning-combobox>
+                </lightning-layout-item>
+                <template if:true={isContingenciaBaja}>
+                    <lightning-layout-item size="12" class="slds-var-p-vertical_xx-small slds-var-p-horizontal_x-small">
+                        <lightning-combobox
+                            label="¿Cuál es tu contingencia de tu baja laboral?"
+                            placeholder="Selecciona una opción"
+                            value={opportunity.ContingenciaBajaBp11__c}
+                            options={contingenciaBajaOptions}
+                            data-opportunity-field-name="ContingenciaBajaBp11__c"
+                            onchange={handleChange}
+                        ></lightning-combobox>
+                    </lightning-layout-item>
+                    <lightning-layout-item size="12" class="slds-var-p-vertical_xx-small slds-var-p-horizontal_x-small">
+                        <lightning-input
+                            label={buttonLabelWork}
+                            data-name="initialDate"
+                            type="date"
+                            value={laboursituation.InitialDate__c}
+                            onchange={handleChange}
+                            placeholder="Por ejemplo: 10/10/1980"
+                            data-laboursituation-field-name="InitialDate__c"
+                        ></lightning-input>
+                    </lightning-layout-item>
+                </template>
+            </template>
+        </lightning-layout>
+
+        <lightning-layout if:true={isFourthPage}>
+            <div class="custom-card-body custom-card-body-inner ca-fixed-height questions-prev">
+            <div class="ca-question-container discard-questions">
+                <h2 class="custom-text-heading-small">
+                    Por favor, indíca si estás en <strong>alguna de estás situaciones</strong>.
+                </h2>
+                <p class="extend-font questions-helper">ⓘ Elige todas aquellas que se ajusten a tu situación actual .</p>
+            </div>
+                <div class="question-prev-dev questions-prev-card-container">
+                    <div if:true={showTieneInformes} class="custom-visual-picker custom-visual-picker-vertical picker_vertical_regimen-left questions-prev-card-subdiv">
+                        <label class="questions-label" for="HasMedicalReports">
+                            <span class="custom-visual-picker-figure custom-visual-picker-text custom-align-absolute-center questions-prev-card-span">
+                                                     
+                                    <span class="questions-text">
+                                        Tienes <strong>informes recientes</strong> de un especialista.
+                                    </span>
+                                
+                            </span>
+                        </label>
+                        <input
+                            type="checkbox"
+                            id="HasMedicalReports"
+                            value="HasMedicalReports"
+                            name="unique-name-tienesinformes"
+                            onclick={handleSelection}/>
+                    </div>
+                    <div if:true={showHaSolicitado} class="custom-visual-picker custom-visual-picker-vertical picker_vertical_regimen-left questions-prev-card-subdiv">
+                        <label class="questions-label" for="HasRequestedIP">
+                            <span class="custom-visual-picker-figure custom-visual-picker-text custom-align-absolute-center questions-prev-card-span">
+                                                  
+                                    <span class="questions-text">
+                                        Ya has solicitado la incapacidad <strong>por tu cuenta</strong>.
+                                    </span>
+                                
+                            </span>
+                        </label>
+                        <input
+                            type="checkbox"
+                            id="HasRequestedIP"
+                            value="HasRequestedIP"
+                            name="unique-name-hassolicitado"
+                            onclick={handleSelection}
+                        />
+                    </div>
+                    <div if:true={showTieneFecha} class="custom-visual-picker custom-visual-picker-vertical picker_vertical_regimen-left questions-prev-card-subdiv">
+                        <label class="questions-label" for="HasMedicalTribunalDate">
+                            <span class="custom-visual-picker-figure custom-visual-picker-text custom-align-absolute-center questions-prev-card-span">
+                                                      
+                                    <span class="questions-text">
+                                        Te han dado cita con el <strong>Tribunal Médico</strong>.
+                                    </span>
+                                
+                            </span>
+                        </label>
+                        <input
+                            type="checkbox"
+                            id="HasMedicalTribunalDate"
+                            value="HasMedicalTribunalDate"
+                            name="unique-name-estascitado"
+                            onclick={handleSelection}
+                        />
+                    </div>
+                    <div class="custom-visual-picker custom-visual-picker-vertical picker_vertical_regimen-left questions-prev-card-subdiv">
+                        <label class="questions-label" for="HasLawyer">
+                            <span class="custom-visual-picker__figure custom-visual-picker-text custom-align-absolute-center questions-prev-card-span">
+                                                      
+                                    <span class="questions-text">
+                                        <strong>Ya tienes un abogado</strong> que te represente.
+                                    </span>
+                                
+                            </span>
+                        </label>
+                         <input
+                            type="checkbox"
+                            id="HasLawyer"
+                            value="HasLawyer"
+                            name="unique-name-sinabogado"
+                            onclick={handleSelection}/>
+                    </div>
+                </div>
+        </div>
+        </lightning-layout>
+
+        <div class="slds-clearfix slds-var-p-vertical_small slds-var-p-horizontal_x-small">
+
+            <template if:true={showValorationActive}>
+                <div class="valoration-alert slds-m-vertical_medium">
+                    <h2 class="title-valoration">Ya existe una valoración con estos datos</h2>
+                    <div class="content-valoration">
+                      Se encontró una valoración vinculada a los datos que has introducido. Para continuar el proceso haz clic en el siguiente botón. Si necesitas cambiar o modificar los datos de tu valoración ponte en contacto con nosotros.
+                    </div>
+                    <lightning-layout-item size="6" class="slds-align_absolute-center slds-var-p-vertical_small">
+                        <a class="ca-call-button" href={valorationUrl}>Ir a mi valoración</a>
+                    </lightning-layout-item>
+                </div>                          
+            </template>
+
+            <template if:true={showDuplicateLead}>
+                <div class="valoration-alert slds-m-vertical_medium">
+                    <h2 class="title-valoration">Vamos a ponernos en contacto contigo.</h2>
+                    <div class="content-valoration">
+                        Hemos encontrado tus datos de contacto en nuestra base de datos, en breve uno de nuestros asesores te llamará para tratar tu caso.                    </div>                    
+                    </div>                          
+            </template>
+
+             <template if:true={showNoCualifica}>
+                <div class="valoration-alert slds-m-vertical_medium">
+                    <h2 class="title-valoration">Lo sentimos, no cualificas para solicitar una incapacidad permanente</h2>
+                    <div class="content-valoration">
+                        Un asesor se pondrá en contacto contigo para saber más sobre tu caso específico.
+                    </div>                   
+                </div>                          
+            </template>
+            
+            <template if:false={isFourthPage}>
+                <template if:false={showNoCualifica}>
+                    <template if:false={showValorationActive}>
+                        <template if:false={showDuplicateLead}>
+                            <div class="slds-float_right">
+                                <template lwc:if={preventNext}>
+                                    <lightning-button
+                                        variant="brand"
+                                        label="Seguir"
+                                        title="Seguir"
+                                        name="next"
+                                        onclick={handleClick}
+                                        disabled
+                                    ></lightning-button>
+                                </template>
+                                <template lwc:else>
+                                    <lightning-button
+                                        variant="brand"
+                                        label="Seguir"
+                                        title="Seguir"
+                                        name="next"
+                                        onclick={handleClick}
+                                    ></lightning-button>
+                                </template>
+                            </div>
+                        </template>
+                    </template>
+                </template>
+            </template>
+
+            <template if:true={isFourthPage}>
+                <div class="slds-float_right">
+                    <lightning-button
+                        variant="brand"
+                        label="Finalizar"
+                        title="Seguir"
+                        name="disease"
+                        onclick={saveAll}
+                    ></lightning-button>
+                </div>
+            </template>
+        </div>
+    </div>
+</template>

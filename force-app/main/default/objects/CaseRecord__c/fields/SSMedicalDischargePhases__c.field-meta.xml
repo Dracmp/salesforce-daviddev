@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>SSMedicalDischargePhases__c</fullName>
+    <label>Fase SS alta médica</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Estudio</fullName>
+                <default>false</default>
+                <label>Estudio</label>
+            </value>
+            <value>
+                <fullName>Reclamación previa</fullName>
+                <default>false</default>
+                <label>Reclamación previa</label>
+            </value>
+            <value>
+                <fullName>Presentación RP y demanda</fullName>
+                <default>false</default>
+                <label>Presentación RP y demanda</label>
+            </value>
+            <value>
+                <fullName>Admisión</fullName>
+                <default>false</default>
+                <label>Admisión</label>
+            </value>
+            <value>
+                <fullName>Sentencia</fullName>
+                <default>false</default>
+                <label>Sentencia</label>
+            </value>
+            <value>
+                <fullName>Presentación demanda</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Presentación demanda</label>
+            </value>
+            <value>
+                <fullName>Presentación reclamación previa</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Presentación reclamación previa</label>
+            </value>
+            <value>
+                <fullName>Resolución</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Resolución</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Regimen_SS__c</fullName>
+    <label>Regimen_SS</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>MultiselectPicklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Régimen General</fullName>
+                <default>false</default>
+                <label>Régimen General</label>
+            </value>
+            <value>
+                <fullName>RETA</fullName>
+                <default>false</default>
+                <label>RETA</label>
+            </value>
+            <value>
+                <fullName>Trabajadores del Hogar</fullName>
+                <default>false</default>
+                <label>Trabajadores del Hogar</label>
+            </value>
+            <value>
+                <fullName>Régimen del Mar</fullName>
+                <default>false</default>
+                <label>Régimen del Mar</label>
+            </value>
+            <value>
+                <fullName>Funcionario - Clases Pasivas</fullName>
+                <default>false</default>
+                <label>Funcionario - Clases Pasivas</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+    <visibleLines>4</visibleLines>
+</CustomField>

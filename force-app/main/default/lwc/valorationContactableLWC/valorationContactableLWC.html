@@ -1,0 +1,16 @@
+<template>
+    <div class="contactable-card">
+        <template if:true={contactable}>
+            <div class="status contactable">
+                <!--<span class="contact-icon">ⓘ</span>-->
+                <span class="message">{message}</span>
+            </div>
+        </template>
+        <template if:false={contactable}>
+            <div class="status not-contactable">
+                 <!--<span class="contact-icon">⚠</span>-->
+                <span class="message">{message}</span>
+            </div>
+        </template>
+    </div>
+</template>

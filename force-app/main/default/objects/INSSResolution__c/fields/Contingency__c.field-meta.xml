@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Contingency__c</fullName>
+    <label>Contingencia</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>EC</fullName>
+                <default>false</default>
+                <label>EC</label>
+            </value>
+            <value>
+                <fullName>AT</fullName>
+                <default>false</default>
+                <label>AT</label>
+            </value>
+            <value>
+                <fullName>EP</fullName>
+                <default>false</default>
+                <label>EP</label>
+            </value>
+            <value>
+                <fullName>ANL</fullName>
+                <default>false</default>
+                <label>ANL</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>59.0</apiVersion>
+    <isExposed>true</isExposed>
+    <targets>
+        <target>lightning__FlowScreen</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightning__FlowScreen">
+            <property name="vfUrl" type="String" label="Visualforce Page URL" description="URL para la página de pago o calendario" />
+            <property name="useIframe" type="Boolean" label="Usar Iframe" description="Marcar como true para usar iframe en lugar de redirección" />
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

@@ -1,0 +1,151 @@
+<!-- sldsValidatorIgnore -->
+<template>
+    <article class="slds-card">
+        <div class="slds-card__body slds-card__body_inner ca-fixed-height">
+            <div class="ca-question-container">
+                <template if:true={isAntonioCarolinaMauricioOtro}>
+                    <h2 class="slds-text-heading_small">¿Cuál es tu <strong>profesión habitual</strong>?</h2>
+                </template>
+                <template if:true={isPabloMontseManuel}>
+                    <h2 class="slds-text-heading_small">
+                        ¿Cuál era tu <strong>profesión habitual</strong> en el momento del reconocimiento de la pensión?
+                    </h2>
+                </template>
+                <lightning-input
+                    type="text"
+                    variant="label-hidden"
+                    value={interview.Profesion__c}
+                    data-name="profession"
+                    onchange={handleChange}
+                    max-length="100"
+                ></lightning-input>
+                <div class="showCount">{charCount}</div>
+            </div>
+            <div class="ca-question-container">
+                <h2 class="slds-text-heading_small">¿En qué <strong>régimen de la Seguridad Social</strong> estás cotizando?*</h2>
+                <p>*Si estabas contratado por cuenta ajena, selecciona “Régimen General”.</p>
+                <fieldset class="slds-form-element slds-align_absolute-center">
+                    <div class="slds-form-element__control">
+                        <div class="slds-visual-picker slds-visual-picker_vertical">
+                            <input
+                                type="radio"
+                                id="regimenGeneral"
+                                value="regimenGeneral"
+                                name="example-unique-name-35"
+                                onclick={handleSelection}
+                            />
+                            <label for="regimenGeneral">
+                                <span class="slds-visual-picker__figure slds-visual-picker__text slds-align_absolute-center">
+                                    <span>
+                                        <span class="slds-text-heading_small">Régimen General</span>
+                                    </span>
+                                </span>
+                                <span class="slds-icon_container slds-visual-picker__text-check">
+                                    <svg class="slds-icon slds-icon-text-check slds-icon_x-small" aria-hidden="true">
+                                        <use xlink:href="/_slds/icons/utility-sprite/svg/symbols.svg#check"></use>
+                                    </svg>
+                                </span>
+                            </label>
+                        </div>
+                        <div class="slds-visual-picker slds-visual-picker_vertical">
+                            <input
+                                type="radio"
+                                id="retaAutonomo"
+                                value="retaAutonomo"
+                                name="example-unique-name-35"
+                                onclick={handleSelection}
+                            />
+                            <label for="retaAutonomo">
+                                <span class="slds-visual-picker__figure slds-visual-picker__text slds-align_absolute-center">
+                                    <span>
+                                        <span class="slds-text-heading_small">RETA (autónomo)</span>
+                                    </span>
+                                </span>
+                                <span class="slds-icon_container slds-visual-picker__text-check">
+                                    <svg class="slds-icon slds-icon-text-check slds-icon_x-small" aria-hidden="true">
+                                        <use xlink:href="/_slds/icons/utility-sprite/svg/symbols.svg#check"></use>
+                                    </svg>
+                                </span>
+                            </label>
+                        </div>
+                        <div class="slds-visual-picker slds-visual-picker_vertical">
+                            <input
+                                type="radio"
+                                id="trabajadoresHogar"
+                                value="trabajadoresHogar"
+                                name="example-unique-name-35"
+                                onclick={handleSelection}
+                            />
+                            <label for="trabajadoresHogar">
+                                <span class="slds-visual-picker__figure slds-visual-picker__text slds-align_absolute-center">
+                                    <span>
+                                        <span class="slds-text-heading_small">Trabajadores del Hogar</span>
+                                    </span>
+                                </span>
+                                <span class="slds-icon_container slds-visual-picker__text-check">
+                                    <svg class="slds-icon slds-icon-text-check slds-icon_x-small" aria-hidden="true">
+                                        <use xlink:href="/_slds/icons/utility-sprite/svg/symbols.svg#check"></use>
+                                    </svg>
+                                </span>
+                            </label>
+                        </div>
+                        <div class="slds-visual-picker slds-visual-picker_vertical">
+                            <input
+                                type="radio"
+                                id="regimenMar"
+                                value="regimenMar"
+                                name="example-unique-name-35"
+                                onclick={handleSelection}
+                            />
+                            <label for="regimenMar">
+                                <span class="slds-visual-picker__figure slds-visual-picker__text slds-align_absolute-center">
+                                    <span>
+                                        <span class="slds-text-heading_small">Régimen del Mar</span>
+                                    </span>
+                                </span>
+                                <span class="slds-icon_container slds-visual-picker__text-check">
+                                    <svg class="slds-icon slds-icon-text-check slds-icon_x-small" aria-hidden="true">
+                                        <use xlink:href="/_slds/icons/utility-sprite/svg/symbols.svg#check"></use>
+                                    </svg>
+                                </span>
+                            </label>
+                        </div>
+                        <div class="slds-visual-picker slds-visual-picker_vertical">
+                            <input
+                                type="radio"
+                                id="clasesPasivas"
+                                value="clasesPasivas"
+                                name="example-unique-name-35"
+                                onclick={handleSelection}
+                            />
+                            <label for="clasesPasivas">
+                                <span class="slds-visual-picker__figure slds-visual-picker__text slds-align_absolute-center">
+                                    <span>
+                                        <span class="slds-text-heading_small">Clases Pasivas</span>
+                                    </span>
+                                </span>
+                                <span class="slds-icon_container slds-visual-picker__text-check">
+                                    <svg class="slds-icon slds-icon-text-check slds-icon_x-small" aria-hidden="true">
+                                        <use xlink:href="/_slds/icons/utility-sprite/svg/symbols.svg#check"></use>
+                                    </svg>
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+        </div>
+        <footer class="slds-card__footer">
+            <div class="slds-clearfix">
+                <div class="slds-float_right">
+                    <template if:true={preventNext}>
+                        <button class="slds-button slds-button_brand" onclick={handleClick} name="next" disabled>Siguiente</button>
+                    </template>
+                    <template if:false={preventNext}>
+                        <button class="slds-button slds-button_brand" onclick={handleClick} name="next">Siguiente</button>
+                    </template>
+                </div>
+            </div>
+        </footer>
+    </article>
+</template>

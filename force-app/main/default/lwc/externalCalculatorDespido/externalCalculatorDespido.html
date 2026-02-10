@@ -1,0 +1,437 @@
+<template>
+    <div style="height: 50vh" lwc:ref="spinner" class="slds-is-relative slds-hide">
+        <lightning-spinner alternative-text="Loading"></lightning-spinner>
+    </div>
+    <div lwc:ref="body">
+        <!-- bienvenida -->
+        <div data-page="1">
+            <div class="ca-title">Calculadora gratuita de indemnización por despido</div>
+            <div class="ca-text">
+                <p>
+                    ¿Quieres saber qué <strong>indemnización por despido</strong> te correspondería recibir? Si te han despedido o crees que
+                    van a hacerlo, utiliza nuestra <strong>calculadora gratuita de despido</strong> para conocer tu indemnización.
+                </p>
+                <br />
+                <p>
+                    <strong>En apenas un minuto</strong> podrás saber la cantidad. Además, tendrás la opción de solicitar una valoración por
+                    parte de uno de nuestros asesores expertos. ¡Recuerda! El <strong>plazo para reclamar</strong> un despido es muy corto.
+                </p>
+            </div>
+        </div>
+        <!-- datos despido -->
+        <div data-page="2" class="slds-hide">
+            <!--
+            <div class="ca-text">
+                <p class="contextual">
+                    Por favor, indícanos los siguientes datos, necesarios para proporcionarte el cálculo y el plazo que tienes para
+                    reclamar.
+                </p>
+            </div>
+            -->
+            <div>
+                <div class="ca-text ca-text-valorar">
+                    Indícanos si te han despedido y rellena los datos para hacer el cálculo.
+                </div>
+                <fieldset class="ca-decision slds-form-element slds-align_absolute-center">
+                    <div class="ca-decision-flex slds-form-element__control">
+                        <lightning-layout>
+                            <lightning-layout-item size="6">
+                                <div class="ca-decision-option slds-visual-picker slds-visual-picker_vertical">
+                                    <input
+                                        type="radio"
+                                        id="realDismissalDate"
+                                        value="realDismissalDate"
+                                        name="unique-name-02"
+                                        onclick={handleSelection}
+                                    />
+                                    <label for="realDismissalDate">
+                                        <span
+                                            class="slds-visual-picker__figure slds-visual-picker__text slds-align_absolute-center"
+                                        >
+                                            <span>
+                                                <span class="slds-text-heading_small"><strong>Sí, me han despedido</strong></span>
+                                            </span>
+                                        </span>
+                                        <span class="slds-icon_container slds-visual-picker__text-check">
+                                            <svg class="slds-icon slds-icon-text-check slds-icon_x-small" aria-hidden="true">
+                                                <use xlink:href="/_slds/icons/utility-sprite/svg/symbols.svg#check"></use>
+                                            </svg>
+                                        </span>
+                                    </label>
+                                </div>
+                            </lightning-layout-item>
+                            <lightning-layout-item size="6">
+                                <div class="ca-decision-option slds-visual-picker slds-visual-picker_vertical">
+                                    <input
+                                        type="radio"
+                                        id="futuribleDismissalDate"
+                                        value="futuribleDismissalDate"
+                                        name="unique-name-02"
+                                        onclick={handleSelection}
+                                    />
+                                    <label for="futuribleDismissalDate">
+                                        <span
+                                            class="slds-visual-picker__figure slds-visual-picker__text slds-align_absolute-center"
+                                        >
+                                            <span>
+                                                <span class="slds-text-heading_small"><strong>Aún no me han despedido</strong></span>
+                                            </span>
+                                        </span>
+                                        <span class="slds-icon_container slds-visual-picker__text-check">
+                                            <svg class="slds-icon slds-icon-text-check slds-icon_x-small" aria-hidden="true">
+                                                <use xlink:href="/_slds/icons/utility-sprite/svg/symbols.svg#check"></use>
+                                            </svg>
+                                        </span>
+                                    </label>
+                                </div>
+                            </lightning-layout-item>
+                        </lightning-layout>
+                    </div>
+                </fieldset>
+            </div>
+            <lightning-layout multiple-rows class="ca-input-container">
+                <lightning-layout-item size="6">
+                    <lightning-input
+                        type="date"
+                        label="Fecha Inicio Contrato"
+                        data-object="opportunity"
+                        data-field="HiringDate__c"
+                        onchange={handleChange}
+                    ></lightning-input>
+                </lightning-layout-item>
+                <lightning-layout-item size="6">
+                    <lightning-input
+                        type="date"
+                        label="Fecha de despido"
+                        data-object="opportunity"
+                        data-field="DissmisalDate__c"
+                        onchange={handleChange}
+                    ></lightning-input>
+                </lightning-layout-item>
+                <lightning-layout-item size="6">
+                    <lightning-input
+                        type="number"
+                        label="Salario bruto anual"
+                        formatter="currency"
+                        step="0.01"
+                        data-object="opportunity"
+                        data-field="SalarioBruto__c"
+                        onchange={handleChange}
+                    ></lightning-input>
+                </lightning-layout-item>
+                <lightning-layout-item size="6">
+                    <lightning-combobox
+                        lwc:ref="province"
+                        label="Provincia"
+                        options={provinceOptions}
+                        data-object="account"
+                        data-field="Province__pc"
+                        onchange={handleChange}
+                        class="slds-hide"
+                    >
+                    </lightning-combobox>
+                </lightning-layout-item>
+            </lightning-layout>
+        </div>
+        <!-- resultados -->
+        <div data-page="3" class="slds-hide">
+            <div class="ca-title ca-title-resultado">Resultados del cálculo</div>
+            <div class="ca-text">
+                <p class="resultado">Indemnización por despido</p>
+                <ul class="lista-resultados">
+                    <li class="resultado-item">
+                        Indemnización estimada por despido improcedente:&nbsp;
+                        <span class="resultado-cuantia">
+                            <lightning-formatted-number maximum-fraction-digits="2" value={opportunity.Compensation__c}> </lightning-formatted-number>
+                        </span>
+                        &nbsp;euros.
+                    </li>
+                    <li class="resultado-item">
+                        Indemnización estimada por despido objetivo:&nbsp;
+                        <span class="resultado-cuantia">
+                            <lightning-formatted-number maximum-fraction-digits="2" value={result.indemnizacionObjetivo}> </lightning-formatted-number></span
+                        >&nbsp;euros.
+                    </li>
+                    <template if:true={account.Province__pc}>
+                        <li class="resultado-item">Fecha límite para reclamar: <span class="resultado-plazo">{result.FinePlazo}</span>.</li>
+                    </template>
+                </ul>
+            </div>
+            <!-- despedido -->
+            <template lwc:if={account.Province__pc}>
+                <!-- menor que 5000 (No cumple requisitos) -->
+                <template lwc:if={lowCompensation}>
+                    <div class="ca-text ca-text-exit">
+                        <div class="ca-title ca-title-resultado">¡Gracias por usar nuestra calculadora!</div>
+                        <br />
+                        <p class="contextual">
+                            Si quieres contar con asesoramiento legal continuo te recomendamos nuestro servicio de suscripción&nbsp;
+                            <strong
+                                ><a target="_blank" href="https://www.campmanyabogados.com/premium" style="color: #c9563d"
+                                    >Campmany Premium</a
+                                ></strong
+                            >, mediante el cual contarás, siempre que lo necesites, con un abogado experto en derecho laboral y Seguridad Social
+                            que resolverá todas tus dudas.
+                        </p>
+                        <br />
+                        <p class="contextual">
+                            ⚠️ <strong>IMPORTANTE</strong>: Para reclamar por no estar de acuerdo con un despido se cuentan con&nbsp;
+                            <strong>20</strong> días desde la fecha de efectos del cese. <strong>Tu plazo para reclamar</strong> termina
+                            el:&nbsp; <span class="resultado-plazo">{result.FinePlazo}</span>.
+                        </p>
+                        <br />
+                        <p class="contextual">
+                            <strong>Pasado el plazo, ya no será posible reclamar</strong> y el despido será plenamente válido -aunque pudiera
+                            incurrir en causas de nulidad o improcedencia-. Si tienes cualquier duda o quieres revisar tu caso,&nbsp;
+                            <strong
+                                ><a target="_blank" href="https://www.campmanyabogados.com/abogados/despidos" style="color: #c9563d"
+                                    >contactar con nosotros</a
+                                ></strong
+                            >.
+                        </p>
+                    </div>
+                </template>
+                <!-- mayor que 5000 (Cumple requisitos) Valoración -->
+                <template lwc:else>
+                    <div>
+                        <div class="ca-text ca-text-valorar">
+                            ¿Quieres valorar tu caso gratis?
+                        </div>
+                        <fieldset class="ca-decision slds-form-element slds-align_absolute-center">
+                            <div class="ca-decision-flex slds-form-element__control">
+                                <lightning-layout>
+                                    <lightning-layout-item size="6">
+                                        <div class="ca-decision-option slds-visual-picker slds-visual-picker_vertical">
+                                            <input
+                                                type="radio"
+                                                id="yesAssessment"
+                                                value="yesAssessment"
+                                                name="unique-name-01"
+                                                onclick={handleSelection}
+                                            />
+                                            <label for="yesAssessment">
+                                                <span class="slds-visual-picker__figure slds-visual-picker__text slds-align_absolute-center">
+                                                    <span>
+                                                        <span class="slds-text-heading_small"><strong>SÍ</strong></span>
+                                                    </span>
+                                                </span>
+                                                <span class="slds-icon_container slds-visual-picker__text-check">
+                                                    <svg class="slds-icon slds-icon-text-check slds-icon_x-small" aria-hidden="true">
+                                                        <use xlink:href="/_slds/icons/utility-sprite/svg/symbols.svg#check"></use>
+                                                    </svg>
+                                                </span>
+                                            </label>
+                                        </div>
+                                    </lightning-layout-item>
+                                    <lightning-layout-item size="6">
+                                        <div class="ca-decision-option slds-visual-picker slds-visual-picker_vertical">
+                                            <input
+                                                type="radio"
+                                                id="noAssessment"
+                                                value="noAssessment"
+                                                name="unique-name-01"
+                                                onclick={handleSelection}
+                                            />
+                                            <label for="noAssessment">
+                                                <span class="slds-visual-picker__figure slds-visual-picker__text slds-align_absolute-center">
+                                                    <span>
+                                                        <span class="slds-text-heading_small"><strong>NO</strong></span>
+                                                    </span>
+                                                </span>
+                                                <span class="slds-icon_container slds-visual-picker__text-check">
+                                                    <svg class="slds-icon slds-icon-text-check slds-icon_x-small" aria-hidden="true">
+                                                        <use xlink:href="/_slds/icons/utility-sprite/svg/symbols.svg#check"></use>
+                                                    </svg>
+                                                </span>
+                                            </label>
+                                        </div>
+                                    </lightning-layout-item>
+                                </lightning-layout>
+                            </div>
+                        </fieldset>
+                    </div>
+                </template>
+            </template>
+            <!-- futurible -->
+            <template lwc:else>
+                <div class="ca-title ca-title-resultado">¿Quieres asesoramiento?</div>
+                <div class="ca-text ca-text-exit">
+                    <p class="contextual">
+                        Si quieres contar con <strong>asesoramiento legal continuo en materia de despidos</strong> te recomendamos nuestro&nbsp;
+                        servicio de suscripción&nbsp;
+                        <strong
+                            ><a target="_blank" href="https://www.campmanyabogados.com/premium" style="color: #c9563d"
+                                >Campmany Premium</a
+                            ></strong
+                        >, mediante el cual contarás, siempre que lo necesites, con un&nbsp;
+                        <strong>abogado experto en derecho laboral y Seguridad Social</strong> que resolverá todas tus dudas.
+                    </p>
+                    <p class="contextual">
+                        ⚠️ <strong>IMPORTANTE</strong>: Para <strong>reclamar por no estar de acuerdo</strong> con un despido se cuentan&nbsp;
+                        con <strong>20</strong> días desde la fecha de efectos del cese.
+                    </p>
+                </div>
+            </template>
+            <!--
+            <div class="ca-text">
+                <p class="resultado datos-calculo">Datos utilizados para el cálculo:</p>
+                <ul class="lista-datos-calculo">
+                    <li class="calculo-item">Fecha de inicio de contrato: <span class="calculo-dato">{result.HiringDate}</span>.</li>
+                    <li class="calculo-item">Fecha de fin de contrato: <span class="calculo-dato">{result.DissmisalDate}</span>.</li>
+                    <li class="calculo-item">
+                        Salario bruto anual:&nbsp;
+                        <span class="calculo-dato">
+                            <lightning-formatted-number maximum-fraction-digits="2" value={opportunity.SalarioBruto__c}> </lightning-formatted-number>
+                            &nbsp;euros</span
+                        >.
+                    </li>
+                    <li class="calculo-item">
+                        Salario bruto diario:&nbsp;
+                        <span class="calculo-dato"> <lightning-formatted-number maximum-fraction-digits="2" value={salarioDiario}> </lightning-formatted-number> </span
+                        >&nbsp;euros.
+                    </li>
+                </ul>
+            </div>
+            -->
+        </div>
+        <!-- no valoración -->
+        <div data-page="4" class="slds-hide">
+            <div class="ca-title ca-title-resultado">¡Gracias por usar nuestra calculadora!</div>
+            <div class="ca-text ca-text-exit">
+                <p class="contextual">
+                    Si quieres contar con <strong>asesoramiento legal continuo</strong> te recomendamos nuestro servicio de
+                    suscripción&nbsp;
+                    <strong
+                        ><a target="_blank" href="https://www.campmanyabogados.com/premium" style="color: #c9563d"
+                            >Campmany Premium</a
+                        ></strong
+                    >, mediante el cual contarás, siempre que lo necesites, con un&nbsp;
+                    <strong>abogado experto en derecho laboral y Seguridad Social</strong> que resolverá todas tus dudas.
+                </p>
+                <br />
+                <p class="contextual">
+                    ⚠️ <strong>IMPORTANTE</strong>: Para <strong>reclamar por no estar de acuerdo</strong> con un despido se cuentan con
+                    <strong> 20 días</strong> desde la fecha de efectos del cese. <strong>Tu plazo para reclamar</strong> termina el:&nbsp;
+                    <span class="resultado-plazo">{result.FinePlazo}</span>.
+                </p>
+                <br />
+                <p class="contextual">
+                    <strong>Pasado el plazo, ya no será posible reclamar</strong> y el despido será plenamente válido -aunque pudiera
+                    incurrir en causas de nulidad o improcedencia-. Si tienes cualquier duda o quieres revisar tu caso, no dudes en&nbsp;
+                    <strong
+                        ><a target="_blank" href="https://www.campmanyabogados.com/abogados/despidos" style="color: #c9563d"
+                            >contactar con nosotros</a
+                        ></strong
+                    >.
+                </p>
+            </div>
+        </div>
+        <!-- sí valoración, datos personales -->
+        <div data-page="5" class="slds-hide">
+            <div class="ca-text">
+                <p class="contextual">Por favor, indícanos los siguientes datos para que podamos ponernos en contacto contigo.</p>
+            </div>
+            <lightning-layout multiple-rows class="ca-input-container">
+                <lightning-layout-item size="6">
+                    <lightning-input
+                        type="text"
+                        label="Nombre"
+                        data-object="account"
+                        data-field="FirstName"
+                        onchange={handleChange}
+                    ></lightning-input>
+                </lightning-layout-item>
+                <lightning-layout-item size="6">
+                    <lightning-input
+                        type="text"
+                        label="Apellidos"
+                        data-object="account"
+                        data-field="LastName"
+                        onchange={handleChange}
+                    ></lightning-input>
+                </lightning-layout-item>
+                <lightning-layout-item size="6">
+                    <lightning-input
+                        type="email"
+                        label="Email"
+                        data-object="account"
+                        data-field="PersonEmail"
+                        onchange={handleChange}
+                    ></lightning-input>
+                </lightning-layout-item>
+                <lightning-layout-item size="6">
+                    <lightning-input
+                        type="tel"
+                        label="Teléfono"
+                        data-object="account"
+                        data-field="Phone"
+                        onchange={handleChange}
+                    ></lightning-input>
+                </lightning-layout-item>
+            </lightning-layout>
+        </div>
+        <!-- asesor -->
+        <div data-page="6" class="slds-hide">
+            <div class="ca-title ca-title-resultado">✔️ Un asesor se pondrá en contacto contigo en breve.</div>
+            <div class="ca-text ca-text-exit">
+                <p class="contextual">
+                    Gracias por utilizar nuestra calculadora. En las próximas horas, uno de nuestros asesores se pondrá en contacto contigo
+                    a través de los medios que nos has indicado. Mientras tanto, si te surge cualquier duda o quieres comunicarnos algo, no
+                    dudes en&nbsp;
+                    <strong
+                        ><a target="_blank" href="https://www.campmanyabogados.com/contacto" style="color: #c9563d"
+                            >contactar con nosotros</a
+                        ></strong
+                    >.
+                </p>
+            </div>
+        </div>
+
+        <div lwc:ref="footer" class="ca-button-container">
+            <lightning-button
+                label="Empezar cálculo"
+                onclick={handleClick}
+                class="slds-var-m-left_x-small"
+                data-action="next"
+                data-name="start"
+                disabled={preventNext}
+            ></lightning-button>
+            <lightning-button
+                label="Siguiente"
+                onclick={handleClick}
+                class="slds-var-m-left_x-small slds-hide"
+                data-action="next"
+                data-name="next"
+                disabled={preventNext}
+            ></lightning-button>
+            <lightning-button
+                label="Si"
+                onclick={handleClick}
+                class="slds-var-m-left_x-small slds-hide"
+                data-action="next"
+                data-name="si"
+            ></lightning-button>
+            <lightning-button
+                label="No quiere"
+                onclick={handleClick}
+                class="slds-var-m-left_x-small slds-hide"
+                data-action="next"
+                data-name="no"
+            ></lightning-button>
+            <lightning-button
+                label="Volver a la web"
+                onclick={handleClick}
+                class="slds-var-m-left_x-small slds-hide"
+                data-action="next"
+                data-name="finish"
+            ></lightning-button>
+            <lightning-button
+                label="Ir a Premium"
+                onclick={handleClick}
+                class="slds-var-m-left_x-small slds-hide"
+                data-action="next"
+                data-name="premium"
+            ></lightning-button>
+        </div>
+    </div>
+</template>

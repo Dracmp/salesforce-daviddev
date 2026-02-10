@@ -1,0 +1,100 @@
+<template>   
+    <template if:true={showWelcome}>
+        <article class="article-element">
+            <div class="first-container-element">
+                <header class="header-element">
+                    <div class="header-sub-element">
+                        <div class="header-title-wrapper">
+                        <h2 class="element-title">
+                             Calcula tu Incapacidad
+                        </h2>
+                        </div>
+                    </div>
+                    <p class="element-subheader-text">GRATIS Y EN SOLO 2 MINUTOS</p>
+                </header>
+            </div>
+            <div class="element-container-subtitle">
+                <h3 class="element-subtitle-text">
+                    💰 Puedes tener derecho a pensión
+                </h3>
+            </div>
+            <div class="element-points-wrapper">
+                <p class="element-points">
+                    <span class="element-points-check">✓</span>
+                    <span class="element-points-span">Comprobamos si cumples requisitos</span>
+                </p>   
+                <p class="element-points">
+                    <span class="element-points-check">✓</span>
+                    <span class="element-points-span">Calculamos cuánto podrías cobrar</span>
+                </p>    
+                <p class="element-points">
+                    <span class="element-points-check">✓</span>
+                    <span class="element-points-span">Valoramos tu caso de forma gratuita</span>
+                </p>
+             </div>
+
+            <footer class="custom-card-footer element-first-footer">
+                <div class="custom-text-align-center element-container-start-button">
+                    <button class="element-start-button" onclick={handleClickStart}>Empezar</button>
+                </div>
+            </footer>
+        </article>
+    </template>   
+
+    <template if:true={showRender}>
+        <article class="article-element">
+            <div class="progress-bar">
+                <div style={progressBarStyle}></div>
+            </div>
+            <div class="element-render">
+                <template if:true={showFormPersonalData}>
+                    <c-web-calculator-personal-data form={form} onformactualizado={handleFormActualizado} get-step={currentStep}></c-web-calculator-personal-data>
+                </template>    
+                <template if:true={showFormLaborData}>
+                    <c-web-calculator-labor-data form={form} onformactualizado={handleFormActualizado} oncustom={handleChangeStep} get-step={currentStep}></c-web-calculator-labor-data>
+                </template>      
+                <template if:true={showFormDiseases}>
+                    <c-utils-disease-detail form={form} onformactualizado={handleFormActualizado} oncustom={handleChangeStep} get-step={currentStep}></c-utils-disease-detail>
+                </template>   
+                <footer class="element-second-footer">
+                    <div class="element-container-second-footer">                   
+                        <div if:true={showVolver} class="element-container-button-volver">
+                            <button class="custom-button custom-button-outline-brand" onclick={handleClick} name="back">Volver</button>
+                        </div>                
+                        <div if:true={showNext} class="element-container-button-siguiente">                    
+                            <template if:true={preventNext}>
+                                <button class="custom-button custom-button-brand" onclick={handleClick} name="next" disabled>Siguiente</button>
+                            </template>
+                            <template if:false={preventNext}>
+                                <button class="custom-button custom-button-brand" onclick={handleClick} name="next">Siguiente</button>
+                            </template>
+                        </div>
+                        <div if:true={showEnviar} class="custom-align-absolute-center element-container-button-resultado">   
+                            <template if:true={preventNext}>
+                                <button class="custom-button custom-button-brand" onclick={handleClick}
+                                name="next" disabled>Enviar y ver resultado</button>
+                            </template>
+                            <template if:false={preventNext}>
+                                <button class="custom-button custom-button-brand" onclick={handleClick}
+                                name="next">Enviar y ver resultado</button>
+                            </template>
+                        </div>  
+                        <div if:true={showPrevias} class="custom-align-absolute-center element-container-button-continuar">
+                            <template if:false={preventNext}>
+                                <button class="custom-button custom-button-brand" onclick={handleClick}
+                                name="next">Continuar con la valoración</button>
+                            </template>
+                        </div>  
+                        <div if:true={showValoracion} class="custom-align-absolute-center element-container-button-revisar">                       
+                            <button class="custom-button custom-button-brand" onclick={handleClick}
+                            name="next">Valorar mi caso gratis</button>
+                        </div>  
+                    </div>
+                </footer>
+            </div>
+        </article>
+    </template>
+    <div class="ca-copyright">
+        <p><span>© Campmany Abogados S.L.</span> - <a style="color: #7e7e7e; font-weight: 500; text-decoration: none" href="https://www.campmanyabogados.com/aviso-legal" target="_blank">Aviso legal</a> - <a style="color: #7e7e7e; font-weight: 500; text-decoration: none" href="https://www.campmanyabogados.com/politica-privacidad" target="_blank">Privacidad</a></p>
+    </div>   
+</template>

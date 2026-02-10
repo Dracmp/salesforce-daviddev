@@ -1,0 +1,36 @@
+<template>
+    <lightning-quick-action-panel header="Nuevo cálculo">
+    <div class="slds-is-relative ca-spinner-container slds-hide" style="height: 500px">
+        <lightning-spinner alternative-text="Loading"></lightning-spinner>
+    </div>
+
+    <div class="ca-body-container">
+        <lightning-record-edit-form
+            object-api-name="InternalUsersCalculatorInterview__c"
+            onsuccess={handleSuccess}
+            onerror={handleError}
+            onload={handleLoad}
+        >
+            <lightning-input-field field-name="FechaNacimiento__c" value={birthdate}></lightning-input-field>
+            <lightning-input-field field-name="DiasCotizados__c"></lightning-input-field>
+            <lightning-input-field field-name="FechaHechoCausante__c"></lightning-input-field>
+            <lightning-input-field field-name="Regimen__c"></lightning-input-field>
+        </lightning-record-edit-form>
+    </div>
+    <div slot="footer">
+        <div class="slds-clearfix ca-footer-container">
+            <div class="slds-float_left">
+                <lightning-button variant="neutral" label="Cancelar"  onclick={closeScreen}></lightning-button>
+            </div>
+            <div class="slds-float_right">
+                <lightning-button
+                    variant="brand"
+                    label="Guardar"
+                    class="slds-m-left_x-small"
+                    onclick={submitForm}
+                ></lightning-button>
+            </div>
+        </div>
+    </div>
+</lightning-quick-action-panel>
+</template>

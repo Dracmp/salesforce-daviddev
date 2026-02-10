@@ -1,0 +1,7 @@
+.notes-section {
+    margin-bottom: 0.5rem; /* Reduce el espacio entre Notas y la pregunta */
+}
+
+.question-section {
+    margin-top: 0; /* Asegura que no haya margen superior */
+}

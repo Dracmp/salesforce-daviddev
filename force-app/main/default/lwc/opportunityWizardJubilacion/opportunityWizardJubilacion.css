@@ -1,0 +1,16 @@
+.ca-plan-container {
+    padding: 1rem 0.5rem;
+    background: #fff !important;
+    margin: 1rem;
+    text-align: center;
+}
+
+.ca-perk {
+    width: fit-content;
+    margin: 0.25rem auto;
+    text-align: left;
+}
+
+.ca-perk:nth-of-type(1n) {
+    margin-top: 1rem;
+}

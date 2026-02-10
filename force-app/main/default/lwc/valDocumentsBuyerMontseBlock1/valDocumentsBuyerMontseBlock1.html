@@ -1,0 +1,34 @@
+<template >
+    <div if:true={showSpinner} class="exampleHolder">
+        <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+    </div>
+    <div style="margin-bottom: 50px;" if:false={showSpinner}>
+        <!-- TU VALORACION SCREEN -->
+        <template if:true={yourValorationVisible}>
+            <c-val-valoration-card if:true={yourValorationPending} warning showbutton
+                onpendingclick={travelToPendingCard} body={LABELS.YourValorationPendingBody}>
+            </c-val-valoration-card>
+
+            <c-val-valoration-card if:true={yourValorationInValidation} warning
+                body={LABELS.YourValorationInValidationBody}>
+            </c-val-valoration-card>
+
+            <c-val-valoration-card if:true={yourValorationError} error showbutton
+                onerrorclick={travelToErrorCard} body={LABELS.YourValorationErrorBody}>
+            </c-val-valoration-card>
+        </template>
+
+        <!-- TU VALORACION DEFAULT SCREEN -->
+        <template if:false={yourValorationVisible}>
+            <c-val-valoration-card defaultvaloration></c-val-valoration-card>
+        </template>
+
+        <!-- ATTACH DNI SCREEN -->
+        <template if:true={dniInfo.fileVisible}>
+            <c-val-attachment-card class="dniArticle" document={dniInfo} valid={valid} documenttype={CONSTANTS.DNI_DOCUMENT_TYPIFICATION}
+                title={LABELS.DNITitle} titleerror={LABELS.DNITitleError} subtitle={LABELS.DNISubtitle} body={LABELS.DNIBody}
+                bodystrong={LABELS.DNIBodyStrong} strongbodyerror={LABELS.DNIBodyStrongError}>
+            </c-val-attachment-card>
+        </template>
+    </div>
+</template>

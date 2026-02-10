@@ -1,0 +1,58 @@
+<template >
+    <div if:true={showSpinner} class="exampleHolder">
+        <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+    </div>
+    <div style="margin-bottom: 50px;" if:false={showSpinner}>
+        <!-- TU VALORACION SCREEN -->
+        <template if:true={yourValorationVisible}>
+            <c-val-valoration-card if:true={yourValorationPending} warning showbutton onpendingclick={travelToPendingCard} body={LABELS.YourValorationPendingBody}></c-val-valoration-card>
+            <c-val-valoration-card if:true={yourValorationInValidation} warning body={LABELS.YourValorationInValidationBody}></c-val-valoration-card>
+            <c-val-valoration-card if:true={yourValorationError} error showbutton onerrorclick={travelToErrorCard} body={LABELS.YourValorationErrorBody}></c-val-valoration-card>
+            <c-val-valoration-card if:true={yourValorationValidated} finished body={LABELS.YourValorationCompletedBody}></c-val-valoration-card>
+        </template>
+
+        <!-- TU VALORACION DEFAULT SCREEN -->
+        <template if:false={yourValorationVisible}>
+            <c-val-valoration-card defaultvaloration></c-val-valoration-card>
+        </template>
+
+
+        <template if:true={childrenNumberVisible}>
+            <c-val-attachment-field  recordid={valid} value={notifcationDate} type="number" field="ChildrenNumber__c" title={LABELS.ChildrenNumberTitle} body={LABELS.ChildrenNumberBody}
+                bodystrong={LABELS.ChildrenNumberBodyStrong} onreturn={handleReturn}>
+            </c-val-attachment-field>
+        </template>
+
+        <!-- ATTACHMENTS INCAPACITY CARDS -->
+        <template for:each={attachmentCardsData} for:item="doc">
+            <c-val-attachment-card if:true={doc.visible} key={doc.name} class={doc.article} document={doc} valid={valid} documenttype={doc.name}
+                title={doc.title} titleerror={doc.titleError} subtitle={doc.subtitle} body={doc.body}
+                bodystrong={doc.bodyStrong} strongbodyerror={doc.bodyStrongError} otherregimes={doc.otherRegimes} 
+                otherregimesvalue={doc.otherRegimesValue} multiple={doc.multiple} oncheckchanged={handleOtherRegimesChanged}>
+            </c-val-attachment-card>
+        </template>
+
+        <!-- SELECT INSS OR JUDGMENT -->
+        <template if:false={inssOrJudgmentSelected}>
+            <article class="slds-card slds-is-relative" style="background-color: #fafafa; box-shadow: none; margin-bottom: 10px;">
+                <div class="slds-card__body slds-card__body_inner ca-fixed-height" style="margin-left: auto; margin-right: auto;">
+                    <div class="ca-question-container mobileTextCenter" style="padding: 0px 10px;">
+                        <h2 style="font-family: 'Quicksand', Arial, sans-serif; font-weight: bold;">{LABELS.SelectDocumentTitle}</h2>
+                        <h4 style="font-family: 'Quicksand', Arial, sans-serif; color: #737373; font-weight: bold; font-size: 12px;">{LABELS.SelectDocumentSubtitle}</h4>
+                        <h4 style="font-family: 'Quicksand', Arial, sans-serif; font-size: 14px; margin-top: 20px;">{LABELS.SelectDocumentBody}<strong>{LABELS.SelectDocumentStrong1}</strong>{LABELS.SelectDocumentBodyAfterStrong}<strong>{LABELS.SelectDocumentStrong2}</strong></h4>
+                    </div>
+                    <div class="ca-question-container mobileTextCenter " style="margin-top: 10px;">
+                        <h4 style="font-family: 'Quicksand', Arial, sans-serif; color: #737373; font-weight: bold; font-size: 12px;">Resolución INSS</h4>
+                        <lightning-input class="toggleInput" checked={inssResolution} type="toggle" onchange={handleInssResolutionChange} message-toggle-active="" message-toggle-inactive=""></lightning-input>
+                        <h4 style="font-family: 'Quicksand', Arial, sans-serif; color: #737373; font-weight: bold; font-size: 12px;" for="hasDependence">Sentencia</h4>
+                        <lightning-input class="toggleInput" checked={judgment} type="toggle" onchange={handleJudgmentChange} message-toggle-active="" message-toggle-inactive=""></lightning-input>
+                    </div>
+                    <div class="slds-float_right mobilebuttonCenter" style="float: none !important; margin-top: 10px;">
+                        <button style="font-size: 17px; font-weight: 400; background: linear-gradient(to right, #e28f7a, #ca573e); color: white; padding: 9px 27px; border: 0px; font-family: 'Quicksand', Arial, sans-serif; border-radius: 5px;" 
+                            onclick={handleSendingIncapacityDocumentClick}>Enviar <lightning-icon icon-name="utility:forward" alternative-text="Confirmar" title="Confirmar" variant="inverse" size="xx-small"></lightning-icon></button>
+                    </div>
+                </div>
+            </article>
+        </template>
+    </div>
+</template>

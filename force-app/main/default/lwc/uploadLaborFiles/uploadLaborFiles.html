@@ -1,0 +1,48 @@
+<template>
+    <lightning-card title={cardTitle} icon-name="custom:custom18">
+        <!-- Contenedor para alinear ambos campos de archivo en una línea -->
+        <div style="display: flex; justify-content: center; align-items: center; gap: 20px; margin-top: 20px; margin-bottom: 20px;">
+            <template if:true={showLaborFileUpload}>
+                <lightning-file-upload 
+                    label="Subir Vida Laboral" 
+                    name="laborFileUpload"
+                    record-id={recordId} 
+                    accept={acceptedFormats} 
+                    onuploadfinished={handleLaborFileUpload}>
+                </lightning-file-upload>
+            </template>
+
+            <template if:true={showCotizationFileUpload}>
+                <lightning-file-upload 
+                    label="Subir Bases de Cotización" 
+                    name="cotizationFileUpload"
+                    record-id={recordId} 
+                    accept={acceptedFormats} 
+                    onuploadfinished={handleCotizationFileUpload}>
+                </lightning-file-upload>
+            </template>
+        </div>
+
+        <template if:true={showCausativeDateInput}>
+            <div style="display: flex; justify-content: center; align-items: center; gap: 20px; margin-top: 20px; margin-bottom: 20px;">
+                <lightning-input type="date" label="Fecha Hecho Causante" onchange={handleCausativeDateChange}></lightning-input>
+        </div></template>
+
+        <template if:true={showSendButton}>
+            <div style="display: flex; justify-content: center; align-items: center; gap: 20px; margin-top: 20px; margin-bottom: 20px;">
+            <lightning-button variant="brand" label="Realizar cálculo" onclick={sendToHeroku}></lightning-button></div>
+        </template>
+
+        <template if:true={showLoadingMessage}>
+            <div style="display: flex; justify-content: center; align-items: center; gap: 20px; margin-top: 20px; margin-bottom: 20px;">
+            <p>Estamos haciendo el cálculo....</p></div>
+        </template>
+
+        <template if:true={showSuccessMessage}>
+            <div style="display: flex; justify-content: center; align-items: center; gap: 20px; margin-top: 20px; margin-bottom: 20px;">
+                <p style="color: green; font-weight: bold;">El cálculo se ha creado con éxito, puedes recargar la página para ver la pensión calculada.</p>
+            </div>
+        </template>
+
+    </lightning-card>
+</template>

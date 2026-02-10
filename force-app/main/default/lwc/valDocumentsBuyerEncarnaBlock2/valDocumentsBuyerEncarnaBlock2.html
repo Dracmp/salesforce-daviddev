@@ -1,0 +1,57 @@
+<template>
+    <article if:true={showSpinner} class="slds-card" style="background-color: #fafafa; box-shadow: none; margin-bottom: 10px;">
+        <div class="exampleHolder">
+            <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+        </div>
+    </article>
+    <template if:false={showSpinner}>
+        <template if:true={show2Block}>
+            <!-- TU VALORACION SCREEN -->
+            <template if:true={yourValorationVisible}>
+                <c-val-valoration-card if:true={yourValorationAnswers} warning showbutton body={LABELS.YourValorationAnswersBody} onpendingclick={travelToPendingCard}></c-val-valoration-card>
+                <c-val-valoration-card if:true={yourValorationPending} warning showbutton onpendingclick={travelToPendingCard} body={LABELS.YourValorationPendingBody}></c-val-valoration-card>
+                <c-val-valoration-card if:true={yourValorationInValidation} warning body={LABELS.YourValorationInValidationBody}></c-val-valoration-card>
+                <c-val-valoration-card if:true={yourValorationError} error showbutton onerrorclick={travelToErrorCard} body={LABELS.YourValorationErrorBody}></c-val-valoration-card>
+                <c-val-valoration-card if:true={yourValorationValidated} finished body={LABELS.YourValorationCompletedBody}></c-val-valoration-card>
+            </template>
+
+            <!-- TU VALORACION DEFAULT SCREEN -->
+            <template if:false={yourValorationVisible}>
+                <c-val-valoration-card defaultvaloration></c-val-valoration-card>
+            </template>
+
+            <!-- FECHA DE NOTIFICACION SCREEN -->
+            <template if:true={showNotificationDate}>
+                <c-val-attachment-field class="notificationDateArticle" recordid={valid} value={notifcationDate} type="date" field="NotificationDate__c" title={LABELS.NotificationDateTitle} body={LABELS.NotificationDateBody}
+                    bodystrong={LABELS.NotificationDateBodyStrong} bodyafterstrong={LABELS.NotificationDateBodyAfterStrong} onreturn={handleReturn}>
+                </c-val-attachment-field>
+            </template>
+
+            <!-- Resolución inicial INSS IP ATTACHMENT SCREEN -->
+            <template if:false={showNotificationDate}>
+                <c-val-attachment-card if:true={inssInfo} class="inssResolutionArticle" document={inssInfo} valid={valid} documenttype={CONSTANTS.INSS_INITIAL_RESOLUTION_DOCUMENT_TYPIFICATION}
+                    title={LABELS.INSSReportTitle} titleerror={LABELS.INSSReportTitleError} subtitle={LABELS.INSSReportSubtitle} body={LABELS.INSSReportBody}
+                    bodystrong={LABELS.INSSReportStrong} bodyafterstrong={LABELS.INSSReportBodyAfterStrong} strongbodyerror={LABELS.INSSReportBodyStrongError}>
+                </c-val-attachment-card>
+            </template>
+
+            <article class="slds-card" style="background-color: #fafafa; box-shadow: none; margin-bottom: 10px;">
+                <div class="slds-card__body slds-card__body_inner ca-fixed-height;" style="padding: 20px 10px;">
+                    <div class="ca-question-container mobileTextCenter">
+                        <h2 style="font-family: 'Quicksand', Arial, sans-serif; font-weight: bold;">{LABELS.MedicalInformationTitle}</h2>
+                        <h4 if:false={medicalInformationQuestionsAnsered} style="font-family: 'Source Sans 3', Arial, sans-serif; color: #383838; font-size: 16px; max-width: 85%; margin: 1rem auto;">{LABELS.MedicalInformationBodyQuestions}</h4>
+                        <h4 if:true={medicalInformationQuestionsAnsered} style="font-family: 'Source Sans 3', Arial, sans-serif; color: #383838; font-size: 16px; max-width: 85%; margin: 1rem auto;">{LABELS.MedicalInformationBodyAnswered}</h4>
+                    </div>
+                    <div class="slds-float_right mobilebuttonCenter" style="float: none !important; margin-top: 10px;">
+                        <button style="font-size: 18px; font-weight: 600; background: linear-gradient(to right, #e28f7a, #ca573e); color: white; padding: 15px 30px; border: 0px; font-family: 'Quicksand', Arial, sans-serif; border-radius: .5rem;" 
+                            onclick={handleBlockChange}>Continuar <lightning-icon icon-name="utility:forward" alternative-text="Confirmar" title="Confirmar" variant="inverse" size="xx-small"></lightning-icon></button>
+                    </div>
+                </div>
+            </article>
+        </template>
+
+        <template if:true={show3Block}>
+            <c-val-documents-buyer-antonio-block3 valid={valid} onblockchange={handleBlockChange}></c-val-documents-buyer-antonio-block3>
+        </template>
+    </template>
+</template>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>VR_Missing_Account_Address_Fields</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+  ISCHANGED(Status__c),
+  TEXT(Status__c) = &quot;03&quot;,                /* Cobrado */
+  TEXT(Origin__c) &lt;&gt; &quot;Stripe&quot;,           /* Solo cobros no-web (no Stripe) */
+  OR(
+    ISBLANK(Account__c),
+    ISBLANK(Account__r.PersonEmail),     /* o Account__r.Email__c */
+    ISBLANK(Account__r.Phone),
+    ISBLANK(Account__r.PersonMailingCity),
+    ISBLANK(Account__r.PersonMailingAddress),
+    ISBLANK(Account__r.PersonMailingCountry)
+  )
+)</errorConditionFormula>
+    <errorMessage>Faltan campos relacionados con la dirección del cliente, su teléfono o su email.</errorMessage>
+</ValidationRule>

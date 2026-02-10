@@ -1,0 +1,115 @@
+<!-- sldsValidatorIgnore -->
+<template>
+    <lightning-quick-action-panel header="Honorarios Finales">
+        <div class="slds-is-relative ca-spinner-container" style="height: 500px">
+            <lightning-spinner alternative-text="Loading"></lightning-spinner>
+        </div>
+
+        <div class="ca-body-container slds-hide">
+            <lightning-record-edit-form
+                object-api-name="RevisoPedido__c"
+                onsuccess={handleSuccess}
+                onerror={handleError}
+                onload={handleLoad}
+            >
+                <template if:true={hasCaseLoadError}>
+                    <div class="slds-box slds-theme_error slds-m-bottom_small">
+                        <p class="slds-text-body_small">{caseLoadErrorMessage}</p>
+                    </div>
+                </template>
+
+                <template if:true={isIp}>
+                    <lightning-combobox
+                        label="Fase ganada"
+                        data-name="phase"
+                        value="01"
+                        options={optionsIp}
+                        variant="label-inline"
+                        onchange={handleChange}
+                    ></lightning-combobox>
+                    <lightning-input-field
+                        field-name="PensionRegulatoryBase__c"
+                        onchange={handleChange}
+                        data-required
+                        autocomplete="off"
+                    ></lightning-input-field>
+                    <lightning-input-field field-name="RecognizedDegree__c" onchange={handleChange} data-required></lightning-input-field>
+                    <lightning-input-field field-name="Contingency__c" onchange={handleChange} data-required></lightning-input-field>
+                    <lightning-input-field
+                        field-name="HadRecognizedDegree__c"
+                        data-name="HadRecognizedDegree__c"
+                        onchange={handleChange}
+                    ></lightning-input-field>
+                    <lightning-input-field
+                        field-name="PreviousDegree__c"
+                        data-name="PreviousDegree__c"
+                        onchange={handleChange}
+                        disabled
+                        data-required
+                    ></lightning-input-field>
+                    <lightning-input-field field-name="Comments__c" onchange={handleChange}></lightning-input-field>
+                </template>
+
+                <template if:true={isDespido}>
+                    <template if:true={isPricingAResultado}>
+                        <div class="slds-box slds-theme_shade slds-m-bottom_small">
+                            <p class="slds-text-body_small">
+                                <strong>Pricing a Resultado:</strong> Se aplicará el {successPercentageDisplay}%
+                                sobre el monto de la indemnización
+                            </p>
+                        </div>
+                    </template>
+                    
+                    <lightning-combobox label="Fase ganada" data-name="phase" value="05" options={optionsDespido} variant="label-inline"
+                        onchange={handleChange}></lightning-combobox>
+                    <lightning-input-field field-name="CompensationAmount__c" onchange={handleChange} data-required></lightning-input-field>
+                    </template>
+
+                <template if:true={isOtro}> 
+                    <div class="slds-align_absolute-center" style="height:5rem">
+                        Se creará un pedido de 1200€ + IVA
+                    </div>
+                </template>
+
+                <template if:true={isEsther}> 
+                    <div class="slds-align_absolute-center" style="height:5rem">
+                        Se creará un pedido de 1200€ + IVA
+                    </div>
+                </template>
+
+                <template if:true={isSeguroVida}>
+                    <lightning-input-field field-name="CompensationAmount__c" onchange={handleChange} data-required></lightning-input-field>
+                </template>
+                
+                <template if:true={isComplementoPaternidad}>
+                    <lightning-input-field field-name="CompensationAmount__c" onchange={handleChange} data-required></lightning-input-field>
+                </template>
+
+                <template if:true={shouldShowUnknownScenarioMessage}>
+                    <div class="slds-box slds-theme_warning slds-m-top_small">
+                        <p class="slds-text-body_small">
+                            No se ha podido determinar el tipo de honorarios finales con los datos del expediente.
+                            Revisa que la oportunidad tenga buyer persona o contacta con el equipo de operaciones.
+                        </p>
+                    </div>
+                </template>
+            </lightning-record-edit-form>
+        </div>
+        <div slot="footer">
+            <div class="slds-clearfix ca-footer-container slds-hide">
+                <div class="slds-float_left">
+                    <lightning-button variant="neutral" label="Cancelar" onclick={closeScreen}></lightning-button>
+                </div>
+                <div class="slds-float_right">
+                    <lightning-button
+                        variant="brand"
+                        label="Guardar"
+                        class="slds-m-left_x-small"
+                        onclick={submitForm}
+                        disabled={preventSubmit}
+                    ></lightning-button>
+                </div>
+            </div>
+        </div>
+    </lightning-quick-action-panel>
+</template>

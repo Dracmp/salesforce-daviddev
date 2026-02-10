@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ResponsableIT__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <label>Responsable IT</label>
+    <referenceTo>Contrario__c</referenceTo>
+    <relationshipLabel>Detalles Situaciones Laborales (Responsable IT)</relationshipLabel>
+    <relationshipName>Detalles_Situaciones_Laborales1</relationshipName>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

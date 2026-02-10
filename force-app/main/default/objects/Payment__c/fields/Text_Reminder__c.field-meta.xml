@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Text_Reminder__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF(
+    ISPICKVAL(PaymentMethod__c, &apos;01&apos;),
+    &quot;Este email es un recordatorio automático del pago por transferencia que tienes que hacer para el próximo día &quot; &amp; 
+     FormattedScheduledDate__c &amp; &quot;.&quot; &amp; BR() &amp; BR() &amp; 
+    &quot;La cantidad del pago es de &quot; &amp; TEXT(PaymentAmount__c) &amp; &quot; €.&quot; &amp; BR() &amp; BR() &amp;
+    &quot;Te recordamos nuestro número de cuenta: &quot; &amp; Service__r.IBANdespacho__c &amp; &quot;.&quot; &amp; BR() &amp; BR() &amp; &quot;El impago o retraso del pago en la fecha indicada generará gastos de gestión y puede suponer la renuncia a llevar el asunto y reclamación de honorarios.&quot;,
+
+    IF(
+        ISPICKVAL(PaymentMethod__c, &apos;02&apos;),
+        &quot;Este email es un recordatorio automático del cobro que haremos al número de cuenta que nos facilitaste para el próximo día &quot; &amp; 
+        FormattedScheduledDate__c &amp; &quot;.&quot; &amp; BR() &amp; BR() &amp;
+        &quot;La cantidad que se cargará en tu cuenta es de &quot; &amp; TEXT(PaymentAmount__c) &amp; &quot; €.&quot; &amp; BR() &amp; BR() &amp; 
+        &quot;La devolución del recibo generará gastos de gestión y puede suponer la renuncia a llevar el asunto y reclamación de honorarios.&quot;,
+
+        &quot;Error.&quot;
+    )
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Text_Reminder</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

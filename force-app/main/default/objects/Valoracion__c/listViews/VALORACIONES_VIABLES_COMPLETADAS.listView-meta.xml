@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>VALORACIONES_VIABLES_COMPLETADAS</fullName>
+    <columns>NAME</columns>
+    <columns>Account_Name__c</columns>
+    <columns>ValorationSentDate__c</columns>
+    <columns>BuyerPersona__c</columns>
+    <columns>ValoratorProposal__c</columns>
+    <filterScope>Mine</filterScope>
+    <filters>
+        <field>ValorationViability__c</field>
+        <operation>equals</operation>
+        <value>Viable</value>
+    </filters>
+    <filters>
+        <field>Stage__c</field>
+        <operation>equals</operation>
+        <value>Completada,Cancelada</value>
+    </filters>
+    <filters>
+        <field>ValorationSentDate__c</field>
+        <operation>greaterOrEqual</operation>
+        <value>10/1/2025 12:00 AM</value>
+    </filters>
+    <label>VALORACIONES VIABLES COMPLETADAS</label>
+</ListView>

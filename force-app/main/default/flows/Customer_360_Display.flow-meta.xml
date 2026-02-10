@@ -1,0 +1,1086 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>63.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <name>aggregated_rating</name>
+        <label>Aggregated rating</label>
+        <locationX>138</locationX>
+        <locationY>782</locationY>
+        <assignmentItems>
+            <assignToReference>SumOfQuestionRatings</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>loop_rated_cases.QuestionRating__c</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>loop_rated_cases</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>assign_disease_details</name>
+        <label>Assignment</label>
+        <locationX>270</locationX>
+        <locationY>1922</locationY>
+        <assignmentItems>
+            <assignToReference>disease_list</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>dd_formatted_line</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>loop_disease_details</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>count_cases</name>
+        <label>Count cases</label>
+        <locationX>138</locationX>
+        <locationY>674</locationY>
+        <assignmentItems>
+            <assignToReference>CountRatedQuestions</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <numberValue>1.0</numberValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>aggregated_rating</targetReference>
+        </connector>
+    </assignments>
+    <customProperties>
+        <name>ScreenProgressIndicator</name>
+        <value>
+            <stringValue>{&quot;location&quot;:&quot;top&quot;,&quot;type&quot;:&quot;simple&quot;}</stringValue>
+        </value>
+    </customProperties>
+    <decisions>
+        <name>assign_count_rated_cases</name>
+        <label>Has rated cases?</label>
+        <locationX>182</locationX>
+        <locationY>458</locationY>
+        <defaultConnector>
+            <targetReference>get_rated_questions_count</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>cases_found</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>get_rated_cases</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>loop_rated_cases</targetReference>
+            </connector>
+            <label>Cases Found</label>
+        </rules>
+    </decisions>
+    <description>Modificaciones de formato y apartado visual. Se añade comprobación de Premium IP Opp.</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>acc_regimen_ss_formatted</name>
+        <dataType>String</dataType>
+        <expression>IF(
+  ISBLANK({!Get_Account.R_gimen_SS__c}),
+  &quot;-&quot;,
+  IF(INCLUDES({!Get_Account.R_gimen_SS__c}, &quot;01&quot;), &quot;Régimen General&quot;, &quot;&quot;) &amp;
+
+  IF(
+    AND(
+      INCLUDES({!Get_Account.R_gimen_SS__c}, &quot;01&quot;),
+      OR(
+        INCLUDES({!Get_Account.R_gimen_SS__c}, &quot;02&quot;),
+        INCLUDES({!Get_Account.R_gimen_SS__c}, &quot;03&quot;),
+        INCLUDES({!Get_Account.R_gimen_SS__c}, &quot;04&quot;),
+        INCLUDES({!Get_Account.R_gimen_SS__c}, &quot;05&quot;)
+      )
+    ),
+    &quot;; &quot;,
+    &quot;&quot;
+  ) &amp;
+
+  IF(INCLUDES({!Get_Account.R_gimen_SS__c}, &quot;02&quot;), &quot;RETA&quot;, &quot;&quot;) &amp;
+  IF(
+    AND(
+      INCLUDES({!Get_Account.R_gimen_SS__c}, &quot;02&quot;),
+      OR(
+        INCLUDES({!Get_Account.R_gimen_SS__c}, &quot;03&quot;),
+        INCLUDES({!Get_Account.R_gimen_SS__c}, &quot;04&quot;),
+        INCLUDES({!Get_Account.R_gimen_SS__c}, &quot;05&quot;)
+      )
+    ),
+    &quot;; &quot;,
+    &quot;&quot;
+  ) &amp;
+
+  IF(INCLUDES({!Get_Account.R_gimen_SS__c}, &quot;03&quot;), &quot;Trabajadores del Hogar&quot;, &quot;&quot;) &amp;
+  IF(
+    AND(
+      INCLUDES({!Get_Account.R_gimen_SS__c}, &quot;03&quot;),
+      OR(
+        INCLUDES({!Get_Account.R_gimen_SS__c}, &quot;04&quot;),
+        INCLUDES({!Get_Account.R_gimen_SS__c}, &quot;05&quot;)
+      )
+    ),
+    &quot;; &quot;,
+    &quot;&quot;
+  ) &amp;
+
+  IF(INCLUDES({!Get_Account.R_gimen_SS__c}, &quot;04&quot;), &quot;Régimen del Mar&quot;, &quot;&quot;) &amp;
+  IF(
+    AND(
+      INCLUDES({!Get_Account.R_gimen_SS__c}, &quot;04&quot;),
+      INCLUDES({!Get_Account.R_gimen_SS__c}, &quot;05&quot;)
+    ),
+    &quot;; &quot;,
+    &quot;&quot;
+  ) &amp;
+
+  IF(INCLUDES({!Get_Account.R_gimen_SS__c}, &quot;05&quot;), &quot;Funcionario - Clases Pasivas&quot;, &quot;&quot;)
+)</expression>
+    </formulas>
+    <formulas>
+        <name>dd_formatted_line</name>
+        <dataType>String</dataType>
+        <expression>{!disease_list} &amp; &quot;- &lt;a href=&apos;/lightning/r/DiseaseDetail__c/&quot; &amp; {!loop_disease_details.Id} &amp; &quot;/view&apos; style=&apos;color:#000;&apos;&gt;&quot; &amp; {!loop_disease_details.Name} &amp; &quot;&lt;/a&gt;&quot; &amp; BR()</expression>
+    </formulas>
+    <formulas>
+        <name>display_labor_situation_details</name>
+        <dataType>String</dataType>
+        <expression>IF(
+  NOT(ISBLANK({!get_labor_situation_detail.Id})),
+  {!map_labor_situation_type},
+  &quot;&quot;
+) &amp;
+
+{!map_ss_regime} &amp;
+
+IF(
+  AND(
+    TEXT({!get_labor_situation_detail.Type__c}) = &quot;Baja médica&quot;,
+    NOT(ISBLANK({!get_labor_situation_detail.Id}))
+  ),
+  {!map_contingency},
+  &quot;&quot;
+) &amp;
+
+IF(
+  NOT(ISBLANK({!get_labor_situation_detail.Id})),
+  {!map_starting_date},
+  &quot;&quot;
+) &amp;
+
+IF(
+  AND(
+    TEXT({!get_labor_situation_detail.Type__c}) = &quot;Baja médica&quot;,
+    NOT(ISBLANK({!get_labor_situation_detail.Id}))
+  ),
+  {!map_probable_end_date},
+  &quot;&quot;
+) &amp;
+
+IF(
+  AND(
+    TEXT({!get_labor_situation_detail.Type__c}) &lt;&gt; &quot;Alta&quot;,
+    NOT(ISBLANK({!get_labor_situation_detail.FinalDate__c}))
+  ),
+  {!map_end_date},
+  &quot;&quot;
+)</expression>
+    </formulas>
+    <formulas>
+        <name>ls_contingency_formatted</name>
+        <dataType>String</dataType>
+        <expression>IF(
+  ISBLANK(TEXT({!get_labor_situation_detail.Contingencia__c})),
+  &quot;Sin determinar&quot;,
+  TEXT({!get_labor_situation_detail.Contingencia__c})
+)</expression>
+    </formulas>
+    <formulas>
+        <name>ls_end_date_formatted</name>
+        <dataType>String</dataType>
+        <expression>IF(
+  ISBLANK({!get_labor_situation_detail.FinalDate__c}),
+  &quot;-&quot;,
+  IF(DAY({!get_labor_situation_detail.FinalDate__c}) &lt; 10, &quot;0&quot; &amp; TEXT(DAY({!get_labor_situation_detail.FinalDate__c})), TEXT(DAY({!get_labor_situation_detail.FinalDate__c}))) &amp; &quot;/&quot; &amp;
+  IF(MONTH({!get_labor_situation_detail.FinalDate__c}) &lt; 10, &quot;0&quot; &amp; TEXT(MONTH({!get_labor_situation_detail.FinalDate__c})), TEXT(MONTH({!get_labor_situation_detail.FinalDate__c}))) &amp; &quot;/&quot; &amp;
+  TEXT(YEAR({!get_labor_situation_detail.FinalDate__c}))
+)</expression>
+    </formulas>
+    <formulas>
+        <name>ls_initial_date_formatted</name>
+        <dataType>String</dataType>
+        <expression>IF(
+  ISBLANK({!get_labor_situation_detail.InitialDate__c}),
+  &quot;-&quot;,
+  IF(DAY({!get_labor_situation_detail.InitialDate__c}) &lt; 10, &quot;0&quot; &amp; TEXT(DAY({!get_labor_situation_detail.InitialDate__c})), TEXT(DAY({!get_labor_situation_detail.InitialDate__c}))) &amp; &quot;/&quot; &amp;
+  IF(MONTH({!get_labor_situation_detail.InitialDate__c}) &lt; 10, &quot;0&quot; &amp; TEXT(MONTH({!get_labor_situation_detail.InitialDate__c})), TEXT(MONTH({!get_labor_situation_detail.InitialDate__c}))) &amp; &quot;/&quot; &amp;
+  TEXT(YEAR({!get_labor_situation_detail.InitialDate__c}))
+)</expression>
+    </formulas>
+    <formulas>
+        <name>ls_probable_end_date_formatted</name>
+        <dataType>String</dataType>
+        <expression>IF(
+  ISBLANK({!get_labor_situation_detail.ProbablyDate__c}),
+  &quot;-&quot;,
+  IF(DAY({!get_labor_situation_detail.ProbablyDate__c}) &lt; 10, &quot;0&quot; &amp; TEXT(DAY({!get_labor_situation_detail.ProbablyDate__c})), TEXT(DAY({!get_labor_situation_detail.ProbablyDate__c}))) &amp; &quot;/&quot; &amp;
+  IF(MONTH({!get_labor_situation_detail.ProbablyDate__c}) &lt; 10, &quot;0&quot; &amp; TEXT(MONTH({!get_labor_situation_detail.ProbablyDate__c})), TEXT(MONTH({!get_labor_situation_detail.ProbablyDate__c}))) &amp; &quot;/&quot; &amp;
+  TEXT(YEAR({!get_labor_situation_detail.ProbablyDate__c}))
+)</expression>
+    </formulas>
+    <formulas>
+        <name>QuestionRatingTemplate</name>
+        <dataType>String</dataType>
+        <expression>IF(
+  ISBLANK({!get_rated_questions_count.AverageQuestionRating__c}),
+  &quot;Aún no has valorado ninguna pregunta de este cliente.&quot;,
+  IF(
+    ROUND({!get_rated_questions_count.AverageQuestionRating__c}, 0) = 1,
+    {!question_rating_average_1},
+    IF(
+      ROUND({!get_rated_questions_count.AverageQuestionRating__c}, 0) = 2,
+      {!question_rating_average_2},
+      IF(
+        ROUND({!get_rated_questions_count.AverageQuestionRating__c}, 0) = 3,
+        {!question_rating_average_3},
+        IF(
+          ROUND({!get_rated_questions_count.AverageQuestionRating__c}, 0) = 4,
+          {!question_rating_average_4},
+          {!question_rating_average_5}
+        )
+      )
+    )
+  )
+)</expression>
+    </formulas>
+    <interviewLabel>Customer 360 Display {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Customer 360 Display</label>
+    <loops>
+        <name>loop_disease_details</name>
+        <label>Loop Disease Details</label>
+        <locationX>182</locationX>
+        <locationY>1814</locationY>
+        <collectionReference>Get_Disease_Details</collectionReference>
+        <iterationOrder>Asc</iterationOrder>
+        <nextValueConnector>
+            <targetReference>assign_disease_details</targetReference>
+        </nextValueConnector>
+        <noMoreValuesConnector>
+            <targetReference>get_labor_situation_detail</targetReference>
+        </noMoreValuesConnector>
+    </loops>
+    <loops>
+        <name>loop_rated_cases</name>
+        <label>Loop</label>
+        <locationX>50</locationX>
+        <locationY>566</locationY>
+        <collectionReference>get_rated_cases</collectionReference>
+        <iterationOrder>Asc</iterationOrder>
+        <nextValueConnector>
+            <targetReference>count_cases</targetReference>
+        </nextValueConnector>
+        <noMoreValuesConnector>
+            <targetReference>Update_Count</targetReference>
+        </noMoreValuesConnector>
+    </loops>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>Flow</processType>
+    <recordLookups>
+        <name>Get_Account</name>
+        <label>Get Account</label>
+        <locationX>182</locationX>
+        <locationY>242</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>get_rated_cases</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>get_case.Account.Id</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Account</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>get_case</name>
+        <label>Get Case</label>
+        <locationX>182</locationX>
+        <locationY>134</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Get_Account</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>recordId</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Case</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Disease_Details</name>
+        <label>Get Disease Details</label>
+        <locationX>182</locationX>
+        <locationY>1706</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>loop_disease_details</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Account__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Get_Account.Id</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>false</getFirstRecordOnly>
+        <object>DiseaseDetail__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>get_expediente</name>
+        <label>Get Expediente</label>
+        <locationX>182</locationX>
+        <locationY>1598</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Get_Disease_Details</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Cliente__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Get_Account.Id</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Situation__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Vivo</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>CaseRecord__c</object>
+        <sortField>CreatedDate</sortField>
+        <sortOrder>Desc</sortOrder>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>get_labor_situation_detail</name>
+        <label>Get Labor Situation Detail</label>
+        <locationX>182</locationX>
+        <locationY>2114</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>customer_360_screen</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Cliente__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Get_Account.Id</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>LaborSituationDetail__c</object>
+        <sortField>CreatedDate</sortField>
+        <sortOrder>Desc</sortOrder>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>get_opportunity</name>
+        <label>Get Opportunity</label>
+        <locationX>182</locationX>
+        <locationY>1274</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Get_Opportunity_Premium_IP</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>AccountId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Get_Account.Id</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>StageName</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <stringValue>Closed Lost</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>RecordTypeId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>012P6000000KF9OIAW</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Opportunity</object>
+        <sortField>CreatedDate</sortField>
+        <sortOrder>Desc</sortOrder>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Opportunity_Premium_IP</name>
+        <label>Get Opportunity (Premium IP)</label>
+        <locationX>182</locationX>
+        <locationY>1382</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>get_valoration</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>RecordTypeId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>012P6000000iO9uIAE</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>AccountId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Get_Account.Id</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>StageName</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <stringValue>Closed Lost</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Opportunity</object>
+        <sortField>CreatedDate</sortField>
+        <sortOrder>Desc</sortOrder>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>get_rated_cases</name>
+        <label>Get Rated Cases</label>
+        <locationX>182</locationX>
+        <locationY>350</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>assign_count_rated_cases</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>AccountId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Get_Account.Id</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>QuestionRating__c</field>
+            <operator>NotEqualTo</operator>
+        </filters>
+        <filters>
+            <field>RecordTypeId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>get_case.RecordTypeId</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>false</getFirstRecordOnly>
+        <object>Case</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>get_rated_questions_count</name>
+        <label>Get Rated Questions</label>
+        <locationX>182</locationX>
+        <locationY>1166</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>get_opportunity</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Get_Account.Id</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Account</object>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>TotalRatedQuestions__c</queriedFields>
+        <queriedFields>AverageQuestionRating__c</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>get_valoration</name>
+        <label>Get Valoración</label>
+        <locationX>182</locationX>
+        <locationY>1490</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>get_expediente</targetReference>
+        </connector>
+        <filterLogic>1 AND (2 OR 3)</filterLogic>
+        <filters>
+            <field>Opportunity__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>get_opportunity.Id</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Stage__c</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <stringValue>Cancelada</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Stage__c</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <stringValue>Completada</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Valoracion__c</object>
+        <sortField>CreatedDate</sortField>
+        <sortOrder>Desc</sortOrder>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordUpdates>
+        <name>Update_Count</name>
+        <label>Update Count</label>
+        <locationX>50</locationX>
+        <locationY>974</locationY>
+        <connector>
+            <targetReference>get_rated_questions_count</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Get_Account.Id</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>SumOfQuestionRatings__c</field>
+            <value>
+                <elementReference>SumOfQuestionRatings</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>TotalRatedQuestions__c</field>
+            <value>
+                <elementReference>CountRatedQuestions</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Account</object>
+    </recordUpdates>
+    <screens>
+        <name>customer_360_screen</name>
+        <label>Customer 360</label>
+        <locationX>182</locationX>
+        <locationY>2222</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>true</allowPause>
+        <fields>
+            <name>customer_360_screen_Section1</name>
+            <fieldType>RegionContainer</fieldType>
+            <fields>
+                <name>customer_360_screen_Section1_Column1</name>
+                <fieldType>Region</fieldType>
+                <fields>
+                    <name>labor_situation_display_a</name>
+                    <fieldText>&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;color: rgb(201, 86, 61); background-color: rgb(255, 255, 255); font-size: 12px;&quot;&gt;❯❯&lt;/span&gt;&lt;span style=&quot;color: rgb(51, 51, 51); background-color: rgb(255, 255, 255); font-size: 12px;&quot;&gt;&amp;nbsp;&amp;nbsp;&lt;/span&gt;&lt;strong style=&quot;color: rgb(11, 11, 11); background-color: rgb(255, 255, 255);&quot;&gt;Situación laboral &lt;/strong&gt;&lt;/p&gt;</fieldText>
+                    <fieldType>DisplayText</fieldType>
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
+                </fields>
+                <fields>
+                    <name>labor_situation_unknown</name>
+                    <fieldText>&lt;p&gt;&lt;strong style=&quot;background-color: rgb(255, 255, 255); color: rgb(201, 86, 61);&quot;&gt;⚠ No consta situación laboral &lt;/strong&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(11, 11, 11);&quot;&gt;para este cliente.&lt;/span&gt;&lt;/p&gt;</fieldText>
+                    <fieldType>DisplayText</fieldType>
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
+                    <visibilityRule>
+                        <conditionLogic>and</conditionLogic>
+                        <conditions>
+                            <leftValueReference>get_labor_situation_detail.Id</leftValueReference>
+                            <operator>EqualTo</operator>
+                        </conditions>
+                    </visibilityRule>
+                </fields>
+                <fields>
+                    <name>labor_situation_type</name>
+                    <fieldText>&lt;p&gt;{!display_labor_situation_details}&lt;/p&gt;</fieldText>
+                    <fieldType>DisplayText</fieldType>
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
+                    <visibilityRule>
+                        <conditionLogic>and</conditionLogic>
+                        <conditions>
+                            <leftValueReference>get_labor_situation_detail.Id</leftValueReference>
+                            <operator>NotEqualTo</operator>
+                        </conditions>
+                    </visibilityRule>
+                </fields>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>3</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>customer_360_screen_Section1_Column2</name>
+                <fieldType>Region</fieldType>
+                <fields>
+                    <name>disease_detail_display_a</name>
+                    <fieldText>&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;color: rgb(201, 86, 61); font-family: Arial, Helvetica, sans-serif; background-color: rgb(255, 255, 255); font-size: 12px;&quot;&gt;❯❯&lt;/span&gt;&lt;span style=&quot;color: rgb(51, 51, 51); font-family: Arial, Helvetica, sans-serif; background-color: rgb(255, 255, 255); font-size: 11px;&quot;&gt;&amp;nbsp;&lt;/span&gt;&lt;strong style=&quot;color: rgb(11, 11, 11); background-color: rgb(255, 255, 255);&quot;&gt;Enfermedades&lt;/strong&gt;&lt;/p&gt;</fieldText>
+                    <fieldType>DisplayText</fieldType>
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
+                </fields>
+                <fields>
+                    <name>disease_unknown</name>
+                    <fieldText>&lt;p&gt;&lt;strong style=&quot;background-color: rgb(255, 255, 255); color: rgb(201, 86, 61);&quot;&gt;⚠ No constan las patologías de&lt;/strong&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(11, 11, 11);&quot;&gt; este cliente.&lt;/span&gt;&lt;/p&gt;</fieldText>
+                    <fieldType>DisplayText</fieldType>
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
+                    <visibilityRule>
+                        <conditionLogic>and</conditionLogic>
+                        <conditions>
+                            <leftValueReference>disease_list</leftValueReference>
+                            <operator>EqualTo</operator>
+                        </conditions>
+                    </visibilityRule>
+                </fields>
+                <fields>
+                    <name>disease_detail_list</name>
+                    <fieldText>&lt;p&gt;&lt;span style=&quot;font-size: 11px; background-color: rgb(255, 255, 255); color: rgb(68, 68, 68);&quot;&gt;ⓘ&lt;/span&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(0, 0, 0);&quot;&gt; El cliente ha indicado que padece:﻿&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;color: rgb(0, 0, 0);&quot;&gt;{!disease_list}&lt;/span&gt;&lt;/p&gt;</fieldText>
+                    <fieldType>DisplayText</fieldType>
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
+                    <visibilityRule>
+                        <conditionLogic>and</conditionLogic>
+                        <conditions>
+                            <leftValueReference>disease_list</leftValueReference>
+                            <operator>NotEqualTo</operator>
+                        </conditions>
+                    </visibilityRule>
+                </fields>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>3</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>customer_360_screen_Section1_Column3</name>
+                <fieldType>Region</fieldType>
+                <fields>
+                    <name>valoration_unknown</name>
+                    <fieldText>&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(201, 86, 61); font-family: Arial, Helvetica, sans-serif; font-size: 12px;&quot;&gt;❯❯&lt;/span&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(51, 51, 51); font-family: Arial, Helvetica, sans-serif; font-size: 12px;&quot;&gt;&amp;nbsp;&amp;nbsp;&lt;/span&gt;&lt;strong style=&quot;background-color: rgb(255, 255, 255); color: rgb(11, 11, 11);&quot;&gt;Valoración &lt;/strong&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(153, 153, 153);&quot;&gt;(no consta)&lt;/span&gt;&lt;/p&gt;</fieldText>
+                    <fieldType>DisplayText</fieldType>
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
+                    <visibilityRule>
+                        <conditionLogic>and</conditionLogic>
+                        <conditions>
+                            <leftValueReference>get_valoration.Id</leftValueReference>
+                            <operator>EqualTo</operator>
+                        </conditions>
+                    </visibilityRule>
+                </fields>
+                <fields>
+                    <name>valoration_details</name>
+                    <fieldText>&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;color: rgb(201, 86, 61); font-family: Arial, Helvetica, sans-serif; background-color: rgb(255, 255, 255); font-size: 12px;&quot;&gt;❯❯&lt;/span&gt;&lt;span style=&quot;color: rgb(51, 51, 51); font-family: Arial, Helvetica, sans-serif; background-color: rgb(255, 255, 255); font-size: 12px;&quot;&gt;&amp;nbsp;&amp;nbsp;&lt;/span&gt;&lt;strong style=&quot;color: rgb(11, 11, 11); background-color: rgb(255, 255, 255);&quot;&gt;Valoración&lt;/strong&gt;&lt;strong&gt;:&lt;/strong&gt; &lt;a href=&quot;{!url_valoration}&quot; rel=&quot;noopener noreferrer&quot; target=&quot;_blank&quot; style=&quot;color: rgb(201, 86, 61);&quot;&gt;Ver &lt;/a&gt;&lt;a href=&quot;{!url_valoration}&quot; rel=&quot;noopener noreferrer&quot; target=&quot;_blank&quot; style=&quot;color: rgb(201, 86, 61); font-size: 16px;&quot;&gt;⎘&lt;/a&gt;&lt;/p&gt;</fieldText>
+                    <fieldType>DisplayText</fieldType>
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
+                    <visibilityRule>
+                        <conditionLogic>and</conditionLogic>
+                        <conditions>
+                            <leftValueReference>get_valoration.Id</leftValueReference>
+                            <operator>NotEqualTo</operator>
+                        </conditions>
+                    </visibilityRule>
+                </fields>
+                <fields>
+                    <name>opp_premium_unknown</name>
+                    <fieldText>&lt;p&gt;&lt;strong style=&quot;background-color: rgb(255, 255, 255); color: rgb(0, 0, 0);&quot;&gt;​&lt;/strong&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(201, 86, 61); font-size: 12px; font-family: Arial, Helvetica, sans-serif;&quot;&gt;❯❯&lt;/span&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(0, 0, 0); font-size: 12px; font-family: Arial, Helvetica, sans-serif;&quot;&gt;&amp;nbsp;&amp;nbsp;&lt;/span&gt;&lt;strong style=&quot;background-color: rgb(255, 255, 255); color: rgb(0, 0, 0);&quot;&gt;Opp. IP Premium&lt;/strong&gt;&lt;strong style=&quot;background-color: rgb(255, 255, 255); color: rgb(153, 153, 153);&quot;&gt; &lt;/strong&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(153, 153, 153);&quot;&gt;(no consta)&lt;/span&gt;&lt;/p&gt;</fieldText>
+                    <fieldType>DisplayText</fieldType>
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
+                    <visibilityRule>
+                        <conditionLogic>and</conditionLogic>
+                        <conditions>
+                            <leftValueReference>Get_Opportunity_Premium_IP.Id</leftValueReference>
+                            <operator>EqualTo</operator>
+                        </conditions>
+                    </visibilityRule>
+                </fields>
+                <fields>
+                    <name>opp_premium_ip_details</name>
+                    <fieldText>&lt;p&gt;&lt;strong style=&quot;color: rgb(0, 0, 0); background-color: rgb(255, 255, 255);&quot;&gt;​&lt;/strong&gt;&lt;span style=&quot;color: rgb(201, 86, 61); background-color: rgb(255, 255, 255); font-family: Arial, Helvetica, sans-serif; font-size: 12px;&quot;&gt;❯❯&lt;/span&gt;&lt;span style=&quot;color: rgb(0, 0, 0); background-color: rgb(255, 255, 255); font-family: Arial, Helvetica, sans-serif; font-size: 12px;&quot;&gt;&amp;nbsp;&amp;nbsp;&lt;/span&gt;&lt;strong style=&quot;color: rgb(0, 0, 0); background-color: rgb(255, 255, 255);&quot;&gt;Opp. IP Premium:&lt;/strong&gt;&lt;strong style=&quot;color: rgb(153, 153, 153); background-color: rgb(255, 255, 255);&quot;&gt; &lt;/strong&gt;&lt;a href=&quot;{!url_opp_ip_premium}&quot; rel=&quot;noopener noreferrer&quot; target=&quot;_blank&quot; style=&quot;color: rgb(201, 86, 61); background-color: rgb(255, 255, 255);&quot;&gt;Ver &lt;/a&gt;&lt;a href=&quot;{!url_opp_ip_premium}&quot; rel=&quot;noopener noreferrer&quot; target=&quot;_blank&quot; style=&quot;color: rgb(201, 86, 61); background-color: rgb(255, 255, 255); font-size: 16px;&quot;&gt;⎘&lt;/a&gt;&lt;/p&gt;</fieldText>
+                    <fieldType>DisplayText</fieldType>
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
+                    <visibilityRule>
+                        <conditionLogic>and</conditionLogic>
+                        <conditions>
+                            <leftValueReference>Get_Opportunity_Premium_IP.Id</leftValueReference>
+                            <operator>NotEqualTo</operator>
+                        </conditions>
+                    </visibilityRule>
+                </fields>
+                <fields>
+                    <name>expedient_unknown</name>
+                    <fieldText>&lt;p&gt;&lt;strong style=&quot;background-color: rgb(255, 255, 255); color: rgb(0, 0, 0);&quot;&gt;​&lt;/strong&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(201, 86, 61); font-size: 12px; font-family: Arial, Helvetica, sans-serif;&quot;&gt;❯❯&lt;/span&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(51, 51, 51); font-size: 12px; font-family: Arial, Helvetica, sans-serif;&quot;&gt;&amp;nbsp;&amp;nbsp;&lt;/span&gt;&lt;strong style=&quot;background-color: rgb(255, 255, 255); color: rgb(11, 11, 11);&quot;&gt;Expediente &lt;/strong&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(153, 153, 153);&quot;&gt;(no consta)&lt;/span&gt;&lt;/p&gt;</fieldText>
+                    <fieldType>DisplayText</fieldType>
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
+                    <visibilityRule>
+                        <conditionLogic>and</conditionLogic>
+                        <conditions>
+                            <leftValueReference>get_expediente.Id</leftValueReference>
+                            <operator>EqualTo</operator>
+                        </conditions>
+                    </visibilityRule>
+                </fields>
+                <fields>
+                    <name>expedient_details</name>
+                    <fieldText>&lt;p&gt;&lt;strong&gt;​&lt;/strong&gt;&lt;span style=&quot;font-size: 12px; background-color: rgb(255, 255, 255); font-family: Arial, Helvetica, sans-serif; color: rgb(201, 86, 61);&quot;&gt;❯❯&lt;/span&gt;&lt;span style=&quot;font-size: 12px; background-color: rgb(255, 255, 255); font-family: Arial, Helvetica, sans-serif; color: rgb(51, 51, 51);&quot;&gt;&amp;nbsp;&amp;nbsp;&lt;/span&gt;&lt;strong style=&quot;background-color: rgb(255, 255, 255); color: rgb(11, 11, 11);&quot;&gt;Expediente&lt;/strong&gt;: &lt;a href=&quot;{!url_expedient}&quot; rel=&quot;noopener noreferrer&quot; target=&quot;_blank&quot; style=&quot;color: rgb(201, 86, 61);&quot;&gt;Ver &lt;/a&gt;&lt;a href=&quot;{!url_expedient}&quot; rel=&quot;noopener noreferrer&quot; target=&quot;_blank&quot; style=&quot;color: rgb(201, 86, 61); font-size: 16px;&quot;&gt;⎘&lt;/a&gt;&lt;/p&gt;</fieldText>
+                    <fieldType>DisplayText</fieldType>
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
+                    <visibilityRule>
+                        <conditionLogic>and</conditionLogic>
+                        <conditions>
+                            <leftValueReference>get_expediente.Id</leftValueReference>
+                            <operator>NotEqualTo</operator>
+                        </conditions>
+                    </visibilityRule>
+                </fields>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>3</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>customer_360_screen_Section1_Column4</name>
+                <fieldType>Region</fieldType>
+                <fields>
+                    <name>subscription_display</name>
+                    <fieldText>&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;font-size: 12px; background-color: rgb(255, 255, 255); font-family: Arial, Helvetica, sans-serif; color: rgb(201, 86, 61);&quot;&gt;❯❯&lt;/span&gt;&lt;span style=&quot;font-size: 12px; background-color: rgb(255, 255, 255); font-family: Arial, Helvetica, sans-serif; color: rgb(51, 51, 51);&quot;&gt;&amp;nbsp;&amp;nbsp;&lt;/span&gt;&lt;strong style=&quot;background-color: rgb(255, 255, 255); color: rgb(11, 11, 11);&quot;&gt;Suscripción&lt;/strong&gt;&lt;/p&gt;</fieldText>
+                    <fieldType>DisplayText</fieldType>
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
+                </fields>
+                <fields>
+                    <name>subscription_details</name>
+                    <fieldText>&lt;p&gt;&lt;strong&gt;Plan: &lt;/strong&gt;{!Get_Account.Plan_de_Premium__c} (&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(68, 68, 68);&quot;&gt;{!Get_Account.Days_Subscribed__c} días)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Llamadas realizadas: &lt;/strong&gt;&lt;span style=&quot;color: rgb(68, 68, 68); background-color: rgb(255, 255, 255);&quot;&gt;{!Get_Account.Numero_llamadas_Premium__c}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Preguntas valoradas: &lt;/strong&gt;{!get_rated_questions_count.TotalRatedQuestions__c} {!QuestionRatingTemplate}&lt;/p&gt;</fieldText>
+                    <fieldType>DisplayText</fieldType>
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
+                </fields>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>3</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <isRequired>false</isRequired>
+            <regionContainerType>SectionWithoutHeader</regionContainerType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <showFooter>false</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <start>
+        <locationX>56</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>get_case</targetReference>
+        </connector>
+    </start>
+    <status>Active</status>
+    <textTemplates>
+        <name>map_contingency</name>
+        <isViewedAsPlainText>false</isViewedAsPlainText>
+        <text>&lt;p&gt;&lt;strong style=&quot;background-color: rgb(255, 255, 255); color: rgb(68, 68, 68);&quot;&gt;Contingencia: &lt;/strong&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(68, 68, 68);&quot;&gt;{!ls_contingency_formatted}&lt;/span&gt;&lt;/p&gt;</text>
+    </textTemplates>
+    <textTemplates>
+        <name>map_end_date</name>
+        <isViewedAsPlainText>false</isViewedAsPlainText>
+        <text>&lt;p&gt;&lt;strong style=&quot;background-color: rgb(255, 255, 255); color: rgb(68, 68, 68);&quot;&gt;Fecha de fin: &lt;/strong&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(68, 68, 68);&quot;&gt;{!ls_end_date_formatted}&lt;/span&gt;&lt;/p&gt;</text>
+    </textTemplates>
+    <textTemplates>
+        <name>map_labor_situation_type</name>
+        <isViewedAsPlainText>true</isViewedAsPlainText>
+        <text>&lt;p&gt;&lt;strong style=&quot;color: rgb(68, 68, 68); background-color: rgb(255, 255, 255);&quot;&gt;Tipo: &lt;/strong&gt;&lt;a href=&quot;https://campmany--playground.sandbox.lightning.force.com/builder_platform_interaction/%7B!url_labor_situation_detail%7D&quot; rel=&quot;noopener noreferrer&quot; target=&quot;_blank&quot; style=&quot;color: rgb(201, 86, 61); background-color: rgb(255, 255, 255);&quot;&gt;{!get_labor_situation_detail.Type__c}&lt;/a&gt;&lt;/p&gt;</text>
+    </textTemplates>
+    <textTemplates>
+        <name>map_probable_end_date</name>
+        <isViewedAsPlainText>true</isViewedAsPlainText>
+        <text>&lt;p&gt;&lt;strong style=&quot;color: rgb(68, 68, 68); background-color: rgb(255, 255, 255);&quot;&gt;Fecha probable de fin: &lt;/strong&gt;&lt;span style=&quot;color: rgb(68, 68, 68); background-color: rgb(255, 255, 255);&quot;&gt;{!ls_probable_end_date_formatted}&lt;/span&gt;&lt;/p&gt;</text>
+    </textTemplates>
+    <textTemplates>
+        <name>map_ss_regime</name>
+        <isViewedAsPlainText>false</isViewedAsPlainText>
+        <text>&lt;p&gt;&lt;strong style=&quot;background-color: rgb(255, 255, 255); color: rgb(68, 68, 68);&quot;&gt;Régimen SS: &lt;/strong&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(68, 68, 68);&quot;&gt;{!acc_regimen_ss_formatted}﻿&lt;/span&gt;&lt;/p&gt;</text>
+    </textTemplates>
+    <textTemplates>
+        <name>map_starting_date</name>
+        <isViewedAsPlainText>true</isViewedAsPlainText>
+        <text>&lt;p&gt;&lt;strong style=&quot;background-color: rgb(255, 255, 255); color: rgb(68, 68, 68);&quot;&gt;Inicio: &lt;/strong&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(68, 68, 68);&quot;&gt;{!ls_initial_date_formatted}&lt;/span&gt;&lt;/p&gt;</text>
+    </textTemplates>
+    <textTemplates>
+        <name>question_rating_average_1</name>
+        <isViewedAsPlainText>false</isViewedAsPlainText>
+        <text>&lt;p&gt;&lt;strong style=&quot;color: rgb(255, 192, 0); background-color: rgb(255, 255, 255);&quot;&gt;☆&lt;/strong&gt;&lt;span style=&quot;color: rgb(195, 195, 195); background-color: rgb(255, 255, 255);&quot;&gt;☆☆☆☆&lt;/span&gt;&lt;span style=&quot;color: rgb(68, 68, 68); background-color: rgb(255, 255, 255);&quot;&gt; Muy malas preguntas&lt;/span&gt;&lt;/p&gt;</text>
+    </textTemplates>
+    <textTemplates>
+        <name>question_rating_average_2</name>
+        <isViewedAsPlainText>false</isViewedAsPlainText>
+        <text>&lt;p&gt;&lt;strong style=&quot;background-color: rgb(255, 255, 255); color: rgb(255, 192, 0);&quot;&gt;☆☆&lt;/strong&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(195, 195, 195);&quot;&gt;☆☆☆&lt;/span&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(68, 68, 68);&quot;&gt; Malas preguntas&lt;/span&gt;&lt;/p&gt;</text>
+    </textTemplates>
+    <textTemplates>
+        <name>question_rating_average_3</name>
+        <isViewedAsPlainText>false</isViewedAsPlainText>
+        <text>&lt;p&gt;&lt;strong style=&quot;color: rgb(255, 192, 0); background-color: rgb(255, 255, 255);&quot;&gt;☆☆☆&lt;/strong&gt;&lt;span style=&quot;color: rgb(195, 195, 195); background-color: rgb(255, 255, 255);&quot;&gt;☆☆&lt;/span&gt;&lt;span style=&quot;color: rgb(68, 68, 68); background-color: rgb(255, 255, 255);&quot;&gt; Preguntas regulares&lt;/span&gt;&lt;/p&gt;</text>
+    </textTemplates>
+    <textTemplates>
+        <name>question_rating_average_4</name>
+        <isViewedAsPlainText>false</isViewedAsPlainText>
+        <text>&lt;p&gt;&lt;strong style=&quot;background-color: rgb(255, 255, 255); color: rgb(255, 192, 0);&quot;&gt;☆☆☆☆&lt;/strong&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(195, 195, 195);&quot;&gt;☆&lt;/span&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(68, 68, 68);&quot;&gt; Buenas preguntas&lt;/span&gt;&lt;/p&gt;</text>
+    </textTemplates>
+    <textTemplates>
+        <name>question_rating_average_5</name>
+        <isViewedAsPlainText>false</isViewedAsPlainText>
+        <text>&lt;p&gt;&lt;strong style=&quot;background-color: rgb(255, 255, 255); color: rgb(255, 192, 0);&quot;&gt;☆☆☆☆☆ &lt;/strong&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(68, 68, 68);&quot;&gt;Muy buenas preguntas&lt;/span&gt;&lt;/p&gt;</text>
+    </textTemplates>
+    <variables>
+        <name>CountRatedQuestions</name>
+        <dataType>Number</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <scale>0</scale>
+        <value>
+            <numberValue>0.0</numberValue>
+        </value>
+    </variables>
+    <variables>
+        <name>disease_list</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>recordId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>true</isOutput>
+    </variables>
+    <variables>
+        <name>SumOfQuestionRatings</name>
+        <dataType>Number</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <scale>0</scale>
+        <value>
+            <numberValue>0.0</numberValue>
+        </value>
+    </variables>
+    <variables>
+        <name>url_expedient</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <value>
+            <stringValue>/lightning/r/CaseRecord__c/{!get_expediente.Id}/view</stringValue>
+        </value>
+    </variables>
+    <variables>
+        <name>url_labor_situation_detail</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <value>
+            <stringValue>/lightning/r/Case/{!get_labor_situation_detail.Id}/view</stringValue>
+        </value>
+    </variables>
+    <variables>
+        <name>url_opp_ip_premium</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <value>
+            <stringValue>/lightning/r/Opportunity/{!Get_Opportunity_Premium_IP.Id}/view</stringValue>
+        </value>
+    </variables>
+    <variables>
+        <name>url_valoration</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <value>
+            <stringValue>/lightning/r/Valoracion__c/{!get_valoration.Id}/view</stringValue>
+        </value>
+    </variables>
+</Flow>

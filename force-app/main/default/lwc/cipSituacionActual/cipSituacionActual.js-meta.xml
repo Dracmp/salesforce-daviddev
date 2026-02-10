@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>55.0</apiVersion>
+    <isExposed>true</isExposed>
+    <masterLabel>CIP - Situación Actual</masterLabel>
+    <targets>
+      <target>lightning__FlowScreen</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightning__FlowScreen">
+            <property name="startProgress" label="Start Progress" type="Integer" role="outputOnly"/>
+            <property name="endProgress" label="End Progress" type="Integer" role="outputOnly"/>
+            <property name="action" label="Navigation Action" type="String" role="outputOnly"/>
+            <property name="interview" label="Calculator Interview" type="@salesforce/schema/CalculatorInterview__c"/>
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

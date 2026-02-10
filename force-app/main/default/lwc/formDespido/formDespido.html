@@ -1,0 +1,187 @@
+<template>
+    <div style="height: 90vh" lwc:ref="spinnerContainer" class="slds-hide">
+        <lightning-spinner alternative-text="Loading"></lightning-spinner>
+    </div>
+
+    <div lwc:ref="bodyContainer">
+        <lightning-layout multiple-rows if:true={isFirstPage}>
+            <lightning-layout-item size="12" class="slds-var-p-vertical_xx-small slds-var-p-horizontal_x-small">
+                <lightning-input
+                    type="date"
+                    name="date"
+                    label="Fecha despido"
+                    data-opportunity-field-name="DissmisalDate__c"
+                    value={opportunity.DissmisalDate__c}
+                    onchange={handleChange}
+                ></lightning-input>
+            </lightning-layout-item>
+            <lightning-layout-item size="12" class="slds-var-p-vertical_xx-small slds-var-p-horizontal_x-small">
+                <lightning-input
+                    type="date"
+                    name="date"
+                    label="Fecha contratación (antigüedad)"
+                    data-opportunity-field-name="HiringDate__c"
+                    value={opportunity.HiringDate__c}
+                    onchange={handleChange}
+                ></lightning-input>
+            </lightning-layout-item>
+            <lightning-layout-item size="12" class="slds-var-p-vertical_xx-small slds-var-p-horizontal_x-small">
+                <lightning-combobox
+                    label="Provincia"
+                    placeholder="Selecciona una provincia"
+                    value={personAccount.Province__pc}
+                    options={provinceOptions}
+                    data-account-field-name="Province__pc"
+                    onchange={handleChange}
+                ></lightning-combobox>
+            </lightning-layout-item>
+            <lightning-layout-item size="12" class="slds-var-p-vertical_xx-small slds-var-p-horizontal_x-small">
+                <lightning-input
+                    type="number"
+                    label="Salario bruto anual"
+                    formatter="currency"
+                    step="0.01"
+                    data-opportunity-field-name="SalarioBruto__c"
+                    onchange={handleChange}
+                    value={opportunity.SalarioBruto__c}
+                ></lightning-input>
+            </lightning-layout-item>
+            <lightning-layout-item size="12" class="slds-var-p-vertical_xx-small slds-var-p-horizontal_x-small slds-hide" lwc:ref="copy">
+                <div class="mensaje">
+                    Hemos detectado que has superado el plazo para realizar una reclamación contra tu despido. Para que podamos ayudarte en
+                    tu caso, por favor llámanos al +93 419 54 31. ¡Gracias!
+                </div>
+            </lightning-layout-item>
+        </lightning-layout>
+
+        <lightning-layout multiple-rows if:true={isSecondPage}>
+            <lightning-layout-item size="6" class="slds-var-p-vertical_xx-small slds-var-p-horizontal_x-small">
+                <lightning-input
+                    type="text"
+                    label="Nombre"
+                    data-account-field-name="FirstName"
+                    onchange={handleChange}
+                    value={personAccount.FirstName}
+                ></lightning-input>
+            </lightning-layout-item>
+            <lightning-layout-item size="6" class="slds-var-p-vertical_xx-small slds-var-p-horizontal_x-small">
+                <lightning-input
+                    type="text"
+                    label="Apellidos"
+                    data-account-field-name="LastName"
+                    onchange={handleChange}
+                    value={personAccount.LastName}
+                ></lightning-input>
+            </lightning-layout-item>
+            <lightning-layout-item size="12" class="slds-var-p-vertical_xx-small slds-var-p-horizontal_x-small">
+                <lightning-input
+                    type="email"
+                    label="Email"
+                    data-account-field-name="PersonEmail"
+                    onchange={handleChange}
+                    value={personAccount.PersonEmail}
+                ></lightning-input>
+            </lightning-layout-item>
+            <lightning-layout-item size="12" class="slds-var-p-vertical_xx-small slds-var-p-horizontal_x-small">
+                <lightning-input
+                    type="tel"
+                    label="Teléfono"
+                    data-account-field-name="Phone"
+                    onchange={handleChange}
+                    value={personAccount.Phone}
+                ></lightning-input>
+            </lightning-layout-item>
+        </lightning-layout>
+
+        <lightning-layout multiple-rows if:true={isThirdPage}>
+            <lightning-layout-item size="12" class="slds-var-p-vertical_xx-small slds-var-p-horizontal_x-small">
+                <div class="mensaje">
+                    Conforme a los datos que nos has facilitado, tienes de plazo hasta el&nbsp;
+                    <lightning-formatted-date-time value={deadline.data}></lightning-formatted-date-time> para reclamar. Te indicamos dónde
+                    puedes presentar el documento de papeleta de conciliación que necesitas para llevar a cabo tu reclamación en tu
+                    provincia: {presentationPlace}
+                </div>
+            </lightning-layout-item>
+        </lightning-layout>
+
+        <div class="slds-clearfix slds-var-p-vertical_small slds-var-p-horizontal_x-small">
+            
+            <template if:true={showValorationActive}>
+                <div class="valoration-alert slds-m-vertical_medium">
+                    <h2 class="title-valoration">Ya existe una valoración con estos datos</h2>
+                    <div class="content-valoration">
+                      Se encontró una valoración vinculada a los datos que has introducido. Para continuar el proceso haz clic en el siguiente botón. Si necesitas cambiar o modificar los datos de tu valoración ponte en contacto con nosotros.
+                    </div>
+                    <lightning-layout-item size="6" class="slds-align_absolute-center slds-var-p-vertical_small">
+                        <a class="ca-call-button" href={valorationUrl} name="now">Ir a mi valoración</a>
+                    </lightning-layout-item>
+                </div>                    
+            </template>
+
+            <template if:true={isFirstPage}>
+                <div class="slds-float_right">
+                    <template lwc:if={preventNext}>
+                        <lightning-button
+                            variant="brand"
+                            label="Seguir"
+                            title="Seguir"
+                            name="next"
+                            onclick={handleClick}
+                            disabled
+                        ></lightning-button>
+                    </template>
+                    <template lwc:else>
+                        <lightning-button
+                            variant="brand"
+                            label="Seguir"
+                            title="Seguir"
+                            name="next"
+                            onclick={handleClick}
+                        ></lightning-button>
+                    </template>
+                </div>
+            </template>
+
+            <template if:true={isSecondPage}>
+                <div class="slds-float_left">
+                    <lightning-button label="Atrás" title="Atrás" name="back" onclick={handleClick}></lightning-button>
+                </div>
+                <div class="slds-float_right">
+                    <template lwc:if={preventNext}>
+                        <lightning-button
+                            variant="brand"
+                            label="Seguir"
+                            title="Seguir"
+                            name="next"
+                            onclick={handleClick}
+                            disabled
+                        ></lightning-button>
+                    </template>
+                    <template lwc:else>
+                        <lightning-button
+                            variant="brand"
+                            label="Seguir"
+                            title="Seguir"
+                            name="next"
+                            onclick={handleClick}
+                        ></lightning-button>
+                    </template>
+                </div>
+            </template>
+
+            <template if:true={isFourthPage}>
+                <div class="slds-float_right">
+                    <lightning-button
+                        variant="brand"
+                        label="Seguir"
+                        title="Seguir"
+                        name="next"
+                        onclick={handleClick}
+                        class="slds-hide"
+                        disabled={preventNext}
+                    ></lightning-button>
+                </div>
+            </template>
+        </div>
+    </div>
+</template>

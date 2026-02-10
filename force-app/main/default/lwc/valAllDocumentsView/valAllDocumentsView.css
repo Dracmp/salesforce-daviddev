@@ -1,0 +1,19 @@
+.validatedIcon {
+    --sds-c-icon-color-foreground-default: #52bf36;
+}
+
+.yellowWarningIcon {
+    --sds-c-icon-color-foreground-default: #ffa019;
+}
+
+.newIcon {
+    --sds-c-icon-color-foreground-default: #999999;
+}
+
+.rejectedIcon {
+    --sds-c-icon-color-foreground-default: #bf4242;
+}
+
+lightning-icon {
+    padding-right: 10px;
+}

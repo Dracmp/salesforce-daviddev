@@ -1,0 +1,757 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <apiVersion>55.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <name>Assigment</name>
+        <label>Assigment</label>
+        <locationX>176</locationX>
+        <locationY>458</locationY>
+        <assignmentItems>
+            <assignToReference>URLsms</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>URL_intermedia</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Enviar_sms</targetReference>
+        </connector>
+    </assignments>
+    <choices>
+        <name>Asesoramiento_revisi_n_de_oficio</name>
+        <choiceText>Asesoramiento revisión de oficio</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Asesoramiento revisión de oficio</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Barcelona</name>
+        <choiceText>Barcelona</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Barcelona</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Compatibilidad_trabajo_y_pensi_n</name>
+        <choiceText>Compatibilidad trabajo y pensión</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Compatibilidad trabajo y pensión</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Consultor_a_Privada</name>
+        <choiceText>Consultoría Privada</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Consultoría Privada</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Estudio_c_lculo_y_presentaci_n</name>
+        <choiceText>Estudio, cálculo y presentación</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Estudio, cálculo y presentación</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Estudio_jubilaci_n</name>
+        <choiceText>Estudio jubilación</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Estudio jubilación</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Estudio_y_c_lculo_de_jubilaci_n</name>
+        <choiceText>Estudio y cálculo de jubilación</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Estudio y cálculo de jubilación</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Madrid</name>
+        <choiceText>Madrid</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Madrid</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Oficina_Barcelona</name>
+        <choiceText>Oficina Barcelona</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Oficina Barcelona</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Oficina_Madrid</name>
+        <choiceText>Oficina Madrid</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Oficina Madrid</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Premium</name>
+        <choiceText>Premium</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Premium</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Tel_fono</name>
+        <choiceText>Teléfono</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Teléfono</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Zoom</name>
+        <choiceText>Zoom</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Zoom</stringValue>
+        </value>
+    </choices>
+    <dynamicChoiceSets>
+        <name>ProvinciaSet</name>
+        <dataType>Picklist</dataType>
+        <displayField xsi:nil="true"/>
+        <object xsi:nil="true"/>
+        <picklistField>Province__pc</picklistField>
+        <picklistObject>Account</picklistObject>
+    </dynamicChoiceSets>
+    <environments>Default</environments>
+    <formulas>
+        <name>PhoneSMS</name>
+        <dataType>String</dataType>
+        <expression>TRIM(RIGHT({!Telefono.value},9))</expression>
+    </formulas>
+    <formulas>
+        <name>URL_intermedia</name>
+        <dataType>String</dataType>
+        <expression>IF( {!Servicio} = &quot;Estudio jubilación&quot;, {!varEstudio},
+IF( {!Servicio} = &quot;Estudio y cálculo de jubilación&quot;, {!varCalculo},
+IF( {!Servicio} = &quot;Estudio, cálculo y presentación&quot;, {!varPresentacion},
+IF( {!Servicio} = &quot;Compatibilidad trabajo y pensión&quot;, {!varCompatibilidad},
+IF( {!Servicio} = &quot;Asesoramiento revisión de oficio&quot;, {!varRevisionOficio},
+IF( {!Servicio} = &quot;Consultoría Privada&quot;, {!varConsultoria},
+IF( {!Servicio} = &quot;Premium&quot;, {!varPremium},
+null
+)))))))</expression>
+    </formulas>
+    <formulas>
+        <name>url_presentacion_bcn</name>
+        <dataType>String</dataType>
+        <expression>&quot;https://calendly.com/servicio-jubilacion/estudio-calculo-y-presentacion-de-jubilacion-ecpbcn?first_name=&quot;+{!Account.FirstName}+&quot;&amp;last_name=&quot;+{!Account.LastName}+&quot;&amp;email=&quot;+{!Account.PersonEmail}+&quot;&amp;a1=&quot;+{!Account.Phone}</expression>
+    </formulas>
+    <formulas>
+        <name>url_presentacion_mad</name>
+        <dataType>String</dataType>
+        <expression>&quot;https://calendly.com/servicio-jubilacion/estudio-calculo-y-presentacion-de-jubilacion-ecpmad?first_name=&quot;+{!Account.FirstName}+&quot;&amp;last_name=&quot;+{!Account.LastName}+&quot;&amp;email=&quot;+{!Account.PersonEmail}+&quot;&amp;a1=&quot;+{!Account.PersonMobilePhone}</expression>
+    </formulas>
+    <formulas>
+        <name>url_previa_calculo</name>
+        <dataType>String</dataType>
+        <expression>&quot;https://calendly.com/servicio-jubilacion/calculo-de-jubilacion?first_name=&quot;+{!Account.FirstName}+&quot;&amp;last_name=&quot;+{!Account.LastName}+&quot;&amp;email=&quot;+{!Account.PersonEmail}+&quot;&amp;a1=&quot;+{!Account.PersonMobilePhone}</expression>
+    </formulas>
+    <formulas>
+        <name>url_previa_calculo_bcn</name>
+        <dataType>String</dataType>
+        <expression>&quot;https://calendly.com/servicio-jubilacion/estudio-y-calculo-de-jubilacion-ecbcn?first_name=&quot;+{!Account.FirstName}+&quot;&amp;last_name=&quot;+{!Account.LastName}+&quot;&amp;email=&quot;+{!Account.PersonEmail}+&quot;&amp;a1=&quot;+{!Account.PersonMobilePhone}</expression>
+    </formulas>
+    <formulas>
+        <name>url_previa_calculo_mad</name>
+        <dataType>String</dataType>
+        <expression>&quot;https://calendly.com/servicio-jubilacion/estudio-y-calculo-de-jubilacion-ecmad?first_name=&quot;+{!Account.FirstName}+&quot;&amp;last_name=&quot;+{!Account.LastName}+&quot;&amp;email=&quot;+{!Account.PersonEmail}+&quot;&amp;a1=&quot;+{!Account.PersonMobilePhone}</expression>
+    </formulas>
+    <formulas>
+        <name>url_previa_compa</name>
+        <dataType>String</dataType>
+        <expression>&quot;https://calendly.com/servicios-online/compatibilidad-incapacidad-con-trabajo?first_name=&quot;+{!Account.FirstName}+&quot;&amp;last_name=&quot;+{!Account.LastName}+&quot;&amp;email=&quot;+{!Account.PersonEmail}+&quot;&amp;a1=&quot;+{!Account.PersonMobilePhone}</expression>
+    </formulas>
+    <formulas>
+        <name>url_previa_compa_bcn</name>
+        <dataType>String</dataType>
+        <expression>&quot;https://calendly.com/servicios-online/compatibilidad-incapacidad-con-trabajo-bcn?first_name=&quot;+{!Account.FirstName}+&quot;&amp;last_name=&quot;+{!Account.LastName}+&quot;&amp;email=&quot;+{!Account.PersonEmail}+&quot;&amp;a1=&quot;+{!Account.PersonMobilePhone}</expression>
+    </formulas>
+    <formulas>
+        <name>url_previa_compa_mad</name>
+        <dataType>String</dataType>
+        <expression>&quot;https://calendly.com/servicios-online/compatibilidad-incapacidad-con-trabajo-mad?first_name=&quot;+{!Account.FirstName}+&quot;&amp;last_name=&quot;+{!Account.LastName}+&quot;&amp;email=&quot;+{!Account.PersonEmail}+&quot;&amp;a1=&quot;+{!Account.PersonMobilePhone}</expression>
+    </formulas>
+    <formulas>
+        <name>url_previa_consultoria</name>
+        <dataType>String</dataType>
+        <expression>&quot;https://calendly.com/servicios-online/consultoria-privada?first_name=&quot;+{!Account.FirstName}+&quot;&amp;last_name=&quot;+{!Account.LastName}+&quot;&amp;email=&quot;+{!Account.PersonEmail}+&quot;&amp;a1=&quot;+{!Account.PersonMobilePhone}</expression>
+    </formulas>
+    <formulas>
+        <name>url_previa_consultoria_bcn</name>
+        <dataType>String</dataType>
+        <expression>&quot;https://calendly.com/servicios-online/consultoria-privada-bcn?first_name=&quot;+{!Account.FirstName}+&quot;&amp;last_name=&quot;+{!Account.LastName}+&quot;&amp;email=&quot;+{!Account.PersonEmail}+&quot;&amp;a1=&quot;+{!Account.PersonMobilePhone}</expression>
+    </formulas>
+    <formulas>
+        <name>url_previa_consultoria_mad</name>
+        <dataType>String</dataType>
+        <expression>&quot;https://calendly.com/servicios-online/consultoria-privada-mad?first_name=&quot;+{!Account.FirstName}+&quot;&amp;last_name=&quot;+{!Account.LastName}+&quot;&amp;email=&quot;+{!Account.PersonEmail}+&quot;&amp;a1=&quot;+{!Account.PersonMobilePhone}</expression>
+    </formulas>
+    <formulas>
+        <name>url_previa_estudio</name>
+        <dataType>String</dataType>
+        <expression>&quot;https://calendly.com/servicio-jubilacion/estudio-de-jubilacion?first_name=&quot;+{!Account.FirstName}+&quot;&amp;last_name=&quot;+{!Account.LastName}+&quot;&amp;email=&quot;+{!Account.PersonEmail}+&quot;&amp;a1=&quot;+{!Account.PersonMobilePhone}</expression>
+    </formulas>
+    <formulas>
+        <name>url_previa_estudioBCN</name>
+        <dataType>String</dataType>
+        <expression>&quot;https://calendly.com/servicio-jubilacion/estudio-de-jubilacion-ebcn?first_name=&quot;+{!Account.FirstName}+&quot;&amp;last_name=&quot;+{!Account.LastName}+&quot;&amp;email=&quot;+{!Account.PersonEmail}+&quot;&amp;a1=&quot;+{!Account.PersonMobilePhone}</expression>
+    </formulas>
+    <formulas>
+        <name>url_previa_estudioMAD</name>
+        <dataType>String</dataType>
+        <expression>&quot;https://calendly.com/servicio-jubilacion/estudio-de-jubilacion-mad?first_name=&quot;+{!Account.FirstName}+&quot;&amp;last_name=&quot;+{!Account.LastName}+&quot;&amp;email=&quot;+{!Account.PersonEmail}+&quot;&amp;a1=&quot;+{!Account.PersonMobilePhone}</expression>
+    </formulas>
+    <formulas>
+        <name>url_previa_oficio</name>
+        <dataType>String</dataType>
+        <expression>&quot;https://calendly.com/servicios-online/revision-oficio?first_name=&quot;+{!Account.FirstName}+&quot;&amp;last_name=&quot;+{!Account.LastName}+&quot;&amp;email=&quot;+{!Account.PersonEmail}+&quot;&amp;a1=&quot;+{!Account.PersonMobilePhone}</expression>
+    </formulas>
+    <formulas>
+        <name>url_previa_oficio_bcn</name>
+        <dataType>String</dataType>
+        <expression>&quot;https://calendly.com/servicios-online/expediente-revision-de-oficio-bcn?first_name=&quot;+{!Account.FirstName}+&quot;&amp;last_name=&quot;+{!Account.LastName}+&quot;&amp;email=&quot;+{!Account.PersonEmail}+&quot;&amp;a1=&quot;+{!Account.PersonMobilePhone}</expression>
+    </formulas>
+    <formulas>
+        <name>url_previa_oficio_mad</name>
+        <dataType>String</dataType>
+        <expression>&quot;https://calendly.com/servicios-online/expediente-revision-de-oficio-mad?first_name=&quot;+{!Account.FirstName}+&quot;&amp;last_name=&quot;+{!Account.LastName}+&quot;&amp;email=&quot;+{!Account.PersonEmail}+&quot;&amp;a1=&quot;+{!Account.PersonMobilePhone}</expression>
+    </formulas>
+    <formulas>
+        <name>url_previa_presentacion</name>
+        <dataType>String</dataType>
+        <expression>&quot;https://calendly.com/servicio-jubilacion/estudio-calculo-presentacion-jubilacion?first_name=&quot;+{!Account.FirstName}+&quot;&amp;last_name=&quot;+{!Account.LastName}+&quot;&amp;email=&quot;+{!Account.PersonEmail}+&quot;&amp;a1=&quot;+{!Account.PersonMobilePhone}</expression>
+    </formulas>
+    <formulas>
+        <name>varCalculo</name>
+        <dataType>String</dataType>
+        <expression>IF( {!Servicio} = &quot;Estudio y cálculo de jubilación&quot; &amp;&amp; {!Modalidad} = &quot;Oficina Barcelona&quot;, {!url_previa_calculo_bcn},
+IF( {!Servicio} = &quot;Estudio y cálculo de jubilación&quot; &amp;&amp; {!Modalidad} = &quot;Oficina Madrid&quot;, {!url_previa_calculo_mad},
+IF( {!Servicio} = &quot;Estudio y cálculo de jubilación&quot; &amp;&amp; {!Modalidad} = &quot;Zoom&quot;, {!url_previa_calculo},
+IF( {!Servicio} = &quot;Estudio y cálculo de jubilación&quot; &amp;&amp; {!Modalidad} = &quot;Teléfono&quot;, {!url_previa_calculo},
+null
+))))</expression>
+    </formulas>
+    <formulas>
+        <name>varCompatibilidad</name>
+        <dataType>String</dataType>
+        <expression>IF( {!Servicio} = &quot;Compatibilidad trabajo y pensión&quot; &amp;&amp; {!Modalidad} = &quot;Oficina Barcelona&quot;, {!url_previa_compa_bcn},
+IF( {!Servicio} = &quot;Compatibilidad trabajo y pensión&quot; &amp;&amp; {!Modalidad} = &quot;Oficina Madrid&quot;, {!url_previa_compa_mad},
+IF( {!Servicio} = &quot;Compatibilidad trabajo y pensión&quot; &amp;&amp; {!Modalidad} = &quot;Zoom&quot;, {!url_previa_compa},
+IF( {!Servicio} = &quot;Compatibilidad trabajo y pensión&quot; &amp;&amp; {!Modalidad} = &quot;Teléfono&quot;, {!url_previa_compa},
+null
+))))</expression>
+    </formulas>
+    <formulas>
+        <name>varConsultoria</name>
+        <dataType>String</dataType>
+        <expression>IF( {!Servicio} = &quot;Consultoría Privada&quot; &amp;&amp; {!Modalidad} = &quot;Oficina Barcelona&quot;, {!url_previa_consultoria_bcn},
+IF( {!Servicio} = &quot;Consultoría Privada&quot; &amp;&amp; {!Modalidad} = &quot;Oficina Madrid&quot;, {!url_previa_consultoria_mad},
+IF( {!Servicio} = &quot;Consultoría Privada&quot; &amp;&amp; {!Modalidad} = &quot;Zoom&quot;, {!url_previa_consultoria},
+IF( {!Servicio} = &quot;Consultoría Privada&quot; &amp;&amp; {!Modalidad} = &quot;Teléfono&quot;, {!url_previa_consultoria},
+null
+))))</expression>
+    </formulas>
+    <formulas>
+        <name>varEstudio</name>
+        <dataType>String</dataType>
+        <expression>IF( {!Servicio} = &quot;Estudio jubilación&quot; &amp;&amp; {!Modalidad} = &quot;Oficina Barcelona&quot;, {!url_previa_estudioBCN},
+IF( {!Servicio} = &quot;Estudio jubilación&quot; &amp;&amp; {!Modalidad} = &quot;Oficina Madrid&quot;, {!url_previa_estudioMAD},
+IF( {!Servicio} = &quot;Estudio jubilación&quot; &amp;&amp; {!Modalidad} = &quot;Zoom&quot;, {!url_previa_estudio},
+IF( {!Servicio} = &quot;Estudio jubilación&quot; &amp;&amp; {!Modalidad} = &quot;Teléfono&quot;, {!url_previa_estudio},
+null
+))))</expression>
+    </formulas>
+    <formulas>
+        <name>varPremium</name>
+        <dataType>String</dataType>
+        <expression>&quot;https://www.campmanyabogados.com/premium/checkout?nombreY=&quot;+{!Account.FirstName}+&quot;&amp;nombreY[last]=&quot;+{!Account.LastName}+&quot;&amp;tuNumero=&quot;+{!PhoneSMS}+&quot;&amp;tuCorreo=&quot;+{!Email.value}+&quot;&amp;enQue=&quot;+TEXT({!ProvinciaSet})</expression>
+    </formulas>
+    <formulas>
+        <name>varPresentacion</name>
+        <dataType>String</dataType>
+        <expression>IF( {!Servicio} = &quot;Estudio, cálculo y presentación&quot; &amp;&amp; {!Modalidad} = &quot;Oficina Barcelona&quot;, {!url_presentacion_bcn},
+IF( {!Servicio} = &quot;Estudio, cálculo y presentación&quot; &amp;&amp; {!Modalidad} = &quot;Oficina Madrid&quot;, {!url_presentacion_mad},
+IF( {!Servicio} = &quot;Estudio, cálculo y presentación&quot; &amp;&amp; {!Modalidad} = &quot;Zoom&quot;, {!url_previa_presentacion},
+IF( {!Servicio} = &quot;Estudio, cálculo y presentación&quot; &amp;&amp; {!Modalidad} = &quot;Teléfono&quot;, {!url_previa_presentacion},
+null
+))))</expression>
+    </formulas>
+    <formulas>
+        <name>varRevisionOficio</name>
+        <dataType>String</dataType>
+        <expression>IF( {!Servicio} = &quot;Asesoramiento revisión de oficio&quot; &amp;&amp; {!Modalidad} = &quot;Oficina Barcelona&quot;, {!url_previa_oficio_bcn},
+IF( {!Servicio} = &quot;Asesoramiento revisión de oficio&quot; &amp;&amp; {!Modalidad} = &quot;Oficina Madrid&quot;, {!url_previa_oficio_mad},
+IF( {!Servicio} = &quot;Asesoramiento revisión de oficio&quot; &amp;&amp; {!Modalidad} = &quot;Zoom&quot;, {!url_previa_oficio},
+IF( {!Servicio} = &quot;Asesoramiento revisión de oficio&quot; &amp;&amp; {!Modalidad} = &quot;Teléfono&quot;, {!url_previa_oficio},
+null
+))))</expression>
+    </formulas>
+    <interviewLabel>Servicio Asesor {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Servicio Asesor</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>Flow</processType>
+    <recordLookups>
+        <name>Account</name>
+        <label>Account</label>
+        <locationX>176</locationX>
+        <locationY>134</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Servicios_asesor</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>recordId</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Account</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordUpdates>
+        <name>Update_account</name>
+        <label>Update account</label>
+        <locationX>176</locationX>
+        <locationY>674</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>recordId</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>FirstName</field>
+            <value>
+                <elementReference>Nombre</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>LastName</field>
+            <value>
+                <elementReference>Apellidos</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>PersonEmail</field>
+            <value>
+                <elementReference>Email.value</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Phone</field>
+            <value>
+                <elementReference>Telefono.value</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Province__pc</field>
+            <value>
+                <elementReference>ProvinciaSet</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>sms360nrsAsesorPhone__pc</field>
+            <value>
+                <elementReference>PhoneSMS</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>sms360nrsAsesorURL__pc</field>
+            <value>
+                <elementReference>URLsms</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>sms360nrsAsesor__pc</field>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </inputAssignments>
+        <object>Account</object>
+    </recordUpdates>
+    <screens>
+        <name>Datos_cliente</name>
+        <label>Datos Cliente</label>
+        <locationX>176</locationX>
+        <locationY>350</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <connector>
+            <targetReference>Assigment</targetReference>
+        </connector>
+        <fields>
+            <name>DatosCliente</name>
+            <fieldText>&lt;p&gt;&lt;b style=&quot;font-size: 14px;&quot;&gt;Cumplimenta los datos del cliente&lt;/b&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <fields>
+            <name>Nombre</name>
+            <dataType>String</dataType>
+            <defaultValue>
+                <elementReference>Account.FirstName</elementReference>
+            </defaultValue>
+            <fieldText>Nombre</fieldText>
+            <fieldType>InputField</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <fields>
+            <name>Apellidos</name>
+            <dataType>String</dataType>
+            <defaultValue>
+                <elementReference>Account.LastName</elementReference>
+            </defaultValue>
+            <fieldText>Apellidos</fieldText>
+            <fieldType>InputField</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <fields>
+            <name>Email</name>
+            <extensionName>flowruntime:email</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>placeholder</name>
+                <value>
+                    <stringValue>ejemplo@gmail.com</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>value</name>
+                <value>
+                    <elementReference>Account.PersonEmail</elementReference>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>required</name>
+                <value>
+                    <booleanValue>true</booleanValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <fields>
+            <name>ProvinciaPicklist</name>
+            <choiceReferences>ProvinciaSet</choiceReferences>
+            <dataType>String</dataType>
+            <defaultValue>
+                <elementReference>Account.Province__pc</elementReference>
+            </defaultValue>
+            <fieldText>Provincia</fieldText>
+            <fieldType>DropdownBox</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <fields>
+            <name>Telefono</name>
+            <extensionName>flowruntime:phone</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>value</name>
+                <value>
+                    <elementReference>Account.Phone</elementReference>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>required</name>
+                <value>
+                    <booleanValue>true</booleanValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>placeholder</name>
+                <value>
+                    <stringValue>+34600111222</stringValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <nextOrFinishButtonLabel>Siguiente</nextOrFinishButtonLabel>
+        <showFooter>true</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <screens>
+        <name>Enviar_sms</name>
+        <label>Enviar_sms</label>
+        <locationX>176</locationX>
+        <locationY>566</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <connector>
+            <targetReference>Update_account</targetReference>
+        </connector>
+        <fields>
+            <name>text</name>
+            <fieldText>&lt;p&gt;{!PhoneSMS}&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <nextOrFinishButtonLabel>Enviar SMS</nextOrFinishButtonLabel>
+        <showFooter>true</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <screens>
+        <name>Servicios_asesor</name>
+        <label>Servicios asesor</label>
+        <locationX>176</locationX>
+        <locationY>242</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <connector>
+            <targetReference>Datos_cliente</targetReference>
+        </connector>
+        <fields>
+            <name>Seleccion</name>
+            <fieldText>&lt;p&gt;&lt;strong style=&quot;font-size: 14px;&quot;&gt;Selecciona el servicio&lt;/strong&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt; que quiere el cliente:&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <fields>
+            <name>Servicio</name>
+            <choiceReferences>Estudio_jubilaci_n</choiceReferences>
+            <choiceReferences>Estudio_y_c_lculo_de_jubilaci_n</choiceReferences>
+            <choiceReferences>Estudio_c_lculo_y_presentaci_n</choiceReferences>
+            <choiceReferences>Compatibilidad_trabajo_y_pensi_n</choiceReferences>
+            <choiceReferences>Asesoramiento_revisi_n_de_oficio</choiceReferences>
+            <choiceReferences>Consultor_a_Privada</choiceReferences>
+            <choiceReferences>Premium</choiceReferences>
+            <dataType>String</dataType>
+            <fieldText>Servicio</fieldText>
+            <fieldType>DropdownBox</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <fields>
+            <name>Modalidad</name>
+            <choiceReferences>Zoom</choiceReferences>
+            <choiceReferences>Tel_fono</choiceReferences>
+            <choiceReferences>Oficina_Barcelona</choiceReferences>
+            <choiceReferences>Oficina_Madrid</choiceReferences>
+            <dataType>String</dataType>
+            <fieldText>Modalidad</fieldText>
+            <fieldType>DropdownBox</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+            <visibilityRule>
+                <conditionLogic>or</conditionLogic>
+                <conditions>
+                    <leftValueReference>Servicio</leftValueReference>
+                    <operator>NotEqualTo</operator>
+                    <rightValue>
+                        <elementReference>Premium</elementReference>
+                    </rightValue>
+                </conditions>
+            </visibilityRule>
+        </fields>
+        <fields>
+            <name>Provincia</name>
+            <choiceReferences>Barcelona</choiceReferences>
+            <choiceReferences>Madrid</choiceReferences>
+            <dataType>String</dataType>
+            <fieldText>Provincia</fieldText>
+            <fieldType>DropdownBox</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+            <visibilityRule>
+                <conditionLogic>or</conditionLogic>
+                <conditions>
+                    <leftValueReference>Provincia</leftValueReference>
+                    <operator>EqualTo</operator>
+                    <rightValue>
+                        <elementReference>Barcelona</elementReference>
+                    </rightValue>
+                </conditions>
+                <conditions>
+                    <leftValueReference>Provincia</leftValueReference>
+                    <operator>EqualTo</operator>
+                    <rightValue>
+                        <elementReference>Madrid</elementReference>
+                    </rightValue>
+                </conditions>
+            </visibilityRule>
+        </fields>
+        <fields>
+            <name>motivo_contratacion</name>
+            <fieldText>Motivos por los que el cliente quiere contratar el servicio</fieldText>
+            <fieldType>LargeTextArea</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+            <visibilityRule>
+                <conditionLogic>and</conditionLogic>
+                <conditions>
+                    <leftValueReference>Servicio</leftValueReference>
+                    <operator>IsNull</operator>
+                    <rightValue>
+                        <booleanValue>false</booleanValue>
+                    </rightValue>
+                </conditions>
+            </visibilityRule>
+        </fields>
+        <nextOrFinishButtonLabel>Siguiente</nextOrFinishButtonLabel>
+        <showFooter>true</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Account</targetReference>
+        </connector>
+    </start>
+    <status>Active</status>
+    <variables>
+        <name>recordId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>URLsms</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>true</isOutput>
+    </variables>
+</Flow>

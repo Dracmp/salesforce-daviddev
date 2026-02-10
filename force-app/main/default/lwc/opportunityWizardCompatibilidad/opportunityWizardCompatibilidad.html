@@ -1,0 +1,43 @@
+<template>
+    <lightning-record-edit-form
+        object-api-name="Opportunity"
+        onerror={handleError}
+        onsuccess={handleSuccess}
+        record-id={opportunityId}
+        onload={handleLoad}
+    >
+        <lightning-layout multiple-rows>
+            <lightning-layout-item size="6">
+                <div class="ca-title">
+                    Estudio de compatibilidad
+                </div>
+                <div class="ca-price">
+                    {configObj.price}€
+                </div>
+            </lightning-layout-item>
+            <lightning-layout-item size="6">
+                <div>
+                    <div class="ca-subtitle">Incluye:</div>
+                    <ul class="ca-list">
+                        <li>Videollamada con un abogado especializado</li>
+                        <li>Estudio exhaustivo de compatibilidad</li>
+                        <li>Elaboración de informe y conclusiones</li>
+                        <li>Presentación al INSS si es favorable</li>
+                    </ul>
+                </div>
+            </lightning-layout-item>
+            <lightning-layout-item size="6" class="slds-p-horizontal_xx-small">
+                <label class="slds-form-element__label">¿Qué grado tienes reconocido?</label>
+                <lightning-input-field variant="label-hidden" field-name="ActualIPGrade__c" onchange={handleChange}> </lightning-input-field>
+            </lightning-layout-item>
+            <lightning-layout-item size="6" class="slds-p-horizontal_xx-small">
+                <label class="slds-form-element__label">¿Qué estás cobrando de pensión?</label>
+                <lightning-input-field variant="label-hidden" field-name="ImportePensionReconocido__c" onchange={handleChange}> </lightning-input-field>
+            </lightning-layout-item>
+            <lightning-layout-item size="12" class="slds-p-horizontal_xx-small">
+                <label class="slds-form-element__label">¿Qué dudas quiere resolver el cliente?</label>
+                <lightning-input-field variant="label-hidden" field-name="Motivo_Contrataci_n__c" onchange={handleChange}> </lightning-input-field>
+            </lightning-layout-item>
+        </lightning-layout>
+    </lightning-record-edit-form>
+</template>

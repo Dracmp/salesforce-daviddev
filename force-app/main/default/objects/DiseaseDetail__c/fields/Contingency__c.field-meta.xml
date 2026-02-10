@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Contingency__c</fullName>
+    <description>Origen de la enfermedad o lesión</description>
+    <label>Contingencia</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Enfermedad Común</fullName>
+                <default>false</default>
+                <label>Enfermedad Común</label>
+            </value>
+            <value>
+                <fullName>Accidente No Laboral</fullName>
+                <default>false</default>
+                <label>Accidente No Laboral</label>
+            </value>
+            <value>
+                <fullName>Accidente de Trabajo</fullName>
+                <default>false</default>
+                <label>Accidente de Trabajo</label>
+            </value>
+            <value>
+                <fullName>Enfermedad Profesional</fullName>
+                <default>false</default>
+                <label>Enfermedad Profesional</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

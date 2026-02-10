@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>StripeUrl__c</fullName>
+    <externalId>false</externalId>
+    <formula>HYPERLINK(
+  &apos;https://dashboard.stripe.com&apos; &amp; 
+  IF(
+    NOT($Organization.Id =&apos;00Ddu00000BEwx5&apos;),
+    &apos;/test/&apos;, 
+    &apos;/&apos;
+  ) &amp;
+  &apos;subscriptions/&apos; &amp; StripeId__c,
+  &apos;Ver en Stripe&apos;
+)</formula>
+    <label>Stripe URL</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

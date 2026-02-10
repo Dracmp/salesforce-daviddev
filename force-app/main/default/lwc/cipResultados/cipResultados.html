@@ -1,0 +1,234 @@
+<template>
+    <template if:true={isLoadingSpinner}>
+        <div class="spinner-container">
+            <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+        </div>
+    </template>
+
+    <template if:false={isLoadingSpinner}>
+        <section class="page-container">
+            <template if:true={interview.CumpleRequisitosJuridicos__c}>
+                <div class="section-header">
+                    <h2 class="title-highlight">
+                        {customerName.data}, cumples los requisitos legales.
+                    </h2>
+                </div>
+
+                <h2 class="ca-first-h2 ca-list-container slds-text-heading_small">
+                    Si te concedieran una incapacidad podrías cobrar, según el grado:
+                </h2>
+
+                <div class="pension-values">
+                    <p class="pension-item">
+                        <strong>Total:</strong>
+                        <lightning-formatted-number value={interview.ResultadoIpt__c} maximum-fraction-digits="2">
+                        </lightning-formatted-number> euros al mes
+                    </p>
+                    <p class="pension-item">
+                        <strong>Absoluta:</strong>
+                        <lightning-formatted-number value={interview.ResultadoIpa__c} maximum-fraction-digits="2">
+                        </lightning-formatted-number> euros al mes
+                    </p>
+                    <template if:true={interview.ResultadoGi__c}>
+                        <p class="pension-item">
+                            <strong>Gran Invalidez:</strong>
+                            <lightning-formatted-number value={interview.ResultadoGi__c} maximum-fraction-digits="2">
+                            </lightning-formatted-number> euros al mes
+                        </p>
+                    </template>
+                </div>
+
+                <template if:true={isCarolinaMontseManuel}>
+                    <div class="slds-card__body slds-card__body_inner ca-fixed-height">
+                        <p class="aviso-plazo">
+                            OJO: El plazo para reclamar es de 30 días hábiles.
+                        </p>
+                        <template if:true={interview.Plazo__c}>
+                            <p>Según los datos facilitados, el <strong>último día</strong> para recurrir es:</p>
+                            <p class="ca-plazo">
+                                <lightning-formatted-date-time year="numeric" month="numeric" day="numeric"
+                                    value={interview.Plazo__c}></lightning-formatted-date-time>
+                            </p>
+                        </template>
+                        <template if:false={interview.Plazo__c}>
+                            <p>Según los datos facilitados, estás <strong>fuera de plazo</strong> para recurrir.</p>
+                        </template>
+                    </div>
+                </template>
+
+
+                <template if:true={isBeforeYes}>
+                    <div class="warning-message">
+                        <img class="warning-icon"
+                            src="https://www.campmanyabogados.com/hubfs/Campmany%20Abogados/icons/triangle-exclamation-light.svg"
+                            alt="Advertencia" />
+                        <p>
+                            <strong>ATENCION:</strong> estos resultados son estimados. Tu pensión podría variar con
+                            beneficios
+                            adicionales recogidos en tu convenio, riesgos por discapacidad, etc. Para poder realizar un
+                            cálculo más preciso puedes solicitar una <strong>valoración gratuita</strong> y sin
+                            compromiso
+                            de tu caso.
+                        </p>
+                    </div>
+                </template>
+
+                <template if:false={showDuplicateValoration}>
+                    <template if:true={isBeforeYes}>
+                        <div class="question-block">
+                            <strong>
+                                <h3>¿Quieres solicitar una valoración gratuita?</h3>
+                            </strong>
+                            <div class="buttons-container">
+                                <button class="button-primary" data-name="yes" onclick={handleSelection}>
+                                    Sí, me interesa
+                                </button>
+                            </div>
+                        </div>
+                    </template>
+
+                    <template if:true={interview.ValoracionAsesor__c}>
+                        <div class="warning-message">
+                            <img class="warning-icon"
+                                src="https://www.campmanyabogados.com/hubfs/Campmany%20Abogados/icons/circle-info-light.svg"
+                                alt="Info" />
+                            <p>
+                                Accederás a un área privada segura en la que podrás proporcionar la documentación
+                                necesaria
+                                en un proceso guiado e intuitivo, supervisado por nuestros asesores para conocer con
+                                exactitud la viabilidad y las posibles cuantías y beneficios que podrías obtener.
+                            </p>
+                        </div>
+
+                        <div class="extra-fields-block">
+                            <label class="mi-label" style="font-size: 1rem;">
+                                Tu teléfono (Por favor, facilítanos tu número de teléfono en caso de que necesitemos
+                                contactar contigo.)
+                            </label>
+
+                            <lightning-input variant="label-hidden" type="tel" data-name="phone" value={interview.Telefono__c}
+                                onchange={handleChange}>
+                            </lightning-input>
+
+                            <template if:true={showWrongPhone}>
+                                <div class="slds-notify slds-notify_alert slds-m-vertical_medium" role="alert"
+                                    data-name="wrongPhone">
+                                    <span class="slds-assistive-text">info</span>
+                                    <span class="slds-icon_container slds-icon-utility-user slds-m-right_x-small"
+                                        title="Description of icon when needed">
+                                        <svg class="slds-icon slds-icon_x-small" aria-hidden="true">
+                                            <use xlink:href="/_slds/icons/utility-sprite/svg/symbols.svg#user"></use>
+                                        </svg>
+                                    </span>
+                                    <h2>Parece que este teléfono no es válido, inténtalo con otro valor.</h2>
+                                </div>
+                            </template>
+
+                            <label for="explicationInput" class="mi-label" style="font-size: 1rem;">
+                                Breve explicación de tu caso.
+                            </label>
+
+                            <lightning-textarea variant="label-hidden" id="explicationInput" class="field-textarea" data-name="explication"
+                                value={interview.Explicacion__c} max-length="1000" onchange={handleChange}>
+                            </lightning-textarea>
+                            <div class="showCount">{charCount}</div>
+                        </div>
+                        <div class="action-footer">
+                            <button class="button-primary" onclick={handleClick} name="next" disabled={preventNext}>
+                                {buttonLabel}
+                            </button>
+                        </div>
+                    </template>
+
+                </template>
+
+                <template if:true={showDuplicateValoration}>
+                    <div class="valoration-alert">
+                        <h2 class="title-highlight">
+                            Ya existe una valoración con estos datos.
+                        </h2>
+                        <div class="warning-message">
+                            <img class="warning-icon"
+                                src="https://www.campmanyabogados.com/hubfs/Campmany%20Abogados/icons/triangle-exclamation-light.svg"
+                                alt="Advertencia" />
+                            <p>
+                                Se encontró una valoración vinculada a los datos que has introducido. Para continuar
+                                el proceso haz clic en el siguiente botón. Si necesitas cambiar o modificar los datos
+                                de tu valoración ponte en contacto con nosotros.
+                            </p>
+                        </div>
+                        <div class="action-footer">
+                            <button class="button-primary" onclick={handleClickValorationRepeted}>
+                                {buttonLabelValoration}
+                            </button>
+                        </div>
+                    </div>
+                </template>
+            </template>
+
+            <template if:false={interview.CumpleRequisitosJuridicos__c}>
+                <div class="section-header">
+                    <h2 class="title-fail">
+                        Lo sentimos {customerName.data}, no cumples los requisitos legales para solicitar
+                        una incapacidad permanente.
+                    </h2>
+                </div>
+                <template if:true={isOlderThan67}>
+                    <p style="padding-top: 15px">
+                        No es posible el acceso a la incapacidad permanente si ya <strong> has cumplido la edad de
+                            jubilación
+                            ordinaria.</strong> Para más información te recomendamos la contratación de nuestro servicio
+                        de
+                        <strong> Campmany Premium</strong> tendrás las siguientes ventajas:
+                    </p>
+                    <p class="premium-benefits">
+                        ¿Qué te ofrece Premium?
+                    </p>
+                    <ul class="slds-list_dotted ca-valoracion-lista premium-benefits-list">
+                        <li>Un abogado experto (siempre el mismo)</li>
+                        <li>Consultas ilimitadas sobre laboral y SS</li>
+                        <li>Online en una plataforma privada</li>
+                        <li>Respuesta en 24 horas laborables</li>
+                    </ul>
+                </template>
+
+                <template if:false={isOlderThan67}>
+                    <p style="padding-top: 15px">
+                        Para poder acceder a la incapacidad permanente por enfermedad común es necesario, según
+                        tu edad de
+                        {interview.Edad__c} años, haber cotizado:
+                    </p>
+                    <ul class="slds-list_dotted ca-valoracion-lista">
+                        <li>En toda la vida laboral: {carenciaGenerica} años.</li>
+                        <li>En los últimos 10 años un mínimo de: {carenciaEspecifica} años.</li>
+                    </ul>
+                    <p>
+                        En tu caso has cotizado {interview.AnyosCotizados__c} años en toda la vida laboral y
+                        {interview.AnyosCotizadosUltimosDiez__c} años en los últimos 10 años por ello
+                        <strong> no cumples los requisitos</strong>.
+                    </p>
+                    <p>
+                        Si has cotizado a tiempo parcial, quizás podrías cumplir los requisitos por lo que te
+                        recomendamos hacerte
+                        suscriptor Premium para valorar todas las opciones.
+                    </p>
+                    <p class="premium-benefits">
+                        ¿Qué te ofrece Premium?
+                    </p>
+                    <ul class="slds-list_dotted ca-valoracion-lista premium-benefits-list">
+                        <li>Un abogado experto (siempre el mismo)</li>
+                        <li>Consultas ilimitadas sobre laboral y SS</li>
+                        <li>Online en una plataforma privada</li>
+                        <li>Respuesta en 24 horas laborables</li>
+                    </ul>
+                </template>
+
+                <div class="action-footer">
+                    <button class="button-primary" onclick={handleClick} name="next">
+                        Ir a Premium
+                    </button>
+                </div>
+            </template>
+        </section>
+    </template>
+</template>

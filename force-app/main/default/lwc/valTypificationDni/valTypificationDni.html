@@ -1,0 +1,35 @@
+<template>
+      <!-- Mostrar DNI actual del Account (solo lectura) -->
+      <div class="slds-box slds-theme_shade slds-m-bottom_small">
+          <p class="slds-text-heading_small">DNI actual en sistema: <strong>{client.DNI}</strong></p>
+      </div>
+
+      <!-- Campos del Account -->
+      <lightning-record-edit-form object-api-name="Account">
+          <lightning-input-field data-name="FirstName" class="ob-input" name="FirstName" required="true" 
+              value={client.FirstName} field-name="FirstName">
+          </lightning-input-field>
+          <lightning-input-field data-name="LastName" class="ob-input" name="LastName" required="true" 
+              value={client.LastName} field-name="LastName">
+          </lightning-input-field>
+          <lightning-input-field data-name="PersonBirthdate" class="ob-input" name="PersonBirthdate" required="true" 
+              value={client.PersonBirthdate} field-name="PersonBirthdate">
+          </lightning-input-field>
+      </lightning-record-edit-form>
+
+      <!-- Campos de DocumentTypification con DNI extraído -->
+      <lightning-record-edit-form object-api-name="DocumentTypification__c">
+          <lightning-input-field data-name="DNI" class="ob-input" name="DNI" required="true" 
+              field-name="DNI__c" value={dniValue}>
+          </lightning-input-field>
+          <lightning-input-field data-name="DniDate" class="ob-input" name="DniDate" required="true" 
+              field-name="ValidityDateDNI__c" value={validityDateDNIValue}>
+          </lightning-input-field>
+      </lightning-record-edit-form>
+
+      <template if:true={showSpinner}>
+          <div class="spinner">
+              <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+          </div>
+      </template>
+  </template>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Nuevo_Sistema</fullName>
+    <columns>NAME</columns>
+    <columns>Account__c</columns>
+    <columns>ScheduledDate__c</columns>
+    <columns>PaymentMethod__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>ScheduledDate__c</field>
+        <operation>greaterOrEqual</operation>
+        <value>10/11/2024</value>
+    </filters>
+    <filters>
+        <field>ScheduledDate__c</field>
+        <operation>lessThan</operation>
+        <value>NEXT_MONTH</value>
+    </filters>
+    <filters>
+        <field>Type__c</field>
+        <operation>equals</operation>
+        <value>Inicial</value>
+    </filters>
+    <label>Nuevo Sistema Iniciales (mes en curso)</label>
+</ListView>

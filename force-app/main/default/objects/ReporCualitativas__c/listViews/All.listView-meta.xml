@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>All</fullName>
+    <columns>NAME</columns>
+    <columns>Name__c</columns>
+    <columns>Abogado__c</columns>
+    <columns>Cliente__c</columns>
+    <columns>Fecha_notificacion_sentencia__c</columns>
+    <columns>Fecha_notificacion_TSJ__c</columns>
+    <columns>Resultado_de_sentencia__c</columns>
+    <columns>Resultado_de_la_sentencia_TSJ__c</columns>
+    <columns>Won_case__c</columns>
+    <columns>Lost_case__c</columns>
+    <columns>Exito__c</columns>
+    <filterScope>Everything</filterScope>
+    <label>All Records</label>
+</ListView>

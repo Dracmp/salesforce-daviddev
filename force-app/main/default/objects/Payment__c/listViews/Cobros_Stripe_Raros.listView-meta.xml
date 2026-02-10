@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Cobros_Stripe_Raros</fullName>
+    <columns>NAME</columns>
+    <columns>Account__c</columns>
+    <columns>Status__c</columns>
+    <columns>Reviso_Status__c</columns>
+    <columns>Reviso_Invoice_Number__c</columns>
+    <columns>PaymentAmount__c</columns>
+    <columns>Pedido__c</columns>
+    <columns>Origin__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Status__c</field>
+        <operation>equals</operation>
+        <value>03,Devuelto</value>
+    </filters>
+    <filters>
+        <field>Reviso_Invoice_Number__c</field>
+        <operation>equals</operation>
+    </filters>
+    <filters>
+        <field>Origin__c</field>
+        <operation>equals</operation>
+        <value>Stripe</value>
+    </filters>
+    <label>Cobros Stripe Raros</label>
+    <sharedTo>
+        <group>Finanzas</group>
+    </sharedTo>
+</ListView>

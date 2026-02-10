@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Result__c</fullName>
+    <label>Resultado</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Declara IP</fullName>
+                <default>false</default>
+                <label>Declara IP</label>
+            </value>
+            <value>
+                <fullName>Deniega IP</fullName>
+                <default>false</default>
+                <label>Deniega IP</label>
+            </value>
+            <value>
+                <fullName>Inicio IP</fullName>
+                <default>false</default>
+                <label>Inicio IP</label>
+            </value>
+            <value>
+                <fullName>Desestima</fullName>
+                <default>false</default>
+                <label>Desestima</label>
+            </value>
+            <value>
+                <fullName>Estima</fullName>
+                <default>false</default>
+                <label>Estima</label>
+            </value>
+            <value>
+                <fullName>Estima Parcialmente</fullName>
+                <default>false</default>
+                <label>Estima Parcialmente</label>
+            </value>
+            <value>
+                <fullName>Alta médica</fullName>
+                <default>false</default>
+                <label>Alta médica</label>
+            </value>
+            <value>
+                <fullName>Demora calificación</fullName>
+                <default>false</default>
+                <label>Demora calificación</label>
+            </value>
+            <value>
+                <fullName>Prórroga IT</fullName>
+                <default>false</default>
+                <label>Prórroga IT</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

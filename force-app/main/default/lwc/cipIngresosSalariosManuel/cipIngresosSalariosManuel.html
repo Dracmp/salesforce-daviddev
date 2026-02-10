@@ -1,0 +1,296 @@
+<template>
+    <article class="slds-card salarios">
+        <div class="slds-card__body slds-card__body_inner ca-fixed-height">
+            <!-- autofocus trap-->
+            <input class="slds-hide" autofocus />
+            <div class="ca-question-container">
+                <h2 class="slds-text-heading_small">
+                    ¿Tienes algún <strong>grado de incapacidad</strong> reconocido <strong>en este momento</strong>?
+                </h2>
+                <fieldset class="slds-form-element slds-align_absolute-center">
+                    <div class="slds-form-element__control">
+                        <div class="slds-visual-picker slds-visual-picker_vertical">
+                            <input
+                                type="radio"
+                                id="yesDisabilityDegree"
+                                value="yesDisabilityDegree"
+                                name="example-unique-name-34"
+                                onclick={handleSelection}
+                            />
+                            <label for="yesDisabilityDegree">
+                                <span class="slds-visual-picker__figure slds-visual-picker__text slds-align_absolute-center">
+                                    <span>
+                                        <span class="slds-text-heading_small">Si</span>
+                                    </span>
+                                </span>
+                                <span class="slds-icon_container slds-visual-picker__text-check">
+                                    <svg class="slds-icon slds-icon-text-check slds-icon_x-small" aria-hidden="true">
+                                        <use xlink:href="/_slds/icons/utility-sprite/svg/symbols.svg#check"></use>
+                                    </svg>
+                                </span>
+                            </label>
+                        </div>
+                        <div class="slds-visual-picker slds-visual-picker_vertical">
+                            <input
+                                type="radio"
+                                id="noDisabilityDegree"
+                                value="noDisabilityDegree"
+                                name="example-unique-name-34"
+                                onclick={handleSelection}
+                            />
+                            <label for="noDisabilityDegree">
+                                <span class="slds-visual-picker__figure slds-visual-picker__text slds-align_absolute-center">
+                                    <span>
+                                        <span class="slds-text-heading_small">No</span>
+                                    </span>
+                                </span>
+                                <span class="slds-icon_container slds-visual-picker__text-check">
+                                    <svg class="slds-icon slds-icon-text-check slds-icon_x-small" aria-hidden="true">
+                                        <use xlink:href="/_slds/icons/utility-sprite/svg/symbols.svg#check"></use>
+                                    </svg>
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+            <template if:true={isManuel}>
+                <div class="slds-hide" data-name="disabilityDegreeQuestions">
+                    <div class="ca-question-container">
+                        <h2 class="slds-text-heading_small">
+                            ¿Qué <strong>grado de incapacidad</strong> tienes reconocido <strong>en este momento</strong>?
+                        </h2>
+                        <fieldset class="slds-form-element slds-align_absolute-center">
+                            <div class="slds-form-element__control">
+                                <div class="slds-visual-picker slds-visual-picker_vertical">
+                                    <input
+                                        type="radio"
+                                        id="totalReconocidoManuel"
+                                        value="totalReconocidoManuel"
+                                        name="example-unique-name-35"
+                                        onclick={handleSelection}
+                                    />
+                                    <label for="totalReconocidoManuel">
+                                        <span class="slds-visual-picker__figure slds-visual-picker__text slds-align_absolute-center">
+                                            <span>
+                                                <span class="slds-text-heading_small">Total</span>
+                                            </span>
+                                        </span>
+                                        <span class="slds-icon_container slds-visual-picker__text-check">
+                                            <svg class="slds-icon slds-icon-text-check slds-icon_x-small" aria-hidden="true">
+                                                <use xlink:href="/_slds/icons/utility-sprite/svg/symbols.svg#check"></use>
+                                            </svg>
+                                        </span>
+                                    </label>
+                                </div>
+                                <div class="slds-visual-picker slds-visual-picker_vertical">
+                                    <input
+                                        type="radio"
+                                        id="totalCualificadaReconocidoManuel"
+                                        value="totalCualificadaReconocidoManuel"
+                                        name="example-unique-name-35"
+                                        onclick={handleSelection}
+                                    />
+                                    <label for="totalCualificadaReconocidoManuel">
+                                        <span class="slds-visual-picker__figure slds-visual-picker__text slds-align_absolute-center">
+                                            <span>
+                                                <span class="slds-text-heading_small">Total Cualificada</span>
+                                            </span>
+                                        </span>
+                                        <span class="slds-icon_container slds-visual-picker__text-check">
+                                            <svg class="slds-icon slds-icon-text-check slds-icon_x-small" aria-hidden="true">
+                                                <use xlink:href="/_slds/icons/utility-sprite/svg/symbols.svg#check"></use>
+                                            </svg>
+                                        </span>
+                                    </label>
+                                </div>
+                                <div class="slds-visual-picker slds-visual-picker_vertical">
+                                    <input
+                                        type="radio"
+                                        id="absolutaReconocidoManuel"
+                                        value="absolutaReconocidoManuel"
+                                        name="example-unique-name-35"
+                                        onclick={handleSelection}
+                                    />
+                                    <label for="absolutaReconocidoManuel">
+                                        <span class="slds-visual-picker__figure slds-visual-picker__text slds-align_absolute-center">
+                                            <span>
+                                                <span class="slds-text-heading_small">Absoluta</span>
+                                            </span>
+                                        </span>
+                                        <span class="slds-icon_container slds-visual-picker__text-check">
+                                            <svg class="slds-icon slds-icon-text-check slds-icon_x-small" aria-hidden="true">
+                                                <use xlink:href="/_slds/icons/utility-sprite/svg/symbols.svg#check"></use>
+                                            </svg>
+                                        </span>
+                                    </label>
+                                </div>
+                                <div class="slds-visual-picker slds-visual-picker_vertical">
+                                    <input
+                                        type="radio"
+                                        id="granInvalidezReconocidoManuel"
+                                        value="granInvalidezReconocidoManuel"
+                                        name="example-unique-name-35"
+                                        onclick={handleSelection}
+                                    />
+                                    <label for="granInvalidezReconocidoManuel">
+                                        <span class="slds-visual-picker__figure slds-visual-picker__text slds-align_absolute-center">
+                                            <span>
+                                                <span class="slds-text-heading_small">Gran Invalidez</span>
+                                            </span>
+                                        </span>
+                                        <span class="slds-icon_container slds-visual-picker__text-check">
+                                            <svg class="slds-icon slds-icon-text-check slds-icon_x-small" aria-hidden="true">
+                                                <use xlink:href="/_slds/icons/utility-sprite/svg/symbols.svg#check"></use>
+                                            </svg>
+                                        </span>
+                                    </label>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
+                    <div class="ca-question-container">
+                        <h2 class="slds-text-heading_small">
+                            ¿Cuál es la <strong>cuantía de la pensión mensual</strong> que percibes ahora?
+                        </h2>
+                        <lightning-input
+                            type="number"
+                            formatter="currency"
+                            step="0"
+                            variant="label-hidden"
+                            data-name="currentPensionAmount"
+                            min="0"
+                            message-when-range-underflow="Debes introducir valores positivos."
+                            onchange={handleChange}
+                            value={interview.ImportePensionReconocido__c}
+                            max-length="6"
+                        ></lightning-input>
+                    </div>
+                </div>
+                <div class="slds-hide" data-name="disabilityDegreeQuestions">
+                    <div class="ca-question-container">
+                        <h2 class="slds-text-heading_small">¿Qué <strong>grado de incapacidad tenías</strong> reconocido?</h2>
+                        <fieldset class="slds-form-element slds-align_absolute-center">
+                            <div class="slds-form-element__control">
+                                <div class="slds-visual-picker slds-visual-picker_vertical">
+                                    <input
+                                        type="radio"
+                                        id="lastTotalManuel"
+                                        value="lastTotalManuel"
+                                        name="example-unique-name-36"
+                                        onclick={handleSelection}
+                                    />
+                                    <label for="lastTotalManuel">
+                                        <span class="slds-visual-picker__figure slds-visual-picker__text slds-align_absolute-center">
+                                            <span>
+                                                <span class="slds-text-heading_small">Total</span>
+                                            </span>
+                                        </span>
+                                        <span class="slds-icon_container slds-visual-picker__text-check">
+                                            <svg class="slds-icon slds-icon-text-check slds-icon_x-small" aria-hidden="true">
+                                                <use xlink:href="/_slds/icons/utility-sprite/svg/symbols.svg#check"></use>
+                                            </svg>
+                                        </span>
+                                    </label>
+                                </div>
+                                <div class="slds-visual-picker slds-visual-picker_vertical">
+                                    <input
+                                        type="radio"
+                                        id="lastTotalCualificadaManuel"
+                                        value="lastTotalCualificadaManuel"
+                                        name="example-unique-name-36"
+                                        onclick={handleSelection}
+                                    />
+                                    <label for="lastTotalCualificadaManuel">
+                                        <span class="slds-visual-picker__figure slds-visual-picker__text slds-align_absolute-center">
+                                            <span>
+                                                <span class="slds-text-heading_small">Total Cualificada</span>
+                                            </span>
+                                        </span>
+                                        <span class="slds-icon_container slds-visual-picker__text-check">
+                                            <svg class="slds-icon slds-icon-text-check slds-icon_x-small" aria-hidden="true">
+                                                <use xlink:href="/_slds/icons/utility-sprite/svg/symbols.svg#check"></use>
+                                            </svg>
+                                        </span>
+                                    </label>
+                                </div>
+                                <div class="slds-visual-picker slds-visual-picker_vertical">
+                                    <input
+                                        type="radio"
+                                        id="lastAbsolutaManuel"
+                                        value="lastAbsolutaManuel"
+                                        name="example-unique-name-36"
+                                        onclick={handleSelection}
+                                    />
+                                    <label for="lastAbsolutaManuel">
+                                        <span class="slds-visual-picker__figure slds-visual-picker__text slds-align_absolute-center">
+                                            <span>
+                                                <span class="slds-text-heading_small">Absoluta</span>
+                                            </span>
+                                        </span>
+                                        <span class="slds-icon_container slds-visual-picker__text-check">
+                                            <svg class="slds-icon slds-icon-text-check slds-icon_x-small" aria-hidden="true">
+                                                <use xlink:href="/_slds/icons/utility-sprite/svg/symbols.svg#check"></use>
+                                            </svg>
+                                        </span>
+                                    </label>
+                                </div>
+                                <div class="slds-visual-picker slds-visual-picker_vertical">
+                                    <input
+                                        type="radio"
+                                        id="lastGranInvalidezManuel"
+                                        value="lastGranInvalidezManuel"
+                                        name="example-unique-name-36"
+                                        onclick={handleSelection}
+                                    />
+                                    <label for="lastGranInvalidezManuel">
+                                        <span class="slds-visual-picker__figure slds-visual-picker__text slds-align_absolute-center">
+                                            <span>
+                                                <span class="slds-text-heading_small">Gran Invalidez</span>
+                                            </span>
+                                        </span>
+                                        <span class="slds-icon_container slds-visual-picker__text-check">
+                                            <svg class="slds-icon slds-icon-text-check slds-icon_x-small" aria-hidden="true">
+                                                <use xlink:href="/_slds/icons/utility-sprite/svg/symbols.svg#check"></use>
+                                            </svg>
+                                        </span>
+                                    </label>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
+                    <div class="ca-question-container">
+                        <h2 class="slds-text-heading_small">¿Cuál es la <strong>cuantía de la pensión mensual</strong> que percibías?</h2>
+                        <lightning-input
+                            type="number"
+                            formatter="currency"
+                            step="0"
+                            variant="label-hidden"
+                            data-name="lastPensionAmount"
+                            min="0"
+                            message-when-range-underflow="Debes introducir valores positivos."
+                            onchange={handleChange}
+                            value={interview.ImportePensionAnterior__c}
+                            max-length="6"
+                        ></lightning-input>
+                    </div>
+                </div>
+            </template>
+        </div>
+        <footer class="slds-card__footer">
+            <div class="slds-clearfix">
+                <div class="slds-float_left">
+                    <button class="slds-button slds-button_outline-brand" onclick={handleClick} name="back">Volver</button>
+                </div>
+                <div class="slds-float_right">
+                    <template if:true={preventNext}>
+                        <button class="slds-button slds-button_brand" onclick={handleClick} name="next" disabled>Siguiente</button>
+                    </template>
+                    <template if:false={preventNext}>
+                        <button class="slds-button slds-button_brand" onclick={handleClick} name="next">Siguiente</button>
+                    </template>
+                </div>
+            </div>
+        </footer>
+    </article>
+</template>

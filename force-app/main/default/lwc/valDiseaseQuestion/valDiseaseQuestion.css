@@ -1,0 +1,55 @@
+.mobileTextCenter {
+    text-align: center;
+}
+
+.slds-input {
+    border: none !important;
+}
+
+textarea {
+    border: none !important;
+    padding: 1rem !important;
+    border-radius: .5rem !important;
+}
+
+.mobilebuttonCenter {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.mobileInputCenter {
+    font-family: 'Source Sans 3', Arial, sans-serif;
+    font-size: 1.15rem;
+    color: #676464;
+}
+
+.mobileTextCenter > h2 {
+    font-size: 1.625rem;
+    line-height: 1.875rem;
+}
+
+.slds-card {
+    width: 50%;
+}
+
+.yellowWarningIcon {
+    --sds-c-icon-color-foreground-default: #ffa019;
+    padding-right: 3px;
+}
+
+.redWarningIcon {
+    --sds-c-icon-color-foreground-default: #bf4242;
+    padding-right: 3px;
+}
+
+@media screen and (max-width: 750px) {
+
+    .slds-card {
+        width: 90%;
+    }
+
+    .mobileTextCenter > h2 {
+        font-size: 1.375rem;
+        line-height: 1.5rem;
+    }
+}

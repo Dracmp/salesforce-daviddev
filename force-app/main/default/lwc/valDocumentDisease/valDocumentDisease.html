@@ -1,0 +1,62 @@
+<template>
+    <article class="slds-card slds-is-relative articleCard" id="articleCard" style="background-color: #fafafa; box-shadow: none; margin-bottom: 10px;">
+
+        <!-- SPINNER -->
+        <div if:true={showSpinner} class="exampleHolder slds-card__body slds-card__body_inner ca-fixed-height" style="margin-left: auto; margin-right: auto;">
+            <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+        </div>
+
+        <!-- BODY -->
+        <div if:false={showSpinner} class="slds-card__body slds-card__body_inner ca-fixed-height" style="margin-left: auto; margin-right: auto;">
+
+            <!-- Titles -->
+            <div class="ca-question-container mobileTextCenter" style="padding: 0px 10px;">
+                <h3 style="font-family: 'Source Sans 3', sans-serif; letter-spacing: .15rem; line-height: 1.15; text-transform: uppercase; color: #686868; font-weight: bold; font-size: .85rem; padding: 0px; margin-top: .5rem;">{LABELS.Subtitle}</h3>
+                <h2 style="font-family: 'Quicksand', Arial, sans-serif; font-weight: bold;">{diseasename}</h2>
+                <span if:true={attachment}><h4 style="font-family: 'Source Sans 3', Arial, sans-serif; font-size: 18px; color: #383838; margin-top: 20px; font-weight: bold;"  if:true={attachment.fileInValidation}>
+                    <lightning-icon icon-name="utility:warning" size="xx-small" class="yellowWarningIcon"></lightning-icon>Validando {CONSTANTS.MEDICAL_REPORT_DOCUMENT_TYPIFICATION}
+                </h4></span>
+            </div>
+
+            <!-- Answer questions button -->
+            <div if:true={answerButtonAvailable} class="slds-float_right mobilebuttonCenter" style="float: none !important; margin-top: 10px;">
+                <button style="font-size: 18px; font-weight: 600; background: linear-gradient(to right, #e28f7a, #ca573e); color: white; padding: 15px 30px; margin-top: 1.5rem; border: 0px; font-family: 'Quicksand', Arial, sans-serif; border-radius: .5rem;" 
+                    onclick={handleAnswerClick}>Responder <lightning-icon icon-name="utility:forward" alternative-text="Confirmar" title="Confirmar" variant="inverse" size="xx-small"></lightning-icon></button>
+            </div>
+
+            <!-- Attach file button -->
+            <div if:true={attachButtonAvailable} class="slds-form-element__control slds-input-has-icon slds-input-has-icon_left mobilebuttonCenter">
+                <button style="font-family: 'Quicksand', Arial, sans-serif; font-weight: 600; font-size: 1.15rem; box-shadow: 1px 1px 10px 0px #dcdcdc; border: 0px; margin-top: 1.5rem; margin-bottom: 1rem; z-index: 1; background-color: white; color: #383838; padding: 15px 30px; border-radius: .5rem;" onclick={handleInput}>
+                    <lightning-icon icon-name="utility:attach" alternative-text="Adjuntar archivo" title="Adjuntar archivo" size="xx-small"></lightning-icon> Adjuntar archivo</button>
+                <input multiple style="display: none;" type="file" onchange={handleChange} class="documentInput"></input>
+            </div>
+
+            <!-- Attached document name -->
+            <template for:each={attachment} for:item="doc">
+                <div key={doc.fileAttachmentName}>
+                    <p if:false={doc.fileNew} style="margin-top: 10px;" class="mobileTextCenter">
+                        <lightning-icon if:true={doc.fileValidated} icon-name="action:check" size="xx-small" class="validatedIcon"></lightning-icon>
+                        <lightning-icon if:true={doc.fileInValidation} icon-name="utility:warning" size="xx-small" class="yellowWarningIcon"></lightning-icon>
+                        <lightning-icon if:true={doc.fileNew} icon-name="action:check" size="xx-small" class="newIcon"></lightning-icon>
+                        <lightning-icon if:true={doc.fileRejected} icon-name="utility:warning" size="xx-small" class="redWarningIcon"></lightning-icon>
+                        <span style="font-family: 'Quicksand', Arial, sans-serif; font-weight: 600; color: #383838; padding-left: 10px; font-size: 1rem;">{doc.fileAttachmentName}</span>
+                    </p>
+                </div>
+            </template>
+            <template for:each={filesData} for:item="doc">
+                <div key={doc.fileName}>
+                    <p style="margin-top: 10px;" class="mobileTextCenter">
+                        <lightning-icon icon-name="action:check" size="xx-small" class="newIcon"></lightning-icon>
+                        <span style="font-family: 'Quicksand', Arial, sans-serif; font-weight: 600; color: #383838; padding-left: 10px; font-size: 1rem;">{doc.fileName}</span>
+                    </p>
+                </div>
+            </template>
+
+            <!-- Send attachment button -->
+            <div if:true={sendingFileAvailable} class="slds-float_right mobilebuttonCenter" style="float: none !important; margin-top: 10px;">
+                <button style="font-size: 17px; font-weight: 400; background: linear-gradient(to right, #e28f7a, #ca573e); color: white; padding: 9px 27px; border: 0px; font-family: 'Quicksand', Arial, sans-serif; border-radius: 5px;" 
+                    onclick={handleSendingClick}>Enviar <lightning-icon icon-name="utility:forward" variant="inverse" size="xx-small"></lightning-icon></button>
+            </div>
+        </div>
+    </article>
+</template>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Procedimientos</fullName>
+    <active>true</active>
+    <compactLayoutAssignment>CompactLO</compactLayoutAssignment>
+    <description>Para documentar en artículos los procedimientos internos</description>
+    <label>Procedimientos</label>
+</RecordType>

@@ -1,0 +1,84 @@
+.ca-logo-loader {
+    display: flex;
+    justify-content: center;
+    margin: 0 auto 1rem !important;
+    opacity: .85;
+}
+
+.campmany-preloader {
+    position: fixed;
+    inset: 0;
+    background: white;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    animation: fadeInPreloader 0.2s ease forwards;
+    transition: opacity .2s ease;
+}
+
+.campmany-preloader.fade-out {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.fade-in-container {
+    animation: fadeInValMain 3s ease forwards;
+    opacity: 0; /* Start transparent */
+}
+
+@keyframes fadeInPreloader {
+    to {
+        opacity: 1;
+    }
+}
+@keyframes fadeInValMain {
+    to {
+        opacity: 1;
+    }
+}
+
+.spinner-container {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: #c9563d;
+    opacity: 0.2;
+    animation: fill 1.2s infinite ease-in-out;
+}
+
+.dot1 {
+    animation-delay: 0s;
+}
+.dot2 {
+    animation-delay: 0.2s;
+}
+.dot3 {
+    animation-delay: 0.4s;
+}
+
+@keyframes fill {
+    0%, 80%, 100% {
+        opacity: 0.2;
+        transform: scale(1);
+    }
+    40% {
+        opacity: 1;
+        transform: scale(1.5);
+    }
+}
+
+.preloader-text {
+    font-family: 'Quicksand', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #727272;
+}

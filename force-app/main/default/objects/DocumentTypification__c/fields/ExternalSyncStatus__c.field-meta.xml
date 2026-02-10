@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ExternalSyncStatus__c</fullName>
+    <label>Estado sincronización</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>No sincronizado</fullName>
+                <default>true</default>
+                <label>No sincronizado</label>
+            </value>
+            <value>
+                <fullName>Sincronizado</fullName>
+                <default>false</default>
+                <label>Sincronizado</label>
+            </value>
+            <value>
+                <fullName>Fallido</fullName>
+                <default>false</default>
+                <label>Fallido</label>
+            </value>
+            <value>
+                <fullName>Erroneo</fullName>
+                <default>false</default>
+                <label>Erroneo</label>
+            </value>
+            <value>
+                <fullName>Finalizado</fullName>
+                <default>false</default>
+                <label>Finalizado</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

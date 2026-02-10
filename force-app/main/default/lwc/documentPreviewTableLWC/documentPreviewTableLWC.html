@@ -1,0 +1,192 @@
+<!--
+  @description       : 
+  @author            : ChangeMeIn@UserSettingsUnder.SFDoc
+  @group             : 
+  @last modified on  : 03-11-2025
+  @last modified by  : ChangeMeIn@UserSettingsUnder.SFDoc
+-->
+<template>
+    <lightning-card>
+        <!-- Show message if there are no documents -->
+        <template if:true={showNoDocumentsMessage}>
+            <p class="slds-text-body_regular slds-p-around_medium">
+                Todavía no se han subido documentos por parte del cliente.
+            </p>
+        </template>
+
+        <!-- Table for "Escrito" documents -->
+        <template if:true={showEscritoDocuments}>
+            <h2 class="document-table-header">Escritos</h2>
+            <div class="slds-scrollable_y escrito-table">
+                <table class="slds-table slds-table_cell-buffer slds-table_bordered">
+                    <thead>
+                        <tr>
+                            <th scope="col" class="col-nombre-doc">
+                                <a href="#" data-field="documentName" onclick={handleSort}>
+                                    Nombre documento {sortSymbolDocumentNameEscrito}
+                                </a>
+                            </th>
+                            <th scope="col" class="col-f-doc">
+                                <a href="#" data-field="documentDate" onclick={handleSort}>
+                                    Fecha documento {sortSymbolDocumentDateEscrito}
+                                </a>
+                            </th>
+                            <th scope="col" class="col-url">Enlace</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <template for:each={paginatedEscritoDocuments} for:item="doc">
+                            <tr key={doc.id}>
+                                <td>{doc.documentName}</td>
+                                <td>{doc.documentDate}</td>
+                                <td>
+                                    <a href={doc.googleDocUrl} target="_blank" class="document-link">
+                                        Abrir
+                                    </a>
+                                </td>
+                            </tr>
+                        </template>
+                    </tbody>
+                </table>
+            </div>
+            <template if:true={showPaginationEscrito}>
+                <div class="slds-m-top_medium">
+                    <lightning-button-group>
+                        <lightning-button label="Anterior" variant="neutral" onclick={previousPageEscrito}
+                            disabled={isFirstPageEscrito}></lightning-button>
+                        <lightning-button label="Siguiente" variant="neutral" onclick={nextPageEscrito}
+                            disabled={isLastPageEscrito}></lightning-button>
+                    </lightning-button-group>
+                </div>
+            </template>
+        </template>
+
+        <!-- Table for "Informe médico" documents -->
+        <template if:true={showMedicalDocuments}>
+            <h2 class="document-table-header">Informes médicos</h2>
+            <div class="slds-scrollable_y medical-table">
+                <table class="slds-table slds-table_cell-buffer slds-table_bordered">
+                    <thead>
+                        <tr>
+                            <th scope="col" class="col-tipo-doc">
+                                Tipo de documento
+                            </th>
+                            <th scope="col" class="col-f-doc">
+                            <a href="#" data-field="documentDate" onclick={handleSort}>
+                                F. Doc {sortSymbolDocumentDateMedical}
+                            </a>
+                            </th>
+                            <th scope="col" class="col-f-subida">
+                            <a href="#" data-field="createdDate" onclick={handleSort}>
+                                F. Subida {sortSymbolCreatedDateMedical}
+                            </a>
+                            </th>
+                            <th scope="col" class="col-estado">
+                            <a href="#" data-field="status" onclick={handleSort}>
+                                Estado {sortSymbolStatusMedical}
+                            </a>
+                            </th>
+                            <th scope="col" class="col-url">URL</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <template for:each={paginatedMedicalDocuments} for:item="doc">
+                            <tr key={doc.id}>
+                                <td class="tipo-documento-column">
+                                    <a href="javascript:void(0);" data-id={doc.contentDocumentId} onclick={previewFile}
+                                        class="document-link">
+                                        {doc.documentType}
+                                        
+                                    </a>
+                                    <br/>
+                                    <span class="doc-desc">{doc.description}</span>
+                                </td>
+                                <td>{doc.documentDate}</td>
+                                <td>{doc.createdDate}</td>
+                                <td class={doc.statusClass}>{doc.displayStatus}</td>
+                                <td>
+                                    <a href={doc.recordUrl} target="_blank" class="document-link">
+                                        Ver
+                                    </a>
+                                </td>
+                            </tr>
+                        </template>
+                    </tbody>
+                </table>
+            </div>
+            <template if:true={showPaginationMedical}>
+                <div class="slds-m-top_medium">
+                    <lightning-button-group>
+                        <lightning-button label="Anterior" variant="neutral" onclick={previousPageMedical}
+                            disabled={isFirstPageMedical}></lightning-button>
+                        <lightning-button label="Siguiente" variant="neutral" onclick={nextPageMedical}
+                            disabled={isLastPageMedical}></lightning-button>
+                    </lightning-button-group>
+                </div>
+            </template>
+        </template>
+
+        <!-- Table for other document types -->
+        <template if:true={showOtherDocuments}>
+            <h2 class="document-table-header">Otros documentos</h2>
+            <div class="slds-scrollable_y">
+                <table class="slds-table slds-table_cell-buffer slds-table_bordered">
+                    <thead>
+                        <tr>
+                            <th scope="col" class="col-tipo-doc">                                Tipo de documento
+                            </th>
+                            <th scope="col" class="col-f-doc">
+                            <a href="#" data-field="documentDate" onclick={handleSort}>
+                                F. Doc {sortSymbolDocumentDateOther}
+                            </a>
+                            </th>
+                            <th scope="col" class="col-f-subida">
+                            <a href="#" data-field="createdDate" onclick={handleSort}>
+                                F. Subida {sortSymbolCreatedDateOther}
+                            </a>
+                            </th>
+                            <th scope="col" class="col-estado">
+                            <a href="#" data-field="status" onclick={handleSort}>
+                                Estado {sortSymbolStatusOther}
+                            </a>
+                            </th>
+                            <th scope="col" class="col-url">URL</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <template for:each={paginatedOtherDocuments} for:item="doc">
+                            <tr key={doc.id}>
+                                <td class="tipo-documento-column">
+                                    <a href="javascript:void(0);" data-id={doc.contentDocumentId} onclick={previewFile}
+                                        class="document-link">
+                                        {doc.documentType}
+                                    </a>
+                                   <br/>
+                                   <span class="doc-desc">{doc.description}</span>
+                                </td>
+                                <td>{doc.documentDate}</td>
+                                <td>{doc.createdDate}</td>
+                                <td class={doc.statusClass}>{doc.displayStatus}</td>
+                                <td>
+                                    <a href={doc.recordUrl} target="_blank" class="document-link">
+                                        Ver
+                                    </a>
+                                </td>
+                            </tr>
+                        </template>
+                    </tbody>
+                </table>
+            </div>
+            <template if:true={showPaginationOther}>
+                <div class="slds-m-top_medium">
+                    <lightning-button-group>
+                        <lightning-button label="Anterior" variant="neutral" onclick={previousPageOther}
+                            disabled={isFirstPageOther}></lightning-button>
+                        <lightning-button label="Siguiente" variant="neutral" onclick={nextPageOther}
+                            disabled={isLastPageOther}></lightning-button>
+                    </lightning-button-group>
+                </div>
+            </template>
+        </template>
+    </lightning-card>
+</template>

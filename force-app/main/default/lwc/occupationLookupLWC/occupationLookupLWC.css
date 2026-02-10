@@ -1,0 +1,63 @@
+.lookup-container {
+    position: relative;
+    width: 100%;
+}
+
+.lookup-container label {
+    font-size: .75rem;
+}
+
+.input-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+    margin-top: 8px;
+    margin-bottom: 8px;
+}
+
+.slds-input {
+    width: 100%;
+    padding-right: 30px; /* Space for the "X" */
+}
+
+.slds-dropdown {
+    position: absolute;
+    background: white;
+    border: 1px solid #ccc;
+    border-radius: 6px; /* Rounded corners for better appearance */
+    max-height: 200px;
+    overflow-y: auto;
+    width: 100%;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    padding: 8px; /* Extra padding around the dropdown */
+}
+
+.slds-listbox {
+    padding: 4px; /* Add spacing inside the list */
+}
+
+.slds-listbox__item {
+    padding: 10px; /* Increase padding for each list item */
+    cursor: pointer;
+    transition: background 0.2s ease-in-out;
+    border-radius: 4px; /* Slightly rounded edges */
+}
+
+.slds-listbox__item:hover {
+    background: #f4f4f4; /* Light gray hover effect */
+}
+
+
+.clear-btn {
+    position: absolute;
+    right: 10px; /* Adjust positioning */
+    font-size: 18px;
+    color: #888; /* Grey color */
+    cursor: pointer;
+    user-select: none;
+    transition: color 0.2s ease-in-out;
+}
+
+.clear-btn:hover {
+    color: #555; /* Darker grey on hover */
+}

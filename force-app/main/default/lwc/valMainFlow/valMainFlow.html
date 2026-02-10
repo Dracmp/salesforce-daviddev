@@ -1,0 +1,378 @@
+<template>
+    <div class="ca-logo-val">
+        <p class="logo"><img width="180" height="29" src="https://www.campmanyabogados.com/hubfs/Campmany%20Abogados/Branding/Logo/2023/campmany_logo.svg" alt="Campmany Abogados" title="Campmany Abogados"></p>
+    </div>
+    <!-- Help icon in top-right corner -->
+    <div class="info-icon" onclick={openModal} title="Ver instrucciones">
+        <!-- Question icon SVG -->
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="#e9bbb0" d="M256 48a208 208 0 1 1 0 416 208 208 0 1 1 0-416zm0 464A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM216 336c-13.3 0-24 10.7-24 24s10.7 24 24 24l80 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-8 0 0-88c0-13.3-10.7-24-24-24l-48 0c-13.3 0-24 10.7-24 24s10.7 24 24 24l24 0 0 64-24 0zm40-144a32 32 0 1 0 0-64 32 32 0 1 0 0 64z"/></svg>
+    </div>
+
+<!-- Modal overlay -->
+<template if:true={showInstructions}>
+    <div class="instructions-modal-backdrop" onclick={closeModal}>
+        <div class="instructions-modal" onclick={stopPropagation}>
+            <div class="instructions-header">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="#e9bbb0" d="M256 48a208 208 0 1 1 0 416 208 208 0 1 1 0-416zm0 464A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM216 336c-13.3 0-24 10.7-24 24s10.7 24 24 24l80 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-8 0 0-88c0-13.3-10.7-24-24-24l-48 0c-13.3 0-24 10.7-24 24s10.7 24 24 24l24 0 0 64-24 0zm40-144a32 32 0 1 0 0-64 32 32 0 1 0 0 64z"/></svg>
+                <div class="instructions-title">Cómo usar esta plataforma</div>
+                <div class="close-icon" onclick={closeModal} title="Cerrar">
+                    <!-- Close icon SVG -->
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="#585858" d="M256 48a208 208 0 1 1 0 416 208 208 0 1 1 0-416zm0 464A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM175 175c-9.4 9.4-9.4 24.6 0 33.9l47 47-47 47c-9.4 9.4-9.4 24.6 0 33.9s24.6 9.4 33.9 0l47-47 47 47c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-47-47 47-47c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0l-47 47-47-47c-9.4-9.4-24.6-9.4-33.9 0z"/></svg>
+                </div>
+            </div>
+            <div class="instructions-body">
+                <p>Desde este espacio privado podrás adjuntar documentos, visualizar datos y proporcionar la información necesaria para que podamos valorar tu caso.</p>
+                <h3>Navegación</h3>
+                <p>Usa los botones de la parte superior para navegar por las diferentes secciones. Si alguna de las secciones requiere tu atención, verás una exclamación ⓘ sobre el botón.</p>
+                <h3>Subida de documentos</h3>
+                <p>En la sección de documentos podrás ver y filtrar los documentos que tienes pendientes de subir, en validación, validados o rechazados. ⓘ Puedes añadir archivos PDF, JPG o PNG.</p>
+                <template if:true={showMedicalInfo}>
+                    <h3 class="medical-info">Preguntas médicas</h3>
+                    <p class="medical-info-desc">
+                        Si tu valoración requiere información médica adicional (sección 'Médico'), es importante que respondas las preguntas cuanto antes para que nuestros expertos 
+                        puedan tenerlas en cuenta.
+                    </p>
+                </template>
+                <h3>Sobre el resultado</h3>
+                <p>El resultado estará disponible y se actualizará tan pronto completamos el análisis de todos los documentos y datos que hayas proporcionado.</p>
+            </div>
+            <div class="instructions-video">
+                <div class="video-wrapper">
+                    <video 
+                        controls 
+                        preload="metadata"
+                        poster="https://www.campmanyabogados.com/hubfs/Campmany%20Abogados/Contenidos/placeholderVideoPoster.png">
+                        <source src="https://www.campmanyabogados.com/hubfs/Campmany%20Abogados/Contenidos/placeholderVideo.mp4" type="video/mp4">
+                        Tu navegador no soporta la reproducción de video.
+                    </video>
+                </div>
+            </div>
+            <div class="instructions-footer">
+                <button class="close-button" onclick={closeModal}>Volver a la valoración</button>
+            </div>
+        </div>
+    </div>
+</template>
+
+    <div class="section-icons">
+        <!-- DOCUMENTOS -->
+        <div class="nav-button">
+            <button class={documentsButtonClass} title="Documentos" onclick={handleClickDocuments}>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" width="24" height="24">
+                    <path class="icon-path" d="M320 0L160 0C124.7 0 96 28.7 96 64v288c0 35.3 28.7 64 64 64h224c35.3 0 64-28.7 64-64V128h-96c-17.7 0-32-14.3-32-32V0zM448 96L416 64 384 32 352 0v64h64v32h32zM48 120c0-13.3-10.7-24-24-24S0 106.7 0 120v256c0 75.1 60.9 136 136 136h192c13.3 0 24-10.7 24-24s-10.7-24-24-24H136c-48.6 0-88-39.4-88-88V120z" />
+                </svg>
+            </button>
+            <template if:true={showDocuments}>
+                <div class="nav-label fade-in">Documentos</div>
+            </template>
+            <template if:false={showDocuments}>
+                <div class="nav-label-hover">Documentos</div>
+            </template>
+        </div>
+    
+        <!-- PERSONALES -->
+        <div class="nav-button">
+            <button class={personalButtonClass} title="Datos Personales" onclick={handleClickPersonal}>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512" width="24" height="24">
+                    <path class="icon-path" d="M64 32C28.7 32 0 60.7 0 96v320c0 35.3 28.7 64 64 64h448c35.3 0 64-28.7 64-64V96c0-35.3-28.7-64-64-64H64zM144 288h64c44.2 0 80 35.8 80 80 0 8.8-7.2 16-16 16H80c-8.8 0-16-7.2-16-16 0-44.2 35.8-80 80-80zm-32-96a64 64 0 1 1 128 0 64 64 0 1 1 -128 0zm256-32h128c8.8 0 16 7.2 16 16s-7.2 16-16 16H368c-8.8 0-16-7.2-16-16s7.2-16 16-16zm0 64h128c8.8 0 16 7.2 16 16s-7.2 16-16 16H368c-8.8 0-16-7.2-16-16s7.2-16 16-16zm0 64h128c8.8 0 16 7.2 16 16s-7.2 16-16 16H368c-8.8 0-16-7.2-16-16s7.2-16 16-16z"/>
+                </svg>
+            </button>
+            <template if:true={showPersonal}>
+                <div class="nav-label fade-in">Personal</div>
+            </template>
+            <template if:false={showPersonal}>
+                <div class="nav-label-hover">Personal</div>
+            </template>
+        </div>
+    
+        <!-- LABORALES -->
+        <div class="nav-button">
+            <button class={laborButtonClass} title="Datos Laborales" onclick={handleClickLabor}>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="24" height="24">
+                    <path class="icon-path" d="M184 48h144c4.4 0 8 3.6 8 8v40H176V56c0-4.4 3.6-8 8-8zM128 56v40H64c-35.3 0-64 28.7-64 64v96h512v-96c0-35.3-28.7-64-64-64h-64V56c0-30.9-25.1-56-56-56H184c-30.9 0-56 25.1-56 56zm384 232H320v32c0 17.7-14.3 32-32 32h-64c-17.7 0-32-14.3-32-32v-32H0v128c0 35.3 28.7 64 64 64h384c35.3 0 64-28.7 64-64V288z"/>
+                </svg>
+            </button>
+            <template if:true={showLabor}>
+                <div class="nav-label fade-in">Laboral</div>
+            </template>
+            <template if:false={showLabor}>
+                <div class="nav-label-hover">Laboral</div>
+            </template>
+        </div>
+    
+        <!-- MÉDICOS -->
+        <template if:true={showMedicalInfo}>
+            <div class="nav-button">
+                <button class={medicalButtonClass} title="Datos Médicos" onclick={handleClickMedical}>
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="24" height="24">
+                        <path class="icon-path" d="M96 352V96c0-35.3 28.7-64 64-64h256c35.3 0 64 28.7 64 64v197.5c0 17-6.7 33.3-18.7 45.3l-58.5 58.5c-12 12-28.3 18.7-45.3 18.7H160c-35.3 0-64-28.7-64-64zM272 128c-8.8 0-16 7.2-16 16v48h-48c-8.8 0-16 7.2-16 16v32c0 8.8 7.2 16 16 16h48v48c0 8.8 7.2 16 16 16h32c8.8 0 16-7.2 16-16v-48h48c8.8 0 16-7.2 16-16v-32c0-8.8-7.2-16-16-16h-48v-48c0-8.8-7.2-16-16-16h-32zm24 336c13.3 0 24 10.7 24 24s-10.7 24-24 24H136c-75.1 0-136-60.9-136-136V152c0-13.3 10.7-24 24-24s24 10.7 24 24v224c0 48.6 39.4 88 88 88h160z"/>
+                    </svg>
+                </button>
+                <template if:true={showMedical}>
+                    <div class="nav-label fade-in">Médico</div>
+                </template>
+                <template if:false={showMedical}>
+                    <div class="nav-label-hover">Médico</div>
+                </template>
+            </div>
+        </template>
+    
+        <!-- PENSIÓN -->
+         <template if:true={showPensionButton}>
+            <div class="nav-button">
+                <button class={pensionButtonClass} title="Pensión" onclick={handleClickPension}>
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512" width="24" height="24">
+                        <path class="icon-path" d="M48.1 240c-.1 2.7-.1 5.3-.1 8v16c0 2.7 0 5.3 .1 8H32c-17.7 0-32 14.3-32 32s14.3 32 32 32h28.3C89.9 419.9 170 480 264 480h24c17.7 0 32-14.3 32-32s-14.3-32-32-32h-24c-57.9 0-108.2-32.4-133.9-80H256c17.7 0 32-14.3 32-32s-14.3-32-32-32H112c-.1-2.6-.2-5.3-.2-8v-16c0-2.7 .1-5.4 .2-8H256c17.7 0 32-14.3 32-32s-14.3-32-32-32H130.1c25.7-47.6 76-80 133.9-80h24c17.7 0 32-14.3 32-32s-14.3-32-32-32h-24C170 32 89.9 92.1 60.3 176H32c-17.7 0-32 14.3-32 32s14.3 32 32 32h16.1z"/>
+                    </svg>
+                </button>
+                <template if:true={showPension}>
+                    <div class="nav-label fade-in">Pensión</div>
+                </template>
+                <template if:false={showPension}>
+                    <div class="nav-label-hover">Pensión</div>
+                </template>
+            </div>
+        </template>
+    
+        <!-- RESULTADO -->
+         <template if:true={showResultButton}>
+            <div class="nav-button">
+                <button class={resultButtonClass} title="Resultado" onclick={handleClickResult}>
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512" width="24" height="24">
+                        <path class="icon-path" d="M320 64h-40c-9.6-36.5-41.9-64-80-64s-71 27.5-78.4 64H104H64C28.7 64 0 92.7 0 128v320c0 35.3 28.7 64 64 64h256c35.3 0 64-28.7 64-64V128c0-35.3-28.7-64-64-64zM80 112v24c0 13.3 10.7 24 24 24h176c13.3 0 24-10.7 24-24v-24h16c8.8 0 16 7.2 16 16v320c0 8.8-7.2 16-16 16H64c-8.8 0-16-7.2-16-16V128c0-8.8 7.2-16 16-16h16zm88-32a24 24 0 1 1 48 0 24 24 0 1 1 -48 0zm3.3 155.3c6.2-6.2 6.2-16.4 0-22.6s-16.4-6.2-22.6 0L112 249.4 99.3 236.7c-6.2-6.2-16.4-6.2-22.6 0s-6.2 16.4 0 22.6l24 24c6.2 6.2 16.4 6.2 22.6 0l48-48zM192 272c0 8.8 7.2 16 16 16h64c8.8 0 16-7.2 16-16s-7.2-16-16-16h-64c-8.8 0-16 7.2-16 16zm-32 96c0 8.8 7.2 16 16 16h96c8.8 0 16-7.2 16-16s-7.2-16-16-16h-96c-8.8 0-16 7.2-16 16zm-48 24a24 24 0 1 0 0-48 24 24 0 1 0 0 48z"/>
+                    </svg>
+                </button>
+                <template if:true={showResult}>
+                    <div class="nav-label fade-in">Resultado</div>
+                </template>
+                <template if:false={showResult}>
+                    <div class="nav-label-hover">Resultado</div>
+                </template>
+            </div>
+        </template>
+    </div>
+    
+    <div class="tab-content">
+        <div class={contentClass}>
+       <!-- SECCIÓN DOCUMENTOS -->
+        <template if:true={showDocuments}>
+            <div class="message-container">
+                <p class={welcomeMessageClass}>
+                    <span>{welcomeMessageParts.greeting}</span>
+                    <span>{welcomeMessageParts.before}</span>
+                
+                    <span
+                        if:true={welcomeMessageParts.section}
+                        class={welcomeMessageParts.highlightClass}
+                        data-section={welcomeMessageParts.section}
+                        onclick={handleBadgeClick}>
+                        {welcomeMessageParts.highlighted}
+                    </span>
+                
+                    <span
+                        if:false={welcomeMessageParts.section}
+                        class={welcomeMessageParts.highlightClass}>
+                        {welcomeMessageParts.highlighted}
+                    </span>
+                
+                    <span>{welcomeMessageParts.after}</span>
+                </p>
+                
+            </div>
+            <!-- BARRA DE PROGRESO -->
+            <div class="progress-container slds-m-bottom_medium">
+                <p class="progress-text">{progressText}</p>
+                <lightning-progress-bar value={progressPercent} size="medium" clas="slds-progress-bar__value custom-progress-bar"></lightning-progress-bar>
+            </div>
+
+            <!-- BADGES RESUMEN -->
+            <div class="summary-container">
+                <div class="summary-title-container">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path class="fa-secondary" opacity=".4" fill="#c9563d" d="M96 64l0 288c0 35.3 28.7 64 64 64l224 0c35.3 0 64-28.7 64-64l0-256-64 0c-17.7 0-32-14.3-32-32l0-64L160 0C124.7 0 96 28.7 96 64z"/><path class="fa-primary" fill="#c9563d" d="M352 0l0 64c0 17.7 14.3 32 32 32l64 0L352 0zM48 120c0-13.3-10.7-24-24-24S0 106.7 0 120L0 376c0 75.1 60.9 136 136 136l192 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-192 0c-48.6 0-88-39.4-88-88l0-256z"/></svg>
+                    <h2 class="summary-title">Tus documentos</h2>
+                </div>
+                <div class="summary-badges">
+                    <template if:true={hasPending}>
+                        <span class={pendingBadgeClass} onclick={handleBadgeClick} data-section="pending">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><path fill="#727272" d="M0 32C0 14.3 14.3 0 32 0L64 0 320 0l32 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l0 11c0 42.4-16.9 83.1-46.9 113.1L237.3 256l36 36c-10.7 22.2-16.8 47.1-17.2 73.3l-64-64-67.9 67.9c-18 18-28.1 42.4-28.1 67.9l0 11 179.2 0c13.1 25.6 32.2 47.6 55.6 64L320 512 64 512l-32 0c-17.7 0-32-14.3-32-32s14.3-32 32-32l0-11c0-42.4 16.9-83.1 46.9-113.1L146.7 256 78.9 188.1C48.9 158.1 32 117.4 32 75l0-11C14.3 64 0 49.7 0 32zM96 64l0 11c0 25.5 10.1 49.9 28.1 67.9L192 210.7l67.9-67.9c18-18 28.1-42.4 28.1-67.9l0-11L96 64zM288 368a144 144 0 1 1 288 0 144 144 0 1 1 -288 0zm144-80c-8.8 0-16 7.2-16 16l0 64c0 8.8 7.2 16 16 16l48 0c8.8 0 16-7.2 16-16s-7.2-16-16-16l-32 0 0-48c0-8.8-7.2-16-16-16z"/></svg>
+                            <span class="badge-item-text">Pendiente ({pendingDocuments.length})</span>
+                        </span>
+                    </template>
+                    
+                    <template if:true={hasInValidation}>
+                        <span class={inValidationBadgeClass} onclick={handleBadgeClick} data-section="invalidation">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path class="badge-validating-icon fa-secondary" opacity=".4" fill="#f3bd74" d="M0 208a208 208 0 1 0 416 0A208 208 0 1 0 0 208zm352 0A144 144 0 1 1 64 208a144 144 0 1 1 288 0z"/><path class="badge-validating-icon fa-primary" fill="#f3bd74" d="M330.7 376L457.4 502.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L376 330.7C363.3 348 348 363.3 330.7 376z"/></svg>
+                            <span class="badge-item-text">Validando ({inValidationDocuments.length})</span>
+                        </span>
+                    </template>
+                    
+                    <template if:true={hasValidated}>
+                        <span class={validatedBadgeClass} onclick={handleBadgeClick} data-section="validated">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path class="badge-validated-icon " fill="#5cb85c" d="M438.6 105.4c12.5 12.5 12.5 32.8 0 45.3l-256 256c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L160 338.7 393.4 105.4c12.5-12.5 32.8-12.5 45.3 0z"/></svg>
+                            <span class="badge-item-text">Validado ({validatedDocuments.length})</span>
+                        </span>
+                    </template>
+                    
+                    <template if:true={hasRejected}>
+                        <span class={rejectedBadgeClass} onclick={handleBadgeClick} data-section="rejected">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><path fill="#dd7a73" d="M342.6 150.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L192 210.7 86.6 105.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L146.7 256 41.4 361.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L192 301.3 297.4 406.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L237.3 256 342.6 150.6z"/></svg>
+                            <span class="badge-item-text">Rechazado ({rejectedDocuments.length})</span>
+                        </span>
+                    </template>                
+                </div>
+                <div class="summary-badges-footnote">ⓘ Toca uno de los botones para ver los documentos.</div>
+            </div>
+
+ <!-- ACCORDION DOCUMENTOS -->
+    <div class="documents-container">
+        <lightning-accordion active-section-name={activeSection} allow-multiple-sections-open>
+            <!-- PENDIENTES -->
+            <lightning-accordion-section name="pending" label={pendingLabel}>
+                <template for:each={pendingDocumentsWithKey} for:item="doc">
+                    <c-val-attachment-card key={doc.uniqueKey} document={doc} valid={valoracionId} onrefreshdocuments={cargarDocumentos} documenttype={doc.name}></c-val-attachment-card>
+                </template>
+            </lightning-accordion-section>
+
+            <!-- RECHAZADOS -->
+            <lightning-accordion-section name="rejected" label={rejectedLabel}>
+                <template for:each={rejectedDocumentsWithKey} for:item="doc">
+                    <c-val-attachment-card key={doc.uniqueKey} document={doc} valid={valoracionId} onrefreshdocuments={cargarDocumentos} documenttype={doc.name}></c-val-attachment-card>
+                </template>
+            </lightning-accordion-section>
+
+            <!-- EN VALIDACIÓN -->
+            <lightning-accordion-section name="invalidation" label={inValidationLabel}>
+                <template for:each={inValidationDocumentsWithKey} for:item="doc">
+                    <c-val-attachment-card key={doc.uniqueKey} document={doc} valid={valoracionId} onrefreshdocuments={cargarDocumentos} documenttype={doc.name}></c-val-attachment-card>
+                </template>
+            </lightning-accordion-section>
+
+            <!-- VALIDADOS -->
+            <lightning-accordion-section name="validated" label={validatedLabel}>
+                <template for:each={validatedDocumentsWithKey} for:item="doc">
+                    <c-val-attachment-card key={doc.uniqueKey} document={doc} valid={valoracionId} onrefreshdocuments={cargarDocumentos} documenttype={doc.name}></c-val-attachment-card>
+                </template>
+            </lightning-accordion-section>
+        </lightning-accordion>
+    </div>
+        </template>
+
+        <!-- SECCIÓN DATOS PERSONALES -->
+        <template if:true={showPersonal}>
+            <div class="personal-container"> 
+                <template if:true={dniValidado}>
+                    <div class="personal-data-card">
+                        <h3><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><path class="fa-secondary" opacity=".4" fill="#c9563d" d="M0 96L0 416c0 35.3 28.7 64 64 64l448 0c35.3 0 64-28.7 64-64l0-320c0-35.3-28.7-64-64-64L64 32C28.7 32 0 60.7 0 96zM64 368c0-44.2 35.8-80 80-80l64 0c44.2 0 80 35.8 80 80c0 8.8-7.2 16-16 16L80 384c-8.8 0-16-7.2-16-16zM240 192a64 64 0 1 1 -128 0 64 64 0 1 1 128 0zm112-16c0-8.8 7.2-16 16-16l128 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-128 0c-8.8 0-16-7.2-16-16zm0 64c0-8.8 7.2-16 16-16l128 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-128 0c-8.8 0-16-7.2-16-16zm0 64c0-8.8 7.2-16 16-16l128 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-128 0c-8.8 0-16-7.2-16-16z"/><path class="fa-primary" fill="#c9563d" d="M176 256a64 64 0 1 0 0-128 64 64 0 1 0 0 128zm-32 32c-44.2 0-80 35.8-80 80c0 8.8 7.2 16 16 16l192 0c8.8 0 16-7.2 16-16c0-44.2-35.8-80-80-80l-64 0z"/></svg> Tus datos personales</h3>
+                        <p><strong>Nombre:</strong> {accountData.FirstName}</p>
+                        <p><strong>Apellidos:</strong> {accountData.LastName}</p>
+                        <p><strong>Fecha de nacimiento:</strong> {birthdateFormatted}</p>
+                        <p><strong>DNI:</strong> {accountData.DNI__pc}</p>
+                    </div>
+                </template>
+            
+                <template if:false={dniValidado}>
+                    <div class="personal-message">
+                        <h2>⚠️ Para ver datos personales debes validar primero tu DNI.</h2>
+                    </div>  
+                    <!-- Renderiza el attachment card solo si existe el documento -->
+                    <template for:each={pendingDocuments} for:item="doc">
+                        <template if:true={doc.isDni}>
+                            <c-val-attachment-card
+                                key={doc.id}
+                                document={doc}
+                                valid={valoracionId}
+                                onrefreshdocuments={cargarDocumentos}
+                                documenttype={doc.name}>
+                            </c-val-attachment-card>
+                        </template>
+                    </template>
+                    
+                    <template for:each={inValidationDocuments} for:item="doc">
+                        <template if:true={doc.isDni}>
+                            <c-val-attachment-card
+                                key={doc.id}
+                                document={doc}
+                                valid={valoracionId}
+                                onrefreshdocuments={cargarDocumentos}
+                                documenttype={doc.name}>
+                            </c-val-attachment-card>
+                        </template>
+                    </template>
+            
+                    <template for:each={rejectedDocuments} for:item="doc">
+                        <template if:true={doc.isDni}>
+                            <c-val-attachment-card
+                                key={doc.id}
+                                document={doc}
+                                valid={valoracionId}
+                                onrefreshdocuments={cargarDocumentos}
+                                documenttype={doc.name}>
+                            </c-val-attachment-card>
+                        </template>
+                    </template>
+                </template>
+            </div>
+            <div class="back-button">
+                <button class="section-button" title="Documentos" onclick={handleClickDocuments}>
+                    Volver a tus documentos
+                </button>
+            </div>  
+        </template>
+
+        <!-- SECCIÓN LABORAL -->
+        <template if:true={showLabor}>
+            <c-val-section-labor-data valoracion-id={valoracionId}></c-val-section-labor-data>
+            <div class="back-button">
+                <button class="section-button" title="Documentos" onclick={handleClickDocuments}>
+                    Volver a tus documentos
+                </button>
+            </div>
+        </template>
+
+        <!-- SECCIÓN MÉDICA -->
+        <template if:true={showMedical}>
+            <c-val-section-medical-data valoracion-id={valoracionId}></c-val-section-medical-data>
+            <div class="back-button">
+                <button class="section-button" title="Documentos" onclick={handleClickDocuments}>
+                    Volver a tus documentos
+                </button>
+            </div>
+        </template>
+
+        <!-- SECCIÓN PENSIÓN -->
+        <template if:true={showPension}>
+            <c-val-section-pension valoracion-id={valoracionId}></c-val-section-pension>
+            <div class="back-button">
+                <button class="section-button" title="Documentos" onclick={handleClickDocuments}>
+                    Volver a tus documentos
+                </button>
+            </div>
+        </template>
+
+        <!-- SECCIÓN RESULTADO -->
+        <template if:true={showResult}>
+            <c-val-section-result valoracion-id={valoracionId}></c-val-section-result>
+            <template if:true={advisorFirstName}>
+                <div class="advisor-info">
+                    <h3 class="advisor-signature">Tu asesor/a: {advisorFirstName} {advisorLastName}</h3>
+                </div>
+            </template>
+            <div class="results-contact">
+                <button class="section-button" title="Contactar asesor" onclick={handleCallAdvisor}>
+                    Llamar a mi asesor
+                </button>
+                <button class="section-button" title="Contactar asesor" onclick={handleEmailAdvisor}>
+                    Contactar por email
+                </button>
+            </div>
+        </template>
+    </div>
+    </div>
+    <template if:true={isLoading}>
+    <div class="loading-overlay">
+        <div class="spinner-container">
+            <lightning-spinner alternative-text="Cargando..." size="large"></lightning-spinner>
+        </div>
+    </div>
+    </template>
+</template>

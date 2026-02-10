@@ -1,0 +1,19 @@
+<template>
+    <template if:true={useIframe}>
+        <div class="iframe-container" style="width: 100%; min-height: 800px;"></div>
+    </template>
+
+    <template if:false={useIframe}>
+        <div style="text-align: center; padding: 20px;">
+            <p style="font-size: 20px; font-weight: bold; color: #444;">
+                💳 <strong>¡Estamos redirigiéndote al pago!</strong>
+            </p>
+            <p style="font-size: 16px; color: #666;">
+                Por favor, completa tu pago en la nueva pestaña y vuelve para finalizar. 🚀
+            </p>
+            <p style="font-size: 14px; color: #999; margin-top: 15px;">
+                ¡Gracias por confiar en nosotros! 😊
+            </p>
+        </div>
+    </template>
+</template>

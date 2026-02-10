@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>LaborDismissalPhases__c</fullName>
+    <label>Fases laboral despido</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Conciliación y demanda</fullName>
+                <default>false</default>
+                <label>Conciliación y demanda</label>
+            </value>
+            <value>
+                <fullName>Admisión a trámite</fullName>
+                <default>false</default>
+                <label>Admisión a trámite</label>
+            </value>
+            <value>
+                <fullName>Sentencia</fullName>
+                <default>false</default>
+                <label>Sentencia</label>
+            </value>
+            <value>
+                <fullName>Recurso de suplicación</fullName>
+                <default>false</default>
+                <label>Recurso de suplicación</label>
+            </value>
+            <value>
+                <fullName>Recurso de casación</fullName>
+                <default>false</default>
+                <label>Recurso de casación</label>
+            </value>
+            <value>
+                <fullName>Carta despido</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Carta despido</label>
+            </value>
+            <value>
+                <fullName>Conciliación previa</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Conciliación previa</label>
+            </value>
+            <value>
+                <fullName>Demanda</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Demanda</label>
+            </value>
+            <value>
+                <fullName>Estudio</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Estudio</label>
+            </value>
+            <value>
+                <fullName>Juicio</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Juicio</label>
+            </value>
+            <value>
+                <fullName>Papeleta conciliación</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Papeleta conciliación</label>
+            </value>
+            <value>
+                <fullName>Sentencia final</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Sentencia final</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

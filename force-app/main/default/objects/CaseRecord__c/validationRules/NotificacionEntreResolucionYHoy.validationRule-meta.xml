@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>NotificacionEntreResolucionYHoy</fullName>
+    <active>true</active>
+    <errorConditionFormula>OR(
+TSJNotificationDate__c &lt; TSJSentenceDate__c, 
+TSJNotificationDate__c &gt; TODAY ())</errorConditionFormula>
+    <errorDisplayField>TSJNotificationDate__c</errorDisplayField>
+    <errorMessage>La fecha de notificación ha de ser posterior a la de sentencia y anterior al día de Hoy</errorMessage>
+</ValidationRule>

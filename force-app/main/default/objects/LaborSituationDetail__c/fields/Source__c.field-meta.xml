@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Source__c</fullName>
+    <label>Procedencia</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Inicial, Alta</fullName>
+                <default>false</default>
+                <label>Inicial, Alta</label>
+            </value>
+            <value>
+                <fullName>Alta con denegación IP</fullName>
+                <default>false</default>
+                <label>Alta con denegación IP</label>
+            </value>
+            <value>
+                <fullName>Denegación IP</fullName>
+                <default>false</default>
+                <label>Denegación IP</label>
+            </value>
+            <value>
+                <fullName>Baja médica</fullName>
+                <default>false</default>
+                <label>Baja médica</label>
+            </value>
+            <value>
+                <fullName>Desempleo</fullName>
+                <default>false</default>
+                <label>Desempleo</label>
+            </value>
+            <value>
+                <fullName>Desempleo no contributivo</fullName>
+                <default>false</default>
+                <label>Desempleo no contributivo</label>
+            </value>
+            <value>
+                <fullName>Prórroga efectos IT</fullName>
+                <default>false</default>
+                <label>Prórroga efectos IT</label>
+            </value>
+            <value>
+                <fullName>Pensionista IP</fullName>
+                <default>false</default>
+                <label>Pensionista IP</label>
+            </value>
+            <value>
+                <fullName>Pensionista revisión grado</fullName>
+                <default>false</default>
+                <label>Pensionista revisión grado</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

@@ -1,0 +1,15 @@
+<template>
+    <lightning-card>
+        <lightning-datatable
+            key-field="_key"
+            data={data}
+            columns={columns}
+            oncellchange={handleCellChange}
+            onsave={handleSave}
+            oncancel={handleCancel}
+            hide-checkbox-column
+            is-loading={isLoading}
+        >
+        </lightning-datatable>
+    </lightning-card>
+</template>

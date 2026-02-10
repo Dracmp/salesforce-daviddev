@@ -1,0 +1,104 @@
+.spinner-div{
+    height: 90vh;
+}
+
+.valoration-alert {
+    background: #fff6f6;
+    padding: 4rem;
+    border-radius: .5rem;
+    margin-bottom: 0;
+}
+
+.title-valoration {
+  font-family: 'Quicksand', Arial, sans-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 2rem;
+  margin: 0 auto 2rem;
+}
+
+.content-valoration{
+  font-size: 1.15rem;
+  font-weight: 400;
+  margin-top: 1rem;
+  margin-bottom: 1rem;
+  line-height: 1.5rem;
+  font-family: 'Source Sans 3', Arial, sans-serif;
+}
+
+.results-title {
+    display: flex;
+    margin: 2.5rem auto .5rem;
+    justify-content: center;
+    align-items: center;
+    gap: .5rem;
+}
+
+svg.custom-icon-final {
+    width: 2.5rem;
+    height: 2.5rem;
+}
+
+.results-title .title-highlight {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #383838;
+    margin: .5rem 0;
+    text-align: center;
+}
+
+.results-subtitle {
+    padding: .5rem;
+}
+
+.final-container {
+    padding: 1rem 1rem 2.5rem;
+    background: #ecfcf1;
+    border-radius: 1rem;
+    position: relative;
+}
+
+.final-container::before {
+    content: '\e223';
+    position: absolute;
+    font-family: 'Font Awesome 6 Pro';
+    top: -2rem;
+    left: 0;
+    font-size: 3.5rem;
+    font-weight: 600;
+    color: #58a771;
+}
+
+.results-subtitle .title-highlight {
+    font-size: 1.15rem;
+    font-weight: 500;
+    padding: .5rem 1rem;
+    margin: 0 auto;
+    max-width: 80%;
+    text-align: center;
+    font-family: 'Source Sans 3', Arial, sans-serif;
+}
+
+@media screen and (max-width: 768px) {
+    .final-container::before {
+        top: 0;
+        left: 1rem;
+        font-size: 2.5rem;
+    }
+    .results-title {
+        display: flex;
+        margin: 2.5rem auto .5rem;
+        justify-content: center;
+        align-items: center;
+        gap: .5rem;
+    }
+    .results-subtitle .title-highlight {
+        font-size: 1rem;
+        font-weight: 500;
+        padding: .5rem 1rem;
+        margin: 0 auto;
+        max-width: 100%;
+        text-align: center;
+        font-family: 'Source Sans 3', Arial, sans-serif;
+    }
+}

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<LightningComponentBundle>
+  <apiVersion>52</apiVersion>
+  <isExposed>true</isExposed>
+  <masterLabel>Prueba CA</masterLabel>
+  <targets>
+    <target>lightningCommunity__Page</target>
+  </targets>
+</LightningComponentBundle>

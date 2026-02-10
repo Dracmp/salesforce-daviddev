@@ -1,0 +1,77 @@
+<template>
+    <div class="choice-container" style={computedContainerStyle}>
+        <template if:true={title}>
+            <div class="choice-title">{title}</div>
+        </template>
+
+        <template if:true={subtitle}>
+            <div class="choice-subtitle">{subtitle}</div>
+        </template>
+
+        <div class="choice-grid" style={computedGridWidth}>
+            <template for:each={choices} for:item="choice">
+                <template if:true={choice.visibleIf}>
+                    <div key={choice.value}
+                         class={choice.cssClass}
+                         data-id={choice.value}
+                         onclick={handleChoiceSelection}>
+
+                        <div class={choice.contentClass}>
+                            <!-- Icon + Label group -->
+                            <div class="icon-label-block">
+                                <template if:true={choice.showIcon}>
+                                    <template if:true={choice.iconType}>
+                                        <div class="icon-wrapper">
+                                            <template if:true={choice.isEmoji}>
+                                                <span class="icon-emoji" style={choice.emojiStyle}>{choice.icon}</span>
+                                            </template>
+
+                                            <template if:true={choice.isLightning}>
+                                                <lightning-icon icon-name={choice.icon}
+                                                                size={choice.finalIconSize}
+                                                                alternative-text={choice.label}>
+                                                </lightning-icon>
+                                            </template>
+
+                                            <template if:true={choice.isExternalSvg}>
+                                                <img src={choice.iconUrl}
+                                                     alt={choice.label}
+                                                     class="icon-svg"
+                                                     style={choice.computedStyle}>
+                                            </template>
+                                        </div>
+                                    </template>
+                                </template>
+
+                                <div class="choice-label" style={choice.labelStyle}>{choice.label}</div>
+                            </div>
+
+                            <!-- Description or footnote -->
+                            <template if:true={choice.enabledIf}>
+                                <template if:true={choice.description}>
+                                    <template if:true={choice.forceFootnote}>
+                                        <div class="choice-description">{choice.description}</div>
+                                    </template>
+                                    <template if:false={choice.forceFootnote}>
+                                        <template if:true={choice.isSelected}>
+                                            <div class="choice-description">{choice.description}</div>
+                                        </template>
+                                    </template>
+                                </template>
+                            </template>
+
+
+                            <template if:false={choice.enabledIf}>
+                                <div class="disabled-message">{choice.disabledMessage}</div>
+                            </template>
+                        </div>
+                    </div>
+                </template>
+            </template>
+        </div>
+
+        <template if:true={footnote}>
+            <div class="choice-footnote">{footnote}</div>
+        </template>
+    </div>
+</template>

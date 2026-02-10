@@ -1,0 +1,312 @@
+<!-- sldsValidatorIgnore -->
+<template>
+    <article class="slds-card salarios">
+        <div class="slds-card__body slds-card__body_inner ca-fixed-height">
+            <template if:true={isPantallaA}>
+                <div class="ca-question-container">
+                    <h2 class="slds-text-heading_small">¿Cuál fue tu salario base <strong>el mes anterior del accidente</strong>?</h2>
+                    <lightning-input
+                        type="number"
+                        formatter="currency"
+                        step="0"
+                        variant="label-hidden"
+                        data-name="lastSalaryAccident"
+                        max-length="6"
+                        message-when-too-long="Valor fuera de rango."
+                        min="0"
+                        message-when-range-underflow="Debes introducir valores positivos."
+                        onchange={handleChange}
+                        value={interview.UltimoSalarioBaseAccidente__c}
+                    ></lightning-input>
+                </div>
+            </template>
+            <template if:true={isPantallaB}>
+                <div class="ca-question-container">
+                    <h2 class="slds-text-heading_small">
+                        Ahora escoge, dentro de los 7 años previos al accidente,
+                        <strong>los 2 años consecutivos (seguidos) en los que cobraste más</strong>. Y, aproximadamente, indica la cifra que
+                        percibiste en total durante dicho periodo. <strong>Ejemplo:</strong> 24.000 € en 2019 y 30.000 € en 2020. Total=
+                        54.000 €
+                    </h2>
+                    <lightning-input
+                        type="number"
+                        formatter="currency"
+                        step="0"
+                        variant="label-hidden"
+                        data-name="bestContinuesSalary"
+                        min="0"
+                        message-when-range-underflow="Debes introducir valores positivos."
+                        onchange={handleChange}
+                        value={interview.MejorSalarioSeguido__c}
+                        max-length="6"
+                    ></lightning-input>
+                </div>
+            </template>
+            <template if:true={isPantallaC}>
+                <div class="ca-question-container">
+                    <h2 class="slds-text-heading_small">¿Cuántos años has cotizado <strong>toda tu vida laboral</strong>?</h2>
+                    <lightning-input
+                        type="number"
+                        variant="label-hidden"
+                        data-name="workingYears"
+                        value={interview.AnyosCotizados__c}
+                        step="0"
+                        onchange={handleChange}
+                        min="0"
+                        message-when-range-underflow="Debes introducir valores positivos."
+                        max={maxContributionYears}
+                        message-when-range-overflow={messageWhenRangeOverflowWorkingYears}
+                        max-length="2"
+                    ></lightning-input>
+                </div>
+                <template if:true={showWorkingYearsLastTenYears}>
+                    <div class="ca-question-container">
+                        <h2 class="slds-text-heading_small">¿Y cuántos años has cotizado <strong>en los últimos 10 años</strong>?</h2>
+                        <lightning-input
+                            type="number"
+                            variant="label-hidden"
+                            value={interview.AnyosCotizadosUltimosDiez__c}
+                            data-name="workingYearsLastTenYears"
+                            step="0"
+                            onchange={handleChange}
+                            min="0"
+                            message-when-range-underflow="Debes introducir valores positivos."
+                            max={maxWorkingYearsLastTenYears}
+                            message-when-range-overflow={messageWhenRangeOverflowWorkingYearsLastTenYears}
+                            max-length="2"
+                        ></lightning-input>
+                    </div>
+                </template>
+                <template if:true={showSalaryTable}>
+                    <div class="ca-question-container">
+                        <h2 class="slds-text-heading_small">
+                            En los últimos {carenciaGenericaTecho} años, ¿has cobrado aproximadamente <strong>lo mismo</strong> cada mes?
+                        </h2>
+                        <fieldset class="slds-form-element slds-align_absolute-center">
+                            <div class="slds-form-element__control">
+                                <div class="slds-visual-picker slds-visual-picker_vertical">
+                                    <input
+                                        type="radio"
+                                        id="yesSalary"
+                                        value="yesSalary"
+                                        name="example-unique-name-35"
+                                        onclick={handleSelection}
+                                    />
+                                    <label for="yesSalary">
+                                        <span class="slds-visual-picker__figure slds-visual-picker__text slds-align_absolute-center">
+                                            <span>
+                                                <span class="slds-text-heading_small">Si</span>
+                                            </span>
+                                        </span>
+                                        <span class="slds-icon_container slds-visual-picker__text-check">
+                                            <svg class="slds-icon slds-icon-text-check slds-icon_x-small" aria-hidden="true">
+                                                <use xlink:href="/_slds/icons/utility-sprite/svg/symbols.svg#check"></use>
+                                            </svg>
+                                        </span>
+                                    </label>
+                                </div>
+                                <div class="slds-visual-picker slds-visual-picker_vertical">
+                                    <input
+                                        type="radio"
+                                        id="noSalary"
+                                        value="noSalary"
+                                        name="example-unique-name-35"
+                                        onclick={handleSelection}
+                                    />
+                                    <label for="noSalary">
+                                        <span class="slds-visual-picker__figure slds-visual-picker__text slds-align_absolute-center">
+                                            <span>
+                                                <span class="slds-text-heading_small">No</span>
+                                            </span>
+                                        </span>
+                                        <span class="slds-icon_container slds-visual-picker__text-check">
+                                            <svg class="slds-icon slds-icon-text-check slds-icon_x-small" aria-hidden="true">
+                                                <use xlink:href="/_slds/icons/utility-sprite/svg/symbols.svg#check"></use>
+                                            </svg>
+                                        </span>
+                                    </label>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
+                    <div class="ca-question-container slds-hide" data-name="salary">
+                        <h2 class="slds-text-heading_small">Indica tu salario bruto anual <strong>del último año</strong>.</h2>
+                        <lightning-input
+                            type="number"
+                            formatter="currency"
+                            step="0"
+                            variant="label-hidden"
+                            data-name="lastYearSalary"
+                            min="16540"
+                            message-when-range-underflow="El salario introducido debe ser anual y superior al SMI para 2025 que es de 16540"
+                            onchange={handleChange}
+                            value={interview.SalarioBrutoUtimoAnyo__c}
+                            max-length="6"
+                        ></lightning-input>
+                    </div>
+                    <div class="ca-question-container slds-hide" data-name="salary">
+                        <h2 class="slds-text-heading_small">Indica, <strong>junto a cada año</strong>, el salario bruto que percibiste.</h2>
+                        <lightning-layout multiple-rows>
+                            <template for:each={table} for:item="row" for:index="i">
+                                <lightning-layout-item size="6" key={row.year} class="slds-p-around_x-small">
+                                    <lightning-formatted-text
+                                        label="Año"
+                                        value={row.year}
+                                        data-index={i}
+                                        data-name="year"
+                                    ></lightning-formatted-text>
+                                </lightning-layout-item>
+                                <lightning-layout-item size="6" key={row.year} class="slds-p-around_x-small">
+                                    <lightning-input
+                                        type="number"
+                                        formatter="currency"
+                                        step="0"
+                                        variant="label-inline"
+                                        label="Salario"
+                                        min="0"
+                                        message-when-range-underflow="Debes introducir valores positivos."
+                                        onchange={handleChange}
+                                        value={row.salary}
+                                        data-index={i}
+                                        data-name="salary"
+                                        max-length="6"
+                                    >
+                                    </lightning-input>
+                                </lightning-layout-item>
+                            </template>
+                        </lightning-layout>
+                    </div>
+                </template>
+            </template>
+            <template if:true={isPantallaD}>
+                <div class="ca-question-container">
+                    <h2 class="slds-text-heading_small">
+                        ¿Cuál es el <strong>importe mensual</strong> de la pensión que cobras actualmente?
+                    </h2>
+                    <lightning-input
+                        type="number"
+                        formatter="currency"
+                        step="0"
+                        variant="label-hidden"
+                        data-name="currentPensionAmount"
+                        min="0"
+                        message-when-range-underflow="Debes introducir valores positivos."
+                        onchange={handleChange}
+                        value={interview.ImportePensionReconocido__c}
+                        max-length="6"
+                    ></lightning-input>
+                </div>
+                <div class="ca-question-container">
+                    <h2 class="slds-text-heading_small">
+                        ¿Qué <strong>grado de incapacidad</strong> tienes reconocido <strong>en este momento</strong>?
+                    </h2>
+                    <p>
+                        Si tienes una incapacidad permanente total, has de saber que con una incapacidad absoluta percibirás una pensión
+                        del&nbsp;
+                        <strong>100%</strong> de tu base reguladora. Y con una gran invalidez, a ese 100% se sumará un complemento económico
+                        que, como mínimo, será del 45% de tu base.
+                    </p>
+                    <template if:true={isPantallaDA}>
+                        <p>
+                            Te recordamos que, en caso de que cambie tu grado de incapacidad tras una revisión,&nbsp;
+                            <strong>tu base reguladora seguirá siendo la misma</strong> que la anterior -la que tienes calculada ahora-.
+                            Solo hay una&nbsp; <strong>excepción</strong>: cuando hayas trabajado después de conseguir la incapacidad, en un
+                            empleo compatible. Si ese es tu caso, para que podamos continuar con el cálculo de tu pensión, sería necesario
+                            que contactes con nosotros para que realicemos <strong>un estudio personalizado y gratuito</strong> de tu caso.
+                        </p>
+                    </template>
+                    <template if:true={isPantallaDB}>
+                        <p>
+                            Solo hay una <strong>excepción</strong>: cuando hayas trabajado después de conseguir la incapacidad, en un
+                            empleo compatible. Si ese es tu caso, para que podamos continuar con el cálculo de tu pensión, te recomendamos
+                            que te informes de nuestro servicio de <strong>Campmany Premium</strong>, donde además podrás tener el
+                            asesoramiento continuado de uno de nuestros abogados.
+                        </p>
+                    </template>
+                    <fieldset class="slds-form-element slds-align_absolute-center">
+                        <div class="slds-form-element__control">
+                            <div class="slds-visual-picker slds-visual-picker_vertical">
+                                <input
+                                    type="radio"
+                                    id="totalReconocidoMontse"
+                                    value="totalReconocidoMontse"
+                                    name="example-unique-name-35"
+                                    onclick={handleSelection}
+                                />
+                                <label for="totalReconocidoMontse">
+                                    <span class="slds-visual-picker__figure slds-visual-picker__text slds-align_absolute-center">
+                                        <span>
+                                            <span class="slds-text-heading_small">Total</span>
+                                        </span>
+                                    </span>
+                                    <span class="slds-icon_container slds-visual-picker__text-check">
+                                        <svg class="slds-icon slds-icon-text-check slds-icon_x-small" aria-hidden="true">
+                                            <use xlink:href="/_slds/icons/utility-sprite/svg/symbols.svg#check"></use>
+                                        </svg>
+                                    </span>
+                                </label>
+                            </div>
+                            <div class="slds-visual-picker slds-visual-picker_vertical">
+                                <input
+                                    type="radio"
+                                    id="totalCualificadaReconocidoMontse"
+                                    value="totalCualificadaReconocidoMontse"
+                                    name="example-unique-name-35"
+                                    onclick={handleSelection}
+                                />
+                                <label for="totalCualificadaReconocidoMontse">
+                                    <span class="slds-visual-picker__figure slds-visual-picker__text slds-align_absolute-center">
+                                        <span>
+                                            <span class="slds-text-heading_small">Total Cualificada</span>
+                                        </span>
+                                    </span>
+                                    <span class="slds-icon_container slds-visual-picker__text-check">
+                                        <svg class="slds-icon slds-icon-text-check slds-icon_x-small" aria-hidden="true">
+                                            <use xlink:href="/_slds/icons/utility-sprite/svg/symbols.svg#check"></use>
+                                        </svg>
+                                    </span>
+                                </label>
+                            </div>
+                            <div class="slds-visual-picker slds-visual-picker_vertical">
+                                <input
+                                    type="radio"
+                                    id="absolutaReconocidoMontse"
+                                    value="absolutaReconocidoMontse"
+                                    name="example-unique-name-35"
+                                    onclick={handleSelection}
+                                />
+                                <label for="absolutaReconocidoMontse">
+                                    <span class="slds-visual-picker__figure slds-visual-picker__text slds-align_absolute-center">
+                                        <span>
+                                            <span class="slds-text-heading_small">Absoluta</span>
+                                        </span>
+                                    </span>
+                                    <span class="slds-icon_container slds-visual-picker__text-check">
+                                        <svg class="slds-icon slds-icon-text-check slds-icon_x-small" aria-hidden="true">
+                                            <use xlink:href="/_slds/icons/utility-sprite/svg/symbols.svg#check"></use>
+                                        </svg>
+                                    </span>
+                                </label>
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+            </template>
+        </div>
+        <footer class="slds-card__footer">
+            <div class="slds-clearfix">
+                <div class="slds-float_left">
+                    <button class="slds-button slds-button_outline-brand" onclick={handleClick} name="back">Volver</button>
+                </div>
+                <div class="slds-float_right">
+                    <template if:true={preventNext}>
+                        <button class="slds-button slds-button_brand" onclick={handleClick} name="next" disabled>Siguiente</button>
+                    </template>
+                    <template if:false={preventNext}>
+                        <button class="slds-button slds-button_brand" onclick={handleClick} name="next">Siguiente</button>
+                    </template>
+                </div>
+            </div>
+        </footer>
+    </article>
+</template>

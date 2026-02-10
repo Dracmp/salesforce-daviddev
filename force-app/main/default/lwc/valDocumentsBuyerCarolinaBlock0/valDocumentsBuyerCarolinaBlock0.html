@@ -1,0 +1,59 @@
+<template>
+    <article if:true={showSpinner} class="slds-card" style="background-color: #fafafa; box-shadow: none; margin-bottom: 10px;">
+        <div class="exampleHolder">
+            <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+        </div>
+    </article>
+    <template if:false={showSpinner}>
+        <!-- TU VALORACION SCREEN -->
+        <template if:true={yourValorationVisible}>
+            <c-val-valoration-card if:true={yourValorationAnswers} warning showbutton body={LABELS.YourValorationAnswersBody} onpendingclick={travelToPendingCard}></c-val-valoration-card>
+
+            <c-val-valoration-card if:true={yourValorationPending} warning showbutton onpendingclick={travelToPendingCard} body={LABELS.YourValorationPendingBody}></c-val-valoration-card>
+
+            <c-val-valoration-card if:true={yourValorationInValidation} warning body={LABELS.YourValorationInValidationBody}></c-val-valoration-card>
+
+            <c-val-valoration-card if:true={yourValorationError} error showbutton onerrorclick={travelToErrorCard} body={LABELS.YourValorationErrorBody}></c-val-valoration-card>
+        </template>
+
+        <!-- TU VALORACION DEFAULT SCREEN -->
+        <template if:false={yourValorationVisible}>
+            <c-val-valoration-card defaultvaloration></c-val-valoration-card>
+        </template>
+
+        <!-- FECHA DE NOTIFICACION SCREEN -->
+        <template if:true={showNotificationDate}>
+            <c-val-attachment-field class="notificationDateArticle" recordid={valid} value={notifcationDate} type="date" field="NotificationDate__c" title={LABELS.NotificationDateTitle} body={LABELS.NotificationDateBody}
+                bodystrong={LABELS.NotificationDateBodyStrong} bodyafterstrong={LABELS.NotificationDateBodyAfterStrong} onreturn={handleReturn}>
+            </c-val-attachment-field>
+        </template>
+        <template if:false={showNotificationDate}>
+            <article class="slds-card slds-is-relative articleCard" style="background-color: #fafafa; box-shadow: none; margin-bottom: 10px;">
+                <div class="slds-card__body slds-card__body_inner ca-fixed-height" style="margin-left: auto; margin-right: auto;">
+                    <div class="ca-question-container mobileTextCenter" if:false={fileAttached} style="padding: 0px 10px;">
+                        <h2 style="font-family: 'Quicksand', Arial, sans-serif; font-weight: bold;">{LABELS.NotificationEnteredTitle}</h2>
+                        <h4 style="font-family: 'Source Sans 3', Arial, sans-serif; color: #383838; font-size: 18px; margin-top: 20px; margin-top: 15px; margin-bottom: 15px;" >{LABELS.NotificationDateSentBody}<strong>{LABELS.NotificationDateSentStrong}</strong>{LABELS.NotificationDateSentAfterStrong}<span style="font-weight: bold; color: #c9563d;">{notificationDateValue}</span></h4>
+                        <!-- <h4 style="font-family: 'Quicksand', Arial, sans-serif; font-size: 14px; margin-top: 20px;">{notificationDateValue}</h4> -->
+                    </div>
+                </div>
+            </article>
+        </template>
+
+        <!-- POR DEFINIR CAMPO -->
+        <!-- FECHA DE TRIBUNAL MÉDICO SCREEN -->
+         <template if:true={showMedicalTribunalDate}>
+            <c-val-attachment-field class="medicalTribunalDateArticle" recordid={inssResolutionId} type="date" field="MedicalCommittee__c" title={LABELS.MedicalTribunalTitle} body={LABELS.MedicalTribunalBody}
+                bodystrong={LABELS.MedicalTribunalBodyStrong} bodyafterstrong={LABELS.MedicalTribunalBodyAfterStrong} onreturn={handleReturn}>
+            </c-val-attachment-field>
+        </template>
+
+        <!-- ATTACHMENTS CARDS -->
+        <template for:each={attachmentCardsData} for:item="doc">
+            <c-val-attachment-card if:true={doc.visible} key={doc.name} class={doc.article} document={doc} valid={valid} documenttype={doc.name}
+                title={doc.title} titleerror={doc.titleError} subtitle={doc.subtitle} body={doc.body}
+                bodystrong={doc.bodyStrong} strongbodyerror={doc.bodyStrongError} otherregimes={doc.otherRegimes} 
+                otherregimesvalue={doc.otherRegimesValue} multiple={doc.multiple} oncheckchanged={handleOtherRegimesChanged}>
+            </c-val-attachment-card>
+        </template>
+    </template>
+</template>

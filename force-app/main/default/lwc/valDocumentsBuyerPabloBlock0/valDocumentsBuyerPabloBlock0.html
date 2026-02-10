@@ -1,0 +1,29 @@
+<template>
+    <article if:true={showSpinner} class="slds-card" style="background-color: #fafafa; box-shadow: none; margin-bottom: 10px;">
+        <div class="exampleHolder">
+            <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+        </div>
+    </article>
+    <template if:false={showSpinner}>
+        <!-- TU VALORACION SCREEN -->
+        <template if:true={yourValorationVisible}>
+            <c-val-valoration-card if:true={yourValorationPending} warning showbutton onpendingclick={travelToPendingCard} body={LABELS.YourValorationPendingBody}></c-val-valoration-card>
+            <c-val-valoration-card if:true={yourValorationInValidation} warning body={LABELS.YourValorationInValidationBody}></c-val-valoration-card>
+            <c-val-valoration-card if:true={yourValorationError} error showbutton onerrorclick={travelToErrorCard} body={LABELS.YourValorationErrorBody}></c-val-valoration-card>
+        </template>
+
+        <!-- TU VALORACION DEFAULT SCREEN -->
+        <template if:false={yourValorationVisible}>
+            <c-val-valoration-card defaultvaloration></c-val-valoration-card>
+        </template>
+
+        <!-- ATTACHMENTS CARDS -->
+        <template for:each={attachmentCardsData} for:item="doc">
+            <c-val-attachment-card key={doc.name} class={doc.article} document={doc} valid={valid} documenttype={doc.name}
+                title={doc.title} titleerror={doc.titleError} subtitle={doc.subtitle} body={doc.body}
+                bodystrong={doc.bodyStrong} strongbodyerror={doc.bodyStrongError} otherregimes={doc.otherRegimes} 
+                otherregimesvalue={doc.otherRegimesValue} multiple={doc.multiple} oncheckchanged={handleOtherRegimesChanged}>
+            </c-val-attachment-card>
+        </template>
+    </template>
+</template>

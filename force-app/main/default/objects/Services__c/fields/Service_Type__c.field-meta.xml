@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Service_Type__c</fullName>
+    <label>Tipo de servicio</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <controllingField>Proceso_ventas__c</controllingField>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>IP</fullName>
+                <default>false</default>
+                <label>IP</label>
+            </value>
+            <value>
+                <fullName>IT - Alta médica</fullName>
+                <default>false</default>
+                <label>IT - Alta médica</label>
+            </value>
+            <value>
+                <fullName>Discapacidad</fullName>
+                <default>false</default>
+                <label>Discapacidad</label>
+            </value>
+            <value>
+                <fullName>Seguro de vida</fullName>
+                <default>false</default>
+                <label>Seguro de vida</label>
+            </value>
+            <value>
+                <fullName>Despido</fullName>
+                <default>false</default>
+                <label>Despido</label>
+            </value>
+            <value>
+                <fullName>Reclamación laboral</fullName>
+                <default>false</default>
+                <label>Reclamación laboral</label>
+            </value>
+            <value>
+                <fullName>Otros</fullName>
+                <default>false</default>
+                <label>Otros</label>
+            </value>
+            <value>
+                <fullName>Compatibilidad IP - trabajo</fullName>
+                <default>false</default>
+                <label>Compatibilidad IP - trabajo</label>
+            </value>
+            <value>
+                <fullName>Presentación formulario IP oficio INSS 18 meses</fullName>
+                <default>false</default>
+                <label>Presentación formulario IP oficio INSS 18 meses</label>
+            </value>
+            <value>
+                <fullName>Revisión grado oficio INSS</fullName>
+                <default>false</default>
+                <label>Revisión grado oficio INSS</label>
+            </value>
+            <value>
+                <fullName>Complemento paternidad</fullName>
+                <default>false</default>
+                <label>Complemento paternidad</label>
+            </value>
+            <value>
+                <fullName>CP</fullName>
+                <default>false</default>
+                <label>CP</label>
+            </value>
+            <value>
+                <fullName>Jubilación</fullName>
+                <default>false</default>
+                <label>Jubilación</label>
+            </value>
+        </valueSetDefinition>
+        <valueSettings>
+            <controllingFieldValue>Valoración</controllingFieldValue>
+            <valueName>IP</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Valoración</controllingFieldValue>
+            <valueName>IT - Alta médica</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Valoración</controllingFieldValue>
+            <valueName>Discapacidad</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Valoración</controllingFieldValue>
+            <valueName>Seguro de vida</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Valoración</controllingFieldValue>
+            <valueName>Despido</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Valoración</controllingFieldValue>
+            <valueName>Reclamación laboral</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Valoración</controllingFieldValue>
+            <controllingFieldValue>Contratación online</controllingFieldValue>
+            <valueName>Otros</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Valoración</controllingFieldValue>
+            <valueName>Complemento paternidad</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Contratación online</controllingFieldValue>
+            <valueName>Compatibilidad IP - trabajo</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Contratación online</controllingFieldValue>
+            <valueName>Presentación formulario IP oficio INSS 18 meses</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Contratación online</controllingFieldValue>
+            <valueName>Revisión grado oficio INSS</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Contratación online</controllingFieldValue>
+            <valueName>CP</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Contratación online</controllingFieldValue>
+            <valueName>Jubilación</valueName>
+        </valueSettings>
+    </valueSet>
+</CustomField>

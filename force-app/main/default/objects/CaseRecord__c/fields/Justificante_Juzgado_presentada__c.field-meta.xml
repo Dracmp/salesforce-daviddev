@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Justificante_Juzgado_presentada__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>For google cloud</description>
+    <label>Justificante Juzgado presentada</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

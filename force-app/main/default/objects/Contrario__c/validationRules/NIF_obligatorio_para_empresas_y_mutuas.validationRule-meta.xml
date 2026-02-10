@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>NIF_obligatorio_para_empresas_y_mutuas</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+ISPICKVAL(ContraryType__c, &quot;Mutua&quot;),
+ISPICKVAL(ContraryType__c, &quot;Empresa&quot;),
+OR(
+ISBLANK (NIF__c)
+)
+)</errorConditionFormula>
+    <errorDisplayField>NIF__c</errorDisplayField>
+    <errorMessage>Obligatorio si es una empresa o una mutua</errorMessage>
+</ValidationRule>

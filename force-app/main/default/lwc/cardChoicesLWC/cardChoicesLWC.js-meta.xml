@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>63.0</apiVersion>
+    <isExposed>true</isExposed>
+    <targets>
+        <target>lightning__FlowScreen</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightning__FlowScreen">
+            <!-- Diseño -->
+            <property name="topMargin" type="String" label="1. Diseño: Margen superior" role="inputOnly"/>
+            <property name="bottomMargin" type="String" label="2. Diseño: Margen inferior" role="inputOnly"/>
+            <property name="footnote" type="String" label="3. Diseño: Nota al pie" role="inputOnly"/>
+            <property name="maxCardsPerRow" type="Integer" label="4. Diseño: Máximo de tarjetas por fila" role="inputOnly"/>
+
+            <!-- Contenido -->
+            <property name="title" type="String" label="5. Contenido: Título" role="inputOnly"/>
+            <property name="subtitle" type="String" label="6. Contenido: Subtítulo" role="inputOnly"/>
+
+            <!-- Datos -->
+            <property name="choices" type="String" label="7. Datos: Opciones (JSON)" role="inputOnly"/>
+            <property name="selectedValue" type="String" label="8. Datos: Valor seleccionado" role="outputOnly"/>
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

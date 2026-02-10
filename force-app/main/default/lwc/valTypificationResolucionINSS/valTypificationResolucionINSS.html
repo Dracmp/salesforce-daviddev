@@ -1,0 +1,31 @@
+<template>
+      <lightning-record-edit-form object-api-name="DocumentTypification__c" record-id={documentTypificationId}>
+          <lightning-input-field data-name="DocumentDate__c" class="ob-input" name="DocumentDate__c" 
+              required="true" field-name="DocumentDate__c">
+          </lightning-input-field>
+
+          <lightning-input-field data-name="EndDate__c" class="ob-input" name="EndDate__c" 
+              required="false" field-name="EndDate__c" value={doc.endDate}>
+          </lightning-input-field>
+
+          <lightning-input-field data-name="Organ__c" class="ob-input" name="Organ__c" required="true"
+              field-name="Organ__c">
+          </lightning-input-field>
+
+          <lightning-input-field data-name="INSSResolutionType__c" class="ob-input" name="INSSResolutionType__c" required="true"
+              field-name="INSSResolutionType__c">
+          </lightning-input-field>
+      </lightning-record-edit-form>
+
+      <lightning-record-edit-form object-api-name="INSSResolution__c">
+          <lightning-input-field data-name="NotificationDate__c" class="ob-input" name="NotificationDate__c" required="false" value={doc.notificationDate}
+              field-name="NotificationDate__c" onchange={handleNotificationDateChange}>
+          </lightning-input-field>
+      </lightning-record-edit-form>
+
+      <template if:true={showSpinner}>
+          <div class="spinner">
+              <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+          </div>
+      </template>
+  </template>

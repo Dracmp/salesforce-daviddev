@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>CivilResultSentence__c</fullName>
+    <description>Resultado sentencia civil</description>
+    <label>Resultado sentencia</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Estimatoria con costas</fullName>
+                <default>false</default>
+                <label>Estimatoria con costas</label>
+            </value>
+            <value>
+                <fullName>Estimatoria sin costas</fullName>
+                <default>false</default>
+                <label>Estimatoria sin costas</label>
+            </value>
+            <value>
+                <fullName>Estimatoria parcial</fullName>
+                <default>false</default>
+                <label>Estimatoria parcial</label>
+            </value>
+            <value>
+                <fullName>Desestimatoria con costas</fullName>
+                <default>false</default>
+                <label>Desestimatoria con costas</label>
+            </value>
+            <value>
+                <fullName>Desestimatoria sin costas</fullName>
+                <default>false</default>
+                <label>Desestimatoria sin costas</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

@@ -1,0 +1,393 @@
+<template>
+    <template if:true={showDatosIniciales}>
+        <div class="custom-card-body custom-card-body-inner ca-fixed-height personal-first-container">
+            <div class="ca-question-container personal-second-container">
+                <h2 class="custom-text-heading-small title-birth">¿Cuál es tu fecha de <strong>nacimiento</strong>?</h2>
+                <lightning-input
+                    data-name="birthdate"
+                    type="date"
+                    value={form.FechaNacimiento}
+                    variant="label-hidden"
+                    onchange={handleChange}
+                    max={maxBirthdate}
+                    min={minBirthdate}
+                    message-when-range-overflow="Debes tener al menos 16 años para continuar"
+                    placeholder="Por ejemplo: 10/10/1980"
+                ></lightning-input>
+                <template if:true={showAge}>
+                    <div class="custom-notify custom-margin-vertical-medium alert" role="alert">
+                        <span class="custom-assistive-text span-info">info</span>
+                        <span
+                            class="custom-icon-container custom-icon-utility-user custom-margin-right-x-small span-info-icon"
+                            title="Description of icon when needed">
+                        </span>
+                        <h2 class="title-info">👤 Actualmente tienes {age} años</h2>
+                    </div>
+                </template>
+            </div>
+            <div class="ca-question-container province">
+                <h2 class="custom-text-heading-small title-province">¿En qué <strong>provincia</strong> resides?</h2>
+                <lightning-combobox
+                    data-name="province"
+                    value={form.Provincia}
+                    variant="label-hidden"
+                    options={provinces}
+                    onchange={handleChange}
+                    placeholder="Seleccione una provincia"
+                ></lightning-combobox>
+            </div>
+        </div>          
+    </template>
+    <template if:true={showDatosPersonales}>
+        <div class="custom-card-body custom-card-body-inner ca-fixed-height personal-name">                
+            <div class="ca-question-container personal-name-container">
+                <h2 class="custom-text-heading-small extend-font-h2 personal-name-title">
+                    <span class="personal-name-span">
+                        <svg class="custom-icon-personal" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path opacity=".4" fill="#d98673" d="M48.1 546.3C48.1 447.8 127.9 368 226.4 368L285.8 368C321.7 368 355.2 378.6 383.2 396.9L315.9 464.2C300.3 479.8 289.6 499.7 285.3 521.4L274.3 576L77.8 576C61.4 576 48.1 562.7 48.1 546.3zM376.1 192C376.1 258.3 322.4 312 256.1 312C189.8 312 136.1 258.3 136.1 192C136.1 125.7 189.8 72 256.1 72C322.4 72 376.1 125.7 376.1 192z"/><path fill="#d98673" d="M320.4 590.5L332.3 530.9C334.8 518.5 340.9 507.1 349.8 498.2L468.7 379.3L548.7 459.3L429.8 578.2C420.9 587.1 409.5 593.2 397.1 595.7L337.5 607.6C336.6 607.8 335.6 607.9 334.6 607.9C326.6 607.9 320 601.4 320 593.3C320 592.3 320.1 591.4 320.3 590.4zM571.4 436.7L491.4 356.7L520.2 327.9C542.3 305.8 578.1 305.8 600.2 327.9C622.3 350 622.3 385.8 600.2 407.9L571.4 436.7z"/></svg>
+                    </span>
+                    ¿Cuál es tu <strong>nombre completo</strong>?
+                </h2>
+                <lightning-input type="text" class="extend-name-right" variant="label-hidden" data-name="firstName"
+                    value={form.Nombre} onchange={handleChange} placeholder="Tu nombre"></lightning-input>
+                <lightning-input type="text" class="extend-name" variant="label-hidden" data-name="lastName"
+                value={form.Apellidos} onchange={handleChange} placeholder="Tus apellidos"></lightning-input>
+            </div>              
+            <div class="ca-question-container personal-email">
+                <h2 class="custom-text-heading-small extend-font-h2 personal-email-title">
+                    <span class="personal-email-span">
+                        <svg class="custom-icon-personal" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path opacity=".4" fill="#d98673" d="M64 176C64 191.1 71.1 205.3 83.2 214.4L291.2 370.4C308.3 383.2 331.7 383.2 348.8 370.4L556.8 214.4C568.9 205.3 576 191.1 576 176L576 448C576 483.3 547.3 512 512 512L128 512C92.7 512 64 483.3 64 448L64 176z"></path><path fill="#d98673" d="M112 128C85.5 128 64 149.5 64 176C64 191.1 71.1 205.3 83.2 214.4L291.2 370.4C308.3 383.2 331.7 383.2 348.8 370.4L556.8 214.4C568.9 205.3 576 191.1 576 176C576 149.5 554.5 128 528 128L112 128z"></path></svg>                    
+                    </span>
+                    ¿Cuál es tu <strong>correo electrónico?</strong>
+                </h2>
+                <lightning-input class="hide-error-message" type="email" variant="label-hidden" data-name="email" value={form.Email} onblur={handleEmail} placeholder="Introduce aquí tu correo electrónico"></lightning-input>
+            </div>
+
+            <template if:true={showWrongEmail}>
+                <div class="custom-notify custom-notify-alert custom-margin-vertical-medium alert" role="alert"
+                    data-name="wrongEmail">
+                    <span class="custom-assistive-text span-info">info</span>
+                    <h2 class="title-info">⚠️ Parece que este email no es válido, inténtalo de nuevo.</h2>
+                </div>
+            </template>
+
+            <div class="ca-question-container personal-telf">
+                <h2 class="custom-text-heading-small extend-font-h2 personal-telf-title">
+                    <span class="personal-telf-span">
+                        <svg class="custom-icon-personal" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path opacity=".4" fill="#d98673" d="M66.8 223.4C103.9 398.4 241.6 536.1 416.6 573.2C492.9 589.4 555.4 534.1 573 469.5L574.5 464C579.9 444.3 569.8 423.7 551 415.9L453.7 375.4C437.2 368.5 418.1 373.3 406.7 387.2L368.1 434.4C297.9 399.4 241.3 341 208.8 269.3L253 233.3C266.9 222 271.6 202.9 264.8 186.3L224.2 89C216.3 70.1 195.7 60.1 176.1 65.4L170.6 66.9C105.9 84.6 50.7 147.1 66.8 223.4z"></path><path fill="#d98673" d="M569 71C578.4 80.4 578.4 95.6 569 104.9L466 207.9L520.1 207.9C533.4 207.9 544.1 218.6 544.1 231.9C544.1 245.2 533.4 255.9 520.1 255.9L408.1 255.9C394.8 255.9 384.1 245.2 384.1 231.9L384.1 119.9C384.1 106.6 394.8 95.9 408.1 95.9C421.4 95.9 432.1 106.6 432.1 119.9L432.1 174L535.1 71C544.5 61.6 559.7 61.6 569 71z"></path></svg>
+                    </span>
+                    ¿Cuál es tu <strong>número de teléfono</strong>?
+                </h2>
+                <lightning-input class="hide-error-message" type="text" variant="label-hidden" data-name="phone"
+                    value={form.Phone} onblur={handlePhone} placeholder="Introduce aquí tu número de teléfono"></lightning-input>
+                
+                <template if:true={showWrongPhone}>
+                    <div class="custom-notify custom-notify-alert custom-margin-vertical-medium alert" role="alert"
+                        data-name="wrongPhone">
+                        <span class="custom-assistive-text span-info">info</span>
+                        <h2 class="title-info">⚠️ Parece que este teléfono no es válido, inténtalo con otro valor.</h2>
+                    </div>
+                </template>            
+            </div>
+        </div>     
+        <div class="ca-question-container private">
+            <span class="private-span">
+                <span class="private-span-two">
+                        <svg class="custom-icon-personal" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path opacity=".4" fill="#e1c047" d="M80 204C80.5 303.2 121.3 484.7 293.6 567.2C310.3 575.2 329.7 575.2 346.4 567.2C518.8 484.7 559.5 303.2 560 204C560.1 177.8 543.7 156.1 521.7 146.8L332.5 66.5C328.5 65.1 324.3 64 320 64C315.7 64 311.6 65.1 307.5 66.5L118.3 146.8C96.3 156.1 79.9 177.8 80 204zM208 416C208 371.8 243.8 336 288 336L352 336C396.2 336 432 371.8 432 416C432 424.8 424.8 432 416 432L224 432C215.2 432 208 424.8 208 416zM376 240C376 270.9 350.9 296 320 296C289.1 296 264 270.9 264 240C264 209.1 289.1 184 320 184C350.9 184 376 209.1 376 240z"/><path fill="#e1c047" d="M352 336C396.2 336 432 371.8 432 416C432 424.8 424.8 432 416 432L224 432C215.2 432 208 424.8 208 416C208 371.8 243.8 336 288 336L352 336zM320 296C289.1 296 264 270.9 264 240C264 209.1 289.1 184 320 184C350.9 184 376 209.1 376 240C376 270.9 350.9 296 320 296z"/></svg>
+                </span>
+                Al continuar, aceptas nuestra política de privacidad.
+            </span>
+        </div>       
+    </template>
+    <template if:true={showResultados}>
+        <section class="page-container">
+            <template if:true={form.CumpleRequisitosJuridicos}>
+                <div class="section-header final-container">
+                    <div class="results-title">
+                        <svg class="custom-icon-final" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path opacity=".4" fill="#26ad14" d="M64 320C64 461.4 178.6 576 320 576C461.4 576 576 461.4 576 320C576 178.6 461.4 64 320 64C178.6 64 64 178.6 64 320zM190.6 414.1C182.8 403.4 185.2 388.4 195.9 380.6C206.6 372.8 221.6 375.2 229.4 385.9C249.8 413.9 282.8 432 320 432C357.2 432 390.2 413.9 410.6 385.9C418.4 375.2 433.4 372.8 444.1 380.6C454.8 388.4 457.2 403.4 449.4 414.1C420.3 454 373.2 480 320 480C266.8 480 219.7 454 190.6 414.1zM272 272C272 289.7 257.7 304 240 304C222.3 304 208 289.7 208 272C208 254.3 222.3 240 240 240C257.7 240 272 254.3 272 272zM432 272C432 289.7 417.7 304 400 304C382.3 304 368 289.7 368 272C368 254.3 382.3 240 400 240C417.7 240 432 254.3 432 272z"></path><path fill="#47c337" d="M240 304C257.7 304 272 289.7 272 272C272 254.3 257.7 240 240 240C222.3 240 208 254.3 208 272C208 289.7 222.3 304 240 304zM400 304C417.7 304 432 289.7 432 272C432 254.3 417.7 240 400 240C382.3 240 368 254.3 368 272C368 289.7 382.3 304 400 304z"></path></svg>
+                        <h2 class="title-highlight">
+                            ¡Buenas noticias<!-- {form.Nombre}-->!
+                        </h2>
+                    </div>
+                    <div class="results-subtitle">
+                        <h2 class="title-highlight">
+                            Cumples los <strong>requisitos legales</strong> para <strong>cobrar una pensión</strong> de incapacidad.
+                        </h2>
+                    </div>
+                </div>
+
+                <div class="pension-container">
+                    <div class="pension-values">                      
+                        <template if:true={form.JubilacionIPT}>
+                            <p class="pension-item">
+                                <lightning-formatted-number class="money-pension" value={form.ResultadoIpt} maximum-fraction-digits="2">
+                                </lightning-formatted-number>
+                                <span class="pension-rate">€ al mes (14 pagas)</span>
+                            </p>
+                            <p class="title-jubilacion"><strong>Beneficio total hasta tu jubilación</strong></p>
+                            <p>
+                                <lightning-formatted-number class="money-pension" value={form.JubilacionIPT} maximum-fraction-digits="2">
+                                </lightning-formatted-number>
+                                <span class="pension-rate">€</span>
+                            </p>                                    
+                            <p class="title-incapacidad"><strong>Incapacidad Total</strong></p>
+                        </template>
+                        <template if:true={form.JubilacionIPA}>
+                            <p class="pension-item">
+                                <lightning-formatted-number class="money-pension" value={form.ResultadoIpa} maximum-fraction-digits="2">
+                                </lightning-formatted-number>
+                                <span class="pension-rate">€ al mes (14 pagas)</span>
+                            </p>
+                            <p class="title-jubilacion"><strong>Beneficio total hasta tu jubilación</strong></p>
+                            <p>
+                                <lightning-formatted-number class="money-pension" value={form.JubilacionIPA} maximum-fraction-digits="2">
+                                </lightning-formatted-number>
+                                <span class="pension-rate">€</span>
+                            </p>
+                            <p class="title-incapacidad"><strong>Incapacidad Absoluta</strong></p>                          
+                        </template>
+                        <template if:true={form.JubilacionGI}>
+                            <p class="pension-item" >
+                                <lightning-formatted-number class="money-pension" value={form.ResultadoGi} maximum-fraction-digits="2">
+                                </lightning-formatted-number>
+                                <span class="pension-rate">€ al mes (14 pagas)</span>  
+                            </p>
+                            <p class="title-jubilacion"><strong>Beneficio total hasta tu jubilación</strong></p>
+                            <p>
+                                <lightning-formatted-number class="money-pension" value={form.JubilacionGI} maximum-fraction-digits="2">
+                                </lightning-formatted-number>
+                                <span class="pension-rate">€</span>
+                            </p>
+                            <p class="title-incapacidad"><strong>Gran Invalidez</strong></p>
+                        </template>                     
+                         <template if:true={form.JubilacionIPP}>
+                            <p class="pension-item">                               
+                                <lightning-formatted-number class="money-pension" value={form.ResultadoIpp} maximum-fraction-digits="2">
+                                </lightning-formatted-number>
+                                <span class="pension-rate">€ (pago único)</span>
+                            </p>    
+                            <p class="title-incapacidad"><strong>Incapacidad Parcial</strong></p>                          
+                        </template>                        
+                    </div>
+                <div class="warning-message">                   
+                    <p class="warning-message-title">⚠️ Esta <strong>estimación</strong> es orientativa. Para un <strong>resultado preciso</strong>, continúa con tu <strong>valoración gratuita</strong>.</p>
+                </div>    
+                </div>
+                <template if:true={showDuplicateLead}>
+                    <div class="valoration-alert">
+                        <h2 class="title-highlight valoration-alert-title">
+                            Vamos a ponernos en contacto contigo.
+                        </h2>
+                        <div class="warning-message">
+                            <img class="warning-icon"
+                                src="https://www.campmanyabogados.com/hubfs/Campmany%20Abogados/icons/triangle-exclamation-light.svg"
+                                alt="Advertencia" />
+                            <p class="text-center-align warning-message-p">
+                                Hemos encontrado tus datos de contacto en nuestra base de datos, en breve uno de nuestros asesores te llamará para tratar tu caso.
+                            </p>
+                        </div>                      
+                    </div>
+                </template>
+
+                <template if:true={showDuplicateValoration}>
+                    <div class="valoration-alert">
+                        <h2 class="title-highlight valoration-alert-title">
+                            Ya existe una valoración con estos datos.
+                        </h2>
+                        <div class="warning-message">
+                            <img class="warning-icon"
+                                src="https://www.campmanyabogados.com/hubfs/Campmany%20Abogados/icons/triangle-exclamation-light.svg"
+                                alt="Advertencia" />
+                            <p class="text-center-align warning-message-p">
+                                Se encontró una valoración vinculada a los datos personales que has introducido. Para continuar
+                                el proceso haz clic en el siguiente botón. Si necesitas cambiar o modificar los datos
+                                de tu valoración ponte en contacto con nosotros.
+                            </p>
+                        </div>
+                        <div class="custom-align-absolute-center">
+                            <button class="custom-button custom-button-brand" onclick={handleClickValorationRepeted}>
+                                Ir a mi valoración
+                            </button>
+                        </div>    
+                    </div>
+                </template>
+
+                <template if:true={showNewValoration}>
+                    <div class="valoration-alert">
+                        <h2 class="title-highlight valoration-alert-title">
+                            Ya existe una cuenta con estos datos.
+                        </h2>
+                        <div class="warning-message">
+                            <img class="warning-icon"
+                                src="https://www.campmanyabogados.com/hubfs/Campmany%20Abogados/icons/triangle-exclamation-light.svg"
+                                alt="Advertencia" />
+                            <p class="text-center-align warning-message-p">
+                                Se encontró una cuenta vinculada a los datos que has introducido. Para continuar
+                                el proceso haz clic en el siguiente botón. Si necesitas cambiar o modificar los datos
+                                de tu valoración ponte en contacto con nosotros.
+                            </p>
+                        </div>
+                        <div class="custom-align-absolute-center">
+                            <button class="custom-button custom-button-brand" onclick={handleClickValorationRepeted}>
+                                Ir a mi valoración
+                            </button>
+                        </div>                     
+                    </div>
+                </template>
+            </template>
+            <template if:false={form.CumpleRequisitosJuridicos}>
+                <section class="page-container unqualified-container">
+                    <div class="section-header unqualified-message">
+                        <div class="unqualified-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path opacity=".4" fill="#d98673" d="M64 320C64 461.4 178.6 576 320 576C461.4 576 576 461.4 576 320C576 178.6 461.4 64 320 64C178.6 64 64 178.6 64 320zM346.7 416C347.3 425.9 342.4 435.3 333.9 440.5C325.4 445.6 314.7 445.6 306.2 440.5C297.7 435.3 292.8 425.9 293.4 416C292.8 406.1 297.7 396.7 306.2 391.5C314.7 386.4 325.4 386.4 333.9 391.5C342.4 396.7 347.3 406.1 346.7 416zM296 224C296 210.7 306.7 200 320 200C333.3 200 344 210.7 344 224L344 336C344 349.3 333.3 360 320 360C306.7 360 296 349.3 296 336C296 298.7 296 261.3 296 224z"/><path fill="#d98673" d="M344 224C344 210.7 333.3 200 320 200C306.7 200 296 210.7 296 224L296 336C296 349.3 306.7 360 320 360C333.3 360 344 349.3 344 336L344 224zM320 442.7C329.9 443.3 339.3 438.4 344.5 429.9C349.6 421.4 349.6 410.7 344.5 402.2C339.3 393.7 329.9 388.8 320 389.4C310.1 388.8 300.7 393.7 295.5 402.2C290.4 410.7 290.4 421.4 295.5 429.9C300.7 438.4 310.1 443.3 320 442.7z"/></svg>
+                        </div>
+                            <div class="unqualified-helper">
+                            <span class="unqualified-main requirements">
+                            Lo sentimos, <strong>no cumples los requisitos legales</strong> para solicitar
+                            una Incapacidad Permanente.
+                            </span>
+                            <div class="unqualified-reasons">
+                                <template if:true={isOlderThan67}>
+                                    <span class="unqualified-explanation">
+                                        ⚠️ No es posible el acceso a la Incapacidad Permanente si ya <strong> has cumplido la edad de
+                                        jubilación ordinaria.</strong>
+                                    </span>
+                                    <span class="unqualified-explanation">
+                                        ⚠️ Te recomendamos hacerte <strong>suscriptor Premium</strong> para valorar todas tus opciones con un <strong>asesoramiento legal</strong> fiable y continuo.
+                                    </span>
+                                    <span class="premium-benefits">
+                                        ¿Qué te ofrece Premium?
+                                    </span>
+                                    <ul class="premium-benefits-list">
+                                        <li>Un abogado experto (siempre el mismo)</li>
+                                        <li>Consultas ilimitadas sobre laboral y SS</li>
+                                        <li>Online en una plataforma privada</li>
+                                        <li>Respuesta en 24 horas laborables</li>
+                                    </ul>
+                                </template>
+
+                                <template if:false={isOlderThan67}> 
+                                    <span class="unqualified-explanation">
+                                        ⚠️ Te recomendamos hacerte <strong>suscriptor Premium</strong> para valorar todas tus opciones con un <strong>asesoramiento legal</strong> continuo.
+                                    </span>
+                                    <span class="premium-benefits">
+                                        ¿Qué te ofrece Premium?
+                                    </span>
+                                    <ul class="premium-benefits-list">
+                                        <li>Un abogado experto (siempre el mismo)</li>
+                                        <li>Consultas ilimitadas sobre laboral y SS</li>
+                                        <li>Online en una plataforma privada</li>
+                                        <li>Respuesta en 24 horas laborables</li>
+                                    </ul>
+                                </template>
+                            </div>
+                            <div class="unqualified-button">
+                                <button class="custom-button custom-button-brand" onclick={handleClickPremium}>
+                                        Quiero más información
+                                </button>
+                             </div>
+                        </div>
+                    </div>                    
+             </section>
+            </template>
+        </section>
+    </template>
+    <template if:true={showNoCualifica}>
+        <section class="page-container unqualified-container">
+            <div class="section-header unqualified-message disqualified-questions">
+                <div class="unqualified-icon">
+                   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path opacity=".4" fill="#d98673" d="M64 320C64 461.4 178.6 576 320 576C461.4 576 576 461.4 576 320C576 178.6 461.4 64 320 64C178.6 64 64 178.6 64 320zM346.7 416C347.3 425.9 342.4 435.3 333.9 440.5C325.4 445.6 314.7 445.6 306.2 440.5C297.7 435.3 292.8 425.9 293.4 416C292.8 406.1 297.7 396.7 306.2 391.5C314.7 386.4 325.4 386.4 333.9 391.5C342.4 396.7 347.3 406.1 346.7 416zM296 224C296 210.7 306.7 200 320 200C333.3 200 344 210.7 344 224L344 336C344 349.3 333.3 360 320 360C306.7 360 296 349.3 296 336C296 298.7 296 261.3 296 224z"/><path fill="#d98673" d="M344 224C344 210.7 333.3 200 320 200C306.7 200 296 210.7 296 224L296 336C296 349.3 306.7 360 320 360C333.3 360 344 349.3 344 336L344 224zM320 442.7C329.9 443.3 339.3 438.4 344.5 429.9C349.6 421.4 349.6 410.7 344.5 402.2C339.3 393.7 329.9 388.8 320 389.4C310.1 388.8 300.7 393.7 295.5 402.2C290.4 410.7 290.4 421.4 295.5 429.9C300.7 438.4 310.1 443.3 320 442.7z"/></svg>
+                </div>
+                <div class="unqualified-helper">
+                <span class="unqualified-main">
+                    Lo sentimos, en tu situación actual no es posible continuar la valoración. 
+                </span>
+                <span class="unqualified-contact">
+                    Uno de nuestros asesores <strong>se pondrá en contacto contigo</strong> para conocer tu caso.
+                </span>
+                </div>
+            </div>                    
+        </section>
+    </template>
+    <template if:true={showPrevQuestions}>
+        <div class="custom-card-body custom-card-body-inner ca-fixed-height questions-prev">
+            <div class="ca-question-container discard-questions">
+                <h2 class="custom-text-heading-small">
+                    Por favor, indíca si estás en <strong>alguna de estás situaciones</strong>.
+                </h2>
+                <p class="extend-font questions-helper">ⓘ Elige todas aquellas que se ajusten a tu situación actual .</p>
+            </div>
+                <div class="question-prev-dev questions-prev-card-container">
+                    <div if:true={showTieneInformes} class="custom-visual-picker custom-visual-picker-vertical picker_vertical_regimen-left questions-prev-card-subdiv">
+                        <label class="questions-label" for="HasMedicalReports">
+                            <span class="custom-visual-picker-figure custom-visual-picker-text custom-align-absolute-center questions-prev-card-span">
+                                <span>                      
+                                    <span class="custom-text-heading-small">
+                                        Tienes <strong>informes recientes</strong> de un especialista.
+                                    </span>
+                                </span>
+                            </span>
+                        </label>
+                        <input
+                            type="checkbox"
+                            id="HasMedicalReports"
+                            value="HasMedicalReports"
+                            name="unique-name-tienesinformes"
+                            onclick={handleSelection}/>
+                    </div>
+                    <div if:true={showHaSolicitado} class="custom-visual-picker custom-visual-picker-vertical picker_vertical_regimen-left questions-prev-card-subdiv">
+                        <label class="questions-label" for="HasRequestedIP">
+                            <span class="custom-visual-picker-figure custom-visual-picker-text custom-align-absolute-center questions-prev-card-span">
+                                <span>                      
+                                    <span class="custom-text-heading-small">
+                                        Ya has solicitado la incapacidad <strong>por tu cuenta</strong>.
+                                    </span>
+                                </span>
+                            </span>
+                        </label>
+                        <input
+                            type="checkbox"
+                            id="HasRequestedIP"
+                            value="HasRequestedIP"
+                            name="unique-name-hassolicitado"
+                            onclick={handleSelection}
+                        />
+                    </div>
+                    <div if:true={showTieneFecha} class="custom-visual-picker custom-visual-picker-vertical picker_vertical_regimen-left questions-prev-card-subdiv">
+                        <label class="questions-label" for="HasMedicalTribunalDate">
+                            <span class="custom-visual-picker-figure custom-visual-picker-text custom-align-absolute-center questions-prev-card-span">
+                                <span>                      
+                                    <span class="custom-text-heading-small">
+                                        Te han dado cita con el <strong>Tribunal Médico</strong>.
+                                    </span>
+                                </span>
+                            </span>
+                        </label>
+                        <input
+                            type="checkbox"
+                            id="HasMedicalTribunalDate"
+                            value="HasMedicalTribunalDate"
+                            name="unique-name-estascitado"
+                            onclick={handleSelection}
+                        />
+                    </div>
+                    <div class="custom-visual-picker custom-visual-picker-vertical picker_vertical_regimen-left questions-prev-card-subdiv">
+                        <label class="questions-label" for="HasLawyer">
+                            <span class="custom-visual-picker__figure custom-visual-picker-text custom-align-absolute-center questions-prev-card-span">
+                                <span>                      
+                                    <span class="custom-text-heading-small">
+                                        <strong>Ya tienes un abogado</strong> que te represente.
+                                    </span>
+                                </span>
+                            </span>
+                        </label>
+                         <input
+                            type="checkbox"
+                            id="HasLawyer"
+                            value="HasLawyer"
+                            name="unique-name-sinabogado"
+                            onclick={handleSelection}/>
+                    </div>
+                </div>
+        </div>
+    </template>
+</template>

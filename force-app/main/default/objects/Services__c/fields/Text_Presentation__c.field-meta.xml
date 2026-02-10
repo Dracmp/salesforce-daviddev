@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Text_Presentation__c</fullName>
+    <description>Se usa en el correo Presentation de Finanzas para establecer 3 variables en función de método de pago y datos en cobro.</description>
+    <externalId>false</externalId>
+    <formula>IF(
+    ISPICKVAL(PaymentMethod__c, &apos;01&apos;),
+    &quot;Es muy importante que al hacer el pago por transferencia bancaria hagas constar como concepto: &quot; &amp; 
+     Account__r.FirstName  &amp; &quot; &quot; &amp; Account__r.LastName &amp; &quot;.&quot; &amp; BR() &amp; BR() &amp; 
+    &quot;El número de cuenta es: &quot; &amp;  IBANdespacho__c, 
+
+    IF(
+        AND(
+            ISPICKVAL(PaymentMethod__c, &apos;02&apos;),
+            NOT(ISBLANK(Iban__c))
+        ),
+        &quot;Vamos a hacer los cargos en las fechas indicadas en el calendario de arriba en la siguiente cuenta bancaria: &quot; &amp; 
+        Iban__c,
+        
+        IF(
+            AND(
+                ISPICKVAL(PaymentMethod__c, &apos;02&apos;),
+                ISBLANK(Iban__c)
+            ),
+            BR() &amp; &quot;IMPORTANTE: Aún no disponemos de tu número de cuenta bancaria con IBAN para hacer los cargos, por favor, contesta a este correo con un número de cuenta.&quot;,
+            
+            &quot;Método de pago no especificado.&quot;
+        )
+    )
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Text_Presentation</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

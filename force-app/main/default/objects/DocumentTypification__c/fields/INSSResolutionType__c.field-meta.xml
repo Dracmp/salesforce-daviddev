@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>INSSResolutionType__c</fullName>
+    <label>Tipo de resolución INSS</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Prórroga IT</fullName>
+                <default>false</default>
+                <label>Prórroga IT</label>
+            </value>
+            <value>
+                <fullName>Inicio Oficio IP</fullName>
+                <default>false</default>
+                <label>Inicio Oficio IP</label>
+            </value>
+            <value>
+                <fullName>Demora calificación</fullName>
+                <default>false</default>
+                <label>Demora calificación</label>
+            </value>
+            <value>
+                <fullName>Inicial IP</fullName>
+                <default>false</default>
+                <label>Inicial IP</label>
+            </value>
+            <value>
+                <fullName>RP IP</fullName>
+                <default>false</default>
+                <label>RP IP</label>
+            </value>
+            <value>
+                <fullName>Alta Médica</fullName>
+                <default>false</default>
+                <label>Alta Médica</label>
+            </value>
+            <value>
+                <fullName>Inicio Revisión Grado</fullName>
+                <default>false</default>
+                <label>Inicio Revisión Grado</label>
+            </value>
+            <value>
+                <fullName>Resolución Revisión Grado</fullName>
+                <default>false</default>
+                <label>Resolución Revisión Grado</label>
+            </value>
+            <value>
+                <fullName>Mantiene grado</fullName>
+                <default>false</default>
+                <label>Mantiene grado</label>
+            </value>
+            <value>
+                <fullName>Aumenta grado</fullName>
+                <default>false</default>
+                <label>Aumenta grado</label>
+            </value>
+            <value>
+                <fullName>Rebaja grado</fullName>
+                <default>false</default>
+                <label>Rebaja grado</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

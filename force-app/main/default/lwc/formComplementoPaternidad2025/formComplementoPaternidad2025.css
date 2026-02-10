@@ -1,0 +1,452 @@
+/* CSS */
+.ca-form-container {
+    display: flex;
+    flex-flow: column;
+    justify-content: center;
+    align-items: stretch;
+    padding: 0;
+    margin-top: 3rem;
+}
+
+.ca-form-block-inner {
+    padding: 1rem;
+    margin-top: 1rem;
+}
+
+.ca-pension-other-parent-date {
+    margin-top: 1rem;
+}
+
+.ca-results-container {
+    padding: 2rem .5rem;
+    margin: 0 auto;
+    background: #5fb35f17;
+    border-radius: 1rem;
+    position: relative;
+}
+
+@keyframes ca-bounce-down {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(10px);
+  }
+}
+
+.ca-results-container::after {
+    content: '\f354';
+    font-family: 'Font Awesome 6 Pro';
+    font-size: 4rem;
+    font-weight: bold;
+    position: absolute;
+    left: 0;
+    right: 0;
+    color: #edc2b9;
+    margin-inline: auto;
+    width: fit-content;
+    bottom: -2.5rem;
+    animation: ca-bounce-down 1.2s ease-in-out infinite;
+    pointer-events: none;
+}
+
+.ca-results-header {
+    display: flex;
+    flex-flow: column;
+    justify-content: center;
+    align-items: center;
+    padding: .5rem;
+}
+
+h2.ca-results-introtext-message {
+    color: #383838;
+    font-size: 2rem;
+    font-family: 'Source Sans 3', Arial, sans-serif;
+    font-weight: bold;
+    line-height: 1.5rem;
+    margin-bottom: .5rem;
+}
+
+p.ca-results-subtext-message {
+    font-size: 1rem;
+    font-family: 'Source Sans 3', Arial, sans-serif;
+    line-height: 1rem;
+    margin: 1rem auto .5rem;
+}
+
+.ca-results-flex {
+    display: flex;
+    flex-flow: row wrap;
+    justify-content: center;
+    align-items: center;
+    padding: 0 1rem;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.ca-results-arrears {
+    padding: 1rem;
+    background: #5fb35f;
+    margin: 1rem;
+    border-radius: .5rem;
+    position: relative;
+}
+
+p.ca-results-arrears-ammount {
+    font-size: 3rem;
+    color: #ffffff;
+    margin: 0 auto;
+    line-height: 1.25;
+    text-align: center;
+}
+
+p.ca-results-arrears-element {
+    font-family: 'Source Sans 3', Arial, sans-serif;
+    font-size: 1.35rem;
+    line-height: 1.35rem;
+    color: #d3e7d8;
+    text-align: center;
+}
+
+.ca-potential-benefit {
+    padding: 1rem;
+    background: #5fb35f;
+    margin: 1rem;
+    border-radius: .5rem;
+    position: relative;
+}
+
+p.ca-results-anual-ammount {
+    font-size: 3rem;
+    color: #ffffff;
+    margin: 0 auto;
+    line-height: 1.25;
+    text-align: center;
+}
+
+p.ca-results-anual-element {
+    font-family: 'Source Sans 3', Arial, sans-serif;
+    font-size: 1.35rem;
+    line-height: 1.35rem;
+    color: #d3e7d8;
+    text-align: center;
+}
+
+p.ca-viability-message {
+    align-items: center;
+    background-color: #fcf1f1;
+    border-radius: .5rem;
+    color: #414141 !important;
+    display: flex;
+    font-family: 'Source Sans 3', Arial, sans-serif;
+    font-size: 1.15rem !important;
+    font-weight: 500;
+    justify-content: center;
+    line-height: 1.5rem;
+    margin-top: .5rem !important;
+    margin: 2rem auto;
+    max-width: fit-content;
+    overflow-y: auto;
+    padding: 1.5rem;
+    position: relative;
+    text-align: center;
+    width: fit-content;
+    z-index: 9;
+}
+
+p.ca-not-viable-message {
+    align-items: center;
+    background-color: #fcf1f1;
+    border-radius: .5rem;
+    color: #414141;
+    display: flex;
+    font-family: 'Source Sans 3', Arial, sans-serif;
+    font-size: 1.15rem;
+    font-weight: 500;
+    justify-content: center;
+    line-height: 1.5rem;
+    margin-top: .5rem !important;
+    margin: 2rem auto;
+    max-width: fit-content;
+    overflow-y: auto;
+    padding: 1.5rem;
+    position: relative;
+    text-align: center;
+    width: fit-content;
+    z-index: 9;
+}
+
+.ca-results-cta {
+    padding: 0 1rem 1rem;
+    display: flex;
+    flex-flow: column;
+    align-items: center;
+    justify-content: center;
+}
+
+p.ca-results-valoration-message {
+    font-family: 'Source Sans 3', Arial, sans-serif;
+    font-size: 1.5rem;
+    line-height: 1.75rem;
+    margin: 1rem auto;
+    font-weight: bold;
+    text-align: center;
+}
+
+p.ca-results-footnote-message {
+    font-size: 1.15rem;
+    text-align: center;
+    font-family: 'Source Sans 3', Arial, sans-serif;
+}
+
+.ca-results-arrears.regular-highlight {
+    padding: 0;
+    background: transparent;
+}
+.ca-potential-benefit.regular-highlight {
+    padding: 0;
+    background: transparent;
+}
+
+.ca-results-arrears.regular-highlight p.ca-results-arrears-ammount {
+    color: #52834c;
+}
+
+.ca-results-arrears.regular-highlight p.ca-results-arrears-element {
+    color: #595959;
+}
+
+.ca-potential-benefit.regular-highlight p.ca-results-anual-ammount {
+    color: #4e9f45;
+}
+
+.ca-potential-benefit.regular-highlight p.ca-results-anual-element {
+    color: #595959;
+}
+
+.ca-form-nav-button {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.ca-sf-form-button {
+    margin: 0;
+}
+
+.ca-thankyou-screen {
+    padding: 2rem 1.5rem;
+    background: #5fb35f17;
+    border-radius: 1rem;
+    display: flex;
+    flex-flow: column;
+    justify-content: center;
+    align-items: center;
+    gap: .5rem;
+    position: relative;
+}
+
+.ca-thankyou-screen::before {
+    content: '\f00c';
+    position: absolute;
+    font-family: 'Font Awesome 6 Pro';
+    font-size: 7.5rem;
+    font-weight: bold;
+    color: #3fb86c;
+    left: -1rem;
+    top: -3rem;
+    transform: rotate(350deg);
+}
+
+h3.ca-thankyou-title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.35rem;
+    font-family: 'Source Sans 3', Arial, sans-serif;
+    line-height: 1.75rem;
+    font-weight: 700;
+    margin: 1.5rem auto 1rem;
+    text-align: center;
+    gap: .5rem;
+}
+
+p.ca-thankyou-message {
+    font-size: 1.35rem;
+    font-family: 'Source Sans 3', Arial, sans-serif;
+    margin: 1rem auto;
+    font-weight: 600;
+    line-height: 1.5rem;
+    text-align: center;
+    display: flex;
+    gap: .5rem;
+}
+
+p.ca-thankyou-message-subtext {
+    font-family: 'Source Sans 3', Arial, sans-serif;
+    font-size: 1rem;
+    text-align: center;
+}
+
+p.ca-thankyou-message-footnote {
+    font-family: 'Source Sans 3', Arial, sans-serif;
+    font-size: .85rem;
+    margin: 1rem auto 0;
+    color: #4d4d4d;
+    text-align: center;
+}
+
+
+
+.custom-checkbox-wrapper {
+    display: flex;
+    gap: .5rem;
+    padding: 0 .5rem;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.15rem;
+    font-family: 'Source Sans 3', Arial, sans-serif;
+    align-items: center;
+    margin: 1rem auto 2rem;
+}
+
+input.pensionCheck {
+    width: 24px;
+    height: 24px;
+}
+
+@media screen and (max-width: 48rem) {
+
+.ca-form-container {
+    margin-top: 0;
+}
+.ca-results-container {
+    padding: 1rem .5rem 2rem;
+    margin: 0 auto;
+    background: #5fb35f17;
+    border-radius: 1rem;
+}
+
+.ca-sf-form-button {
+    margin: 0 auto;
+}
+
+h2.ca-results-introtext-message {
+    font-size: 1.45rem;
+    line-height: 1.5rem;
+    margin-bottom: 0;
+    margin-top: .5rem;
+}
+
+p.ca-results-subtext-message {
+    font-size: 1.15rem;
+    font-family: 'Source Sans 3', Arial, sans-serif;
+    margin: 1rem auto 0;
+    text-align: center;
+    line-height: 1.5rem;
+}
+
+.ca-results-header {
+    display: flex;
+    flex-flow: column;
+    justify-content: center;
+    align-items: center;
+    padding: .5rem;
+}
+p.ca-results-anual-ammount {
+    font-size: 2.75rem;
+}
+p.ca-results-arrears-ammount {
+    font-size: 2.75rem;
+}
+
+h3.ca-thankyou-title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.05rem;
+    font-family: 'Source Sans 3', Arial, sans-serif;
+    line-height: 2.25rem;
+    font-weight: 700;
+    margin: 1.5rem auto 0;
+    text-align: center;
+    gap: .5rem;
+}
+
+.ca-thankyou-screen::before {
+        content: '\f00c';
+        position: absolute;
+        font-family: 'Font Awesome 6 Pro';
+        font-size: 5rem;
+        font-weight: bold;
+        color: #3fb86c;
+        left: -0.5rem;
+        top: -2rem;
+        transform: rotate(350deg);
+}
+
+.custom-checkbox-wrapper {
+    display: flex;
+    gap: .5rem;
+    padding: 0 .5rem;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.15rem;
+    font-family: 'Source Sans 3', Arial, sans-serif;
+    align-items: center;
+    margin: 1rem auto 2rem;
+}
+input.pensionCheck {
+    width: 52px !important;
+    height: 36px !important;
+}
+}
+
+@media screen and (min-width: 48rem) {
+    p.ca-results-valoration-message {
+    max-width: 75%;
+}
+}
+
+/* Spinner positioning inside container */
+.ca-form-container lightning-spinner {
+    z-index: 10;
+    position: absolute;
+    top: 2rem;
+    left: 0;
+    right: 0;
+    margin-inline: auto;
+}
+
+/* Ensure it's readable on white background */
+.slds-spinner_container {
+    background: rgba(255, 255, 255, 0.65);
+    border-radius: 0.5rem;
+}
+
+
+/* Optional: Smaller spinner spacing for mobile */
+@media screen and (max-width: 48rem) {
+    .ca-form-container lightning-spinner {
+        top: 1rem;
+    }
+}
+
+.ca-fullscreen-spinner-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(255, 255, 255, 0.75);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    backdrop-filter: blur(1px);
+}
+
+
+/* Optional: prevent scroll behind the overlay */
+body.slds-no-scroll {
+    overflow: hidden;
+}

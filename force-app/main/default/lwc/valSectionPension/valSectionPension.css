@@ -1,0 +1,50 @@
+/* Pension details */
+
+.pension-details-container {
+    margin-top: 3rem !important;
+}
+
+.pension-details-missing{
+    width: fit-content;
+    max-width: 600px;
+    margin: 2rem auto;
+    padding: 2rem;
+    background: #fff4f5;
+    border-radius: 1rem;
+    font-family: 'Quicksand', 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    line-height: 1.5rem;
+    text-align: center;
+    border: none;
+}
+
+.pension-details-box {
+    max-width: 600px;
+    margin: 1rem auto 2rem;
+    padding: 2rem;
+    background: #f8f8f8;
+    border-radius: .5rem;
+}
+
+.pension-details-box h3 {
+    font-family: 'Source Sans 3', Arial, sans-serif;
+    font-size: 1.25rem;
+    margin-bottom: 1rem;
+    font-weight: 600;
+    display: flex;
+    flex-flow: row nowrap;
+    gap: .5rem;
+    align-items: center;
+    justify-content: center;
+}
+
+.pension-details-box p {
+    font-family: 'Source Sans 3', Arial, sans-serif;
+    font-size: 1rem;
+    line-height: 1.5rem;
+}
+
+.pension-details-box h3 svg {
+    max-width: 1.25rem;
+}
